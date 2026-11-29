@@ -27,7 +27,7 @@
 - gym.js → program/hareket doğrulama, not.gym (program kopyası + ekstra), hareketYaz, benzerAdlar (Türkçe harf/büyük-küçük farkı); surum.js kullanır
 - satir.js → hareket satırı (⠿ sürükle, bölge, ad, set, tekrar, kg, 🗑️) + sütun başlığı, satırları okuma
 - pencere.js → Menü › Gym programı (ayarlara yazar); ust.js bağlar
-- formAlani.js → Gym notunda program seçimi + ekstra hareket; form.js bağlar
+- formAlani.js → Gym notunda program seçimi (hareketler düzenlenebilir) + ekstra hareket; form.js bağlar
 
 ## Ortak (js/ortak)
 - ortam.js → YEREL_SUNUCU (bilgisayar/telefon sürümü), telefonHazirla (sw.js kaydı); main.js, yedek.js, ust.js kullanır
@@ -54,7 +54,8 @@
 - hafta.js → hafta görünümü: 7 sütun, kalem satırları, + Not, sürükle-bırak → kalem, tasi, form
 - kisayol.js → klavye kısayolları (main.js'de başlatılır; KISAYOLLAR menüde) → takvim, form, durum
 - ozet.js → özet görünümü: Spor + Para (gelir/gider/net, ay/yıl sonu tahmini, kategori dağılımı) → ozet/hesap.js (aylikPara, paraTahmini, kiloSerisi), kiloGrafik.js
-- kiloGrafik.js → son 12 ay kilo çizgi grafiği (SVG, üstüne gelince değer)
+- ozetGym.js → Özet › Gym hareketleri (bölgeye göre, tıklayınca grafik) → ozet/gymHesap.js (hareketOzeti, hareketSerisi), kiloGrafik
+- kiloGrafik.js → son 12 ay çizgi grafiği (birim: kg/dk) (SVG, üstüne gelince değer)
 - gun.js → seçili günün notları → kalem, form
 - liste.js → Tutarı girilmedi / Bugün / Geciken / Yaklaşanlar (tatil bir kez) → kalem, form
 - form.js → not penceresi (Çoğalt düğmesi; doğum gününde doğum yılı); türün altında yalnız o türün alanları (Gelir/Gider → kategori → miktar; gym süre; takip ölçümler; halısaha süre; tatil bitiş); tıklanan yerden büyüyerek açılır, tekerle notlar arası kayarak geçer → turler, depo

@@ -4,6 +4,7 @@ import { bugun, kisaOkunur, AYLAR, aydakiGun, gunEkle } from '../ortak/tarih.js'
 import { TURLER } from '../ortak/turler.js';
 import { aylikOzet, aylikPara, kiloSerisi } from '../ozet/hesap.js';
 import { kiloGrafik } from './kiloGrafik.js';
+import { gymBolumu } from './ozetGym.js';
 import { sadelestir } from '../arama/ara.js';
 import * as depo from '../kayit/depo.js';
 
@@ -31,6 +32,7 @@ export function ozetGorunum(y, a) {
   return el('div', { class: 'ozet' },
     el('h3', {}, `${AYLAR[a - 1]} ${y} özeti`),
     sporBolumu(notlar, ay, bugunT),
+    ay > bugunT.slice(0, 7) ? null : gymBolumu(notlar, ay, bugunT),
     paraBolumu(notlar, ay));
 }
 

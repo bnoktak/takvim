@@ -32,6 +32,8 @@ const DOSYALAR = [
   'js/google/aktar.js',
   'js/google/olaylar.js',
   'js/gym/gym.js',
+  'js/ozet/gymHesap.js',
+  'js/ekran/ozetGym.js',
   'js/gym/satir.js',
   'js/gym/pencere.js',
   'js/gym/formAlani.js',

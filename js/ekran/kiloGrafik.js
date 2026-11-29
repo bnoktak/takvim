@@ -7,9 +7,9 @@ const G = 640, Y = 190, SOL = 44, SAG = 14, UST = 14, ALT = 26; // çizim alanı
 const kisa = t => { const { g, a } = parcala(t); return `${g} ${AYLAR[a - 1].slice(0, 3)}`; };
 
 // seri: [{ tarih, kilo }] sıralı; bas/son: grafiğin tarih aralığı
-export function kiloGrafik(seri, bas, son) {
+export function kiloGrafik(seri, bas, son, birim = 'kg') {
   if (seri.length < 2) {
-    return el('p', { class: 'soluk' }, seri.length ? 'Grafik için en az iki tartı gerekiyor.' : 'Son 12 ayda tartı yok.');
+    return el('p', { class: 'soluk' }, seri.length ? 'Grafik için en az iki kayıt gerekiyor.' : 'Son 12 ayda kayıt yok.');
   }
   const gunSay = Math.max(1, gunFarki(bas, son));
   const kilolar = seri.map(s => s.kilo);
@@ -54,7 +54,7 @@ export function kiloGrafik(seri, bas, son) {
     const sx = x(s.tarih), sy = y(s.kilo);
     imlec.setAttribute('x1', sx); imlec.setAttribute('x2', sx); imlec.setAttribute('visibility', 'visible');
     secili.setAttribute('cx', sx); secili.setAttribute('cy', sy); secili.setAttribute('visibility', 'visible');
-    ipucu.textContent = `${SAYI.format(s.kilo)} kg · ${kisa(s.tarih)}`;
+    ipucu.textContent = `${SAYI.format(s.kilo)} ${birim} · ${kisa(s.tarih)}`;
     ipucu.hidden = false;
     const oran = r.width / G;
     ipucu.style.left = `${Math.min(Math.max(sx * oran, 50), r.width - 50)}px`;
