@@ -4,12 +4,12 @@ import assert from 'node:assert/strict';
 import { programlar, notGym, gymOlustur, hareketYaz } from '../js/gym/gym.js';
 import { donustur } from '../js/kayit/surum.js';
 
-const ust = { id: 'u', ad: 'Üst gün', hareketler: [{ ad: 'Şınav', set: 3, tekrar: 10, kg: null }] };
+const ust = { id: 'u', ad: 'Üst gün', hareketler: [{ bolge: 'Göğüs', ad: 'Şınav', set: 3, tekrar: 10, kg: null }] };
 
 test('program listesi: adsız, aynı kimlikli ve bozuk hareketler atılır', () => {
   const p = programlar([ust, { id: 'u', ad: 'kopya' }, { id: 'x', ad: ' ' }, { id: 'a', ad: ' Alt ', hareketler: [{ ad: '' }, { ad: 'Squat', set: -1, kg: 40 }] }]);
   assert.deepEqual(p.map(x => x.ad), ['Üst gün', 'Alt']);
-  assert.deepEqual(p[1].hareketler, [{ ad: 'Squat', set: null, tekrar: null, kg: 40 }]);
+  assert.deepEqual(p[1].hareketler, [{ bolge: null, ad: 'Squat', set: null, tekrar: null, kg: 40 }]);
   assert.deepEqual(programlar('bozuk'), []);
 });
 
@@ -39,4 +39,5 @@ test('kayıt: gym yalnız Gym notunda kalır, programlar ayarlarda temizlenir', 
 test('hareket yazısı', () => {
   assert.equal(hareketYaz({ ad: 'Bench', set: 4, tekrar: 8, kg: 62.5 }), 'Bench — 4×8 · 62,5 kg');
   assert.equal(hareketYaz({ ad: 'Plank', set: null, tekrar: null, kg: null }), 'Plank');
+  assert.equal(hareketYaz({ bolge: 'Göğüs', ad: 'Bench', set: 4, tekrar: 8, kg: null }), 'Göğüs: Bench — 4×8');
 });

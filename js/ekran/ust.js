@@ -17,6 +17,8 @@ let dosyaSecici;
 export function kur(k) {
   kok = k;
   dosyaSecici = el('input', { type: 'file', accept: '.json,application/json', hidden: true, onchange: yukle });
+  // Menü dışına tıklayınca kapanır
+  document.addEventListener('click', e => { if (!e.target.closest('details.menu')) menuKapat(); });
 }
 
 async function yukle(e) {
@@ -53,12 +55,14 @@ export function ciz() {
   const ay = depo.ayarlar();
   const gizliAdlar = OZEL_GUN_LISTESI.filter(o => ay.gizliOzelGunler.includes(o.id)).map(o => o.ad);
   const islem = (ad, f) => el('button', { type: 'button', onclick: () => { menuKapat(); f(); } }, ad);
+  const ayar = (ad, f) => el('button', { type: 'button', onclick: f }, ad); // menü açık kalır
+  const acikti = !!kok.querySelector('details.menu')?.open; // ayar değişince yeniden çizilir: açık kalsın
 
   const arama = kok.querySelector('.arama'); // arama kutusu (js/arama/kutu.js) yerinde kalır
   kok.replaceChildren(...[
     el('h1', {}, 'Takvim'),
     arama,
-    el('details', { class: 'menu' },
+    el('details', { class: acikti ? 'menu kal' : 'menu', open: acikti },
       el('summary', { 'aria-label': 'Menü' }, '☰ Menü'),
       el('div', { class: 'menu-icerik' },
         islem('Gym programı', gym.ac),
@@ -70,17 +74,17 @@ export function ciz() {
         islem('Eşleme (telefon)', esleme.ac),
         islem('Google Takvim', google.ac),
         el('hr'),
-        islem(ay.ozelGunlerGizli ? 'Hazır günleri göster' : 'Hazır günlerin hepsini gizle',
+        ayar(ay.ozelGunlerGizli ? 'Hazır günleri göster' : 'Hazır günlerin hepsini gizle',
           () => depo.ayarGuncelle({ ozelGunlerGizli: !ay.ozelGunlerGizli })),
         gizliAdlar.length
-          ? islem(`Gizlenenleri geri getir (${gizliAdlar.length})`, () => {
+          ? ayar(`Gizlenenleri geri getir (${gizliAdlar.length})`, () => {
             depo.ayarGuncelle({ gizliOzelGunler: [] });
             bildirimGoster('Geri getirildi', gizliAdlar.join(', '));
           })
           : null,
         el('hr'),
-        el('div', { class: 'kisayollar' }, el('strong', {}, 'Klavye kısayolları'),
-          KISAYOLLAR.map(([tus, ne]) => el('div', {}, el('kbd', {}, tus), ne))),
+        el('div', { class: 'kisayollar', tabindex: 0 }, '⌨️ Klavye kısayolları',
+          el('div', { class: 'kisayol-liste' }, KISAYOLLAR.map(([tus, ne]) => el('div', {}, el('kbd', {}, tus), ne)))),
         YEREL_SUNUCU ? el('hr') : null,
         YEREL_SUNUCU ? islem('Uygulamayı kapat', kapat) : null,
       )),
