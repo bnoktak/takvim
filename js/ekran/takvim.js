@@ -142,7 +142,7 @@ function ayIzgara(y, a, secili) {
       el('span', { class: 'basliklar' },
         liste.slice(0, 3).map(e => el('span', {
           class: `kisa tur-${e.tur} ${e.renk || ''}${e.yapildi ? ' yapildi' : ''}${e.onemli ? ' onemli' : ''}`, title: e.baslik, ...suruklenir(e),
-        }, e.hazir ? null : el('span', { class: 'kisa-simge', 'aria-hidden': 'true' }, TURLER[e.tur].simge), e.yas != null ? `${e.baslik} (${e.yas})` : e.baslik)),
+        }, e.hazir ? null : el('span', { class: 'kisa-simge', 'aria-hidden': 'true' }, TURLER[e.tur].simge), e.yas != null ? `${e.baslik} (${e.yas})` : e.gym?.programAd ? `${e.baslik} · ${e.gym.programAd}` : e.baslik)),
         liste.length > 3 ? el('span', { class: 'fazla' }, `+${liste.length - 3}`) : null),
       el('span', { class: 'noktalar' }, liste.slice(0, 4).map(e => el('span', { class: `nokta tur-${e.tur} ${e.renk || ''}` }))),
     ));

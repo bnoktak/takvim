@@ -7,6 +7,7 @@ import { GUNLER_KISA, haftaGunu, okunur } from '../ortak/tarih.js';
 import { tekrarliMi, hepsiAyni } from '../tekrar/tekrar.js';
 import * as depo from '../kayit/depo.js';
 import { paraKutusu, paraOku } from '../ortak/para.js';
+import { gymAlani, gymOku } from '../gym/formAlani.js';
 
 const TEKRARLAR = [['yok', 'Tekrar yok'], ['hafta', 'Haftanın günleri'], ['gun', 'Her gün'], ['ay', 'Her ay'], ['yil', 'Her yıl']];
 const PARA_TUR = ['gelir', 'gider'];
@@ -110,6 +111,7 @@ function goster(mod, not, tarih, gezinme = null, { kaynak = null, yon = 0 } = {}
     alan('miktar').required = ft === 'para' && kat && !degisken;
     ac('.sure-alan', !!TURLER[ft]?.sureli);
     ac('.olcum-alan', ft === 'takip');
+    ac('.gym-alan', ft === 'spor');
     ac('.baslik-alan', ft !== 'spor'); // Gym'in başlığı hep "Gym"
     alan('baslik').required = ft !== 'spor';
     ac('.dogum-alan', ft === 'dogum');
@@ -135,7 +137,7 @@ function goster(mod, not, tarih, gezinme = null, { kaynak = null, yon = 0 } = {}
   form.addEventListener('input', guncelle);
   form.addEventListener('submit', e => {
     e.preventDefault();
-    kaydet(mod, not, tarih, new FormData(form));
+    kaydet(mod, not, tarih, new FormData(form), form);
     d.close();
   });
 
@@ -193,7 +195,7 @@ function buyut(d, r) {
   ], { duration: 300, easing: 'cubic-bezier(.2, .8, .2, 1)' });
 }
 
-function kaydet(mod, not, tarih, fd) {
+function kaydet(mod, not, tarih, fd, form) {
   const saat = not?.saat || null; // saat formdan kalktı; eski notlarda korunur
   const tip = fd.get('tip') || 'yok';
   const ft = fd.get('tur') || 'yapilacak';
@@ -213,6 +215,7 @@ function kaydet(mod, not, tarih, fd) {
     sure: t.sureli && sayiOku(fd.get('sure')) != null ? sayiOku(fd.get('sure')) / 60 : null, // formda dakika, kayıtta saat
     olcum: tur === 'takip' && (Object.keys(olcum).length || not?.olcum?.km != null)
       ? { ...(not?.olcum?.km != null ? { km: not.olcum.km } : {}), ...olcum } : null,
+    gym: tur === 'spor' ? gymOku(form, not?.gym) : null,
     son: t.aralik ? fd.get('son') || null : null,
     dogumYili: tur === 'dogum' && Number.isInteger(sayiOku(fd.get('dogumYili'))) ? sayiOku(fd.get('dogumYili')) : null,
     tarih: fd.get('tarih'),
@@ -262,6 +265,7 @@ function ayrintiAlani(v) {
         el('input', paraKutusu('miktar', v.miktar)))),
     el('label', { class: 'dogum-alan' }, 'Doğum yılı',
       el('input', { type: 'number', name: 'dogumYili', min: 1900, max: new Date().getFullYear(), step: 1, inputmode: 'numeric', value: v.dogumYili ?? '' })),
+    gymAlani(v.gym),
     sayiAlan('sure', 'Süre', 5, v.sure != null ? Math.round(v.sure * 60) : null, { class: 'sure-alan', placeholder: 'dakika' }),
     el('details', { class: 'olcum-alan', open: true },
       el('summary', {}, 'Ölçümler'),

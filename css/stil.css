@@ -577,3 +577,20 @@ button.kalem-miktar.duzelt:hover { background: var(--cam2); }
 .esleme a { color: var(--vurgu); }
 .esleme-hata { color: var(--gider, #ff7a8a); }
 .esleme-hata:empty { display: none; }
+
+/* Gym programı ve Gym notundaki hareketler */
+.gym-pencere { width: min(36rem, 100%); }
+.gym-programlar { display: flex; flex-direction: column; gap: .7rem; max-height: 60vh; overflow: auto; }
+.gym-program { padding: .6rem; border-radius: 12px; background: var(--cam); border: 1px solid var(--cizgi); display: flex; flex-direction: column; gap: .4rem; align-items: flex-start; }
+.gym-program-ust { display: flex; gap: .5rem; width: 100%; }
+.gym-program-ust .p-ad { flex: 1; min-width: 0; font-weight: 600; }
+.gym-satirlar { display: flex; flex-direction: column; gap: .35rem; width: 100%; }
+.gym-satir { display: grid; grid-template-columns: minmax(0, 1fr) 3.6rem 3.9rem 4.2rem auto; gap: .35rem; align-items: center; }
+.gym-satir-baslik { display: grid; grid-template-columns: minmax(0, 1fr) 3.6rem 3.9rem 4.2rem 1.9rem; gap: .35rem; font-size: .75rem; color: var(--soluk); padding-left: .2rem; }
+.gym-satirlar:not(:has(.gym-satir)) .gym-satir-baslik { display: none; }
+.gym-satir input { width: 100%; min-width: 0; box-sizing: border-box; }
+.gym-alan { display: flex; flex-direction: column; gap: .45rem; align-items: flex-start; }
+.gym-alan > * { width: 100%; }
+.gym-alan > button { width: auto; }
+.gym-hareketler { margin: 0; padding-left: 1.2rem; font-size: .88rem; color: var(--soluk); }
+.gym-hareketler:empty { display: none; }

@@ -1,0 +1,50 @@
+// Gym programı verisi: ayarlar.gymProgramlari = [{ id, ad, hareketler }], Gym notunda not.gym.
+// Hareket: { ad, set, tekrar, kg } (sayılar boş olabilir).
+// not.gym = { program: id|null, programAd, hareketler (kayıt anındaki kopya), ekstra } — program sonradan değişse de o gün bozulmaz.
+const sayi = d => (typeof d === 'number' && isFinite(d) && d >= 0 ? d : null);
+const metin = (d, en) => (typeof d === 'string' ? d.trim().slice(0, en) : '');
+
+export function hareketler(x) {
+  if (!Array.isArray(x)) return [];
+  return x.filter(h => h && typeof h === 'object' && metin(h.ad, 80))
+    .map(h => ({ ad: metin(h.ad, 80), set: sayi(h.set), tekrar: sayi(h.tekrar), kg: sayi(h.kg) }));
+}
+
+export function programlar(x) {
+  if (!Array.isArray(x)) return [];
+  const goruldu = new Set();
+  return x.filter(p => p && typeof p.id === 'string' && p.id && metin(p.ad, 60) && !goruldu.has(p.id) && goruldu.add(p.id))
+    .map(p => ({ id: p.id, ad: metin(p.ad, 60), hareketler: hareketler(p.hareketler) }));
+}
+
+// Notun gym alanı: boşsa null
+export function notGym(x) {
+  if (!x || typeof x !== 'object') return null;
+  const g = {
+    program: typeof x.program === 'string' && x.program ? x.program : null,
+    programAd: metin(x.programAd, 60) || null,
+    hareketler: hareketler(x.hareketler),
+    ekstra: hareketler(x.ekstra),
+  };
+  if (!g.program) { g.programAd = null; g.hareketler = []; }
+  return g.program || g.ekstra.length ? g : null;
+}
+
+// Formdan: seçilen program (aynı program kaldıysa eski kopya korunur) + ekstra hareketler
+export function gymOlustur(programId, liste, eski, ekstra) {
+  const p = liste.find(x => x.id === programId);
+  const ayni = programId && eski?.program === programId;
+  return notGym({
+    program: ayni || p ? programId : null,
+    programAd: ayni ? eski.programAd : p?.ad,
+    hareketler: ayni ? eski.hareketler : p?.hareketler,
+    ekstra,
+  });
+}
+
+// "3×10 · 40 kg"
+export function hareketYaz(h) {
+  const sayilar = [h.set != null && h.tekrar != null ? `${h.set}×${h.tekrar}` : h.set != null ? `${h.set} set` : h.tekrar != null ? `${h.tekrar} tekrar` : null,
+    h.kg != null ? `${String(h.kg).replace('.', ',')} kg` : null].filter(Boolean);
+  return sayilar.length ? `${h.ad} — ${sayilar.join(' · ')}` : h.ad;
+}

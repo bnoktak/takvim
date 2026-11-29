@@ -65,6 +65,8 @@ function ayrinti(e) {
   if (e.yas != null) out.push(`${e.yas} yaşında`);
   if (t.kategoriler && e.kategori) out.push(`${t.ad}: ${t.kategoriler[e.kategori]}`);
   if (e.son) out.push(`${kisaOkunur(e.tarihBas ?? e.tarih)} – ${kisaOkunur(e.son)}`);
+  if (e.gym?.programAd) out.push(e.gym.programAd);
+  if (e.gym?.ekstra.length) out.push(`+${e.gym.ekstra.length} ekstra`);
   if (e.sure) out.push(`${Math.round(e.sure * 60)} dk`);
   if (e.olcum) for (const [k] of OLCUMLER) if (e.olcum[k] != null) out.push(`${SAYI.format(e.olcum[k])} ${OLCUM_KISA[k]}`);
   return out;

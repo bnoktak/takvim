@@ -23,6 +23,12 @@
 - aktar.js → Google girişi (GIS, 1 saat), "Takvim (uygulama)" takvimi, fark aktarma (ekle/güncelle/sil); ISTEMCI sabiti → depo
 - pencere.js → Menü > Google Takvim; ust.js bağlar, main.js baslat
 
+## Gym programı (js/gym)
+- gym.js → program/hareket doğrulama, not.gym (program kopyası + ekstra), hareketYaz; surum.js kullanır
+- satir.js → hareket satırı (ad, set, tekrar, kg) + sütun başlığı, satırları okuma
+- pencere.js → Menü › Gym programı (ayarlara yazar); ust.js bağlar
+- formAlani.js → Gym notunda program seçimi + ekstra hareket; form.js bağlar
+
 ## Ortak (js/ortak)
 - ortam.js → YEREL_SUNUCU (bilgisayar/telefon sürümü), telefonHazirla (sw.js kaydı); main.js, yedek.js, ust.js kullanır
 - turler.js → türler (ad, simge, miktarli, kategoriler, sureli, aralik), FORM_TURLERI, OLCUMLER
@@ -61,5 +67,5 @@
 - sunucu/kayit.js → veri/takvim.json güvenli yazma (geçici dosya → yerine), yedek/otomatik/ günlük yedek (30 gün) + sürüm yedeği; yedekYaz: elle yedek
 - simge/ → takvim.ico (masaüstü kısayolu), takvim.png (sekme simgesi), takvim-180/192/512.png (telefon, tam kare)
 - sw.js → telefonda dosyaları saklar (önce internet, yoksa saklanan); manifest.webmanifest → ana ekrana ekleme
-- test/ → etkinlikler (yaş, eksik tutar), kayit (dönüştürücü, yedek), dosya (dosyaya kayıt, aktarma), tekrar, ozet (tatil günleri, özet hesabı, tahmin, kilo serisi), arama, esleme (birleştirme, GitHub, eşleme turu), pwa (sw.js listesi), google (olay listesi)
+- test/ → etkinlikler (yaş, eksik tutar), kayit (dönüştürücü, yedek), dosya (dosyaya kayıt, aktarma), tekrar, ozet (tatil günleri, özet hesabı, tahmin, kilo serisi), arama, esleme (birleştirme, GitHub, eşleme turu), pwa (sw.js listesi), gym (program verisi), google (olay listesi)
 - BUYUK-RESIM.md → uzun vadeli plan (yeni parça/özellikte oku); TODOLIST.md → bekleyen işler

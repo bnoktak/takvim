@@ -9,6 +9,7 @@ import { KISAYOLLAR } from './kisayol.js';
 import { YEREL_SUNUCU } from '../ortak/ortam.js';
 import * as esleme from '../esleme/pencere.js';
 import * as google from '../google/pencere.js';
+import * as gym from '../gym/pencere.js';
 
 let kok;
 let dosyaSecici;
@@ -60,6 +61,8 @@ export function ciz() {
     el('details', { class: 'menu' },
       el('summary', { 'aria-label': 'Menü' }, '☰ Menü'),
       el('div', { class: 'menu-icerik' },
+        islem('Gym programı', gym.ac),
+        el('hr'),
         islem('Yedek al', () => yedekAl().then(
           yer => bildirimGoster('Yedek alındı', yer),
           h => bildirimGoster('Yedek alınamadı', h.message, 0))),

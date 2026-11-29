@@ -2,17 +2,19 @@
 // Not alanları (türe göre): miktar ₺, kategori (gelir/gider), sure saat (spor; formda dakika gösterilir),
 // olcum { kilo, sinav, mekik, barfiks, ip, kosu (dk), km (eski) } (takip; sürüm 3'e kadar spor'daydı), son = bitiş günü (tatil),
 // degisken: tutar her ay değişir (gelir/gider) → miktarlar { 'YYYY-MM-DD': ₺ } o günün tutarı.
+// gym: Gym notunda program + hareketler (js/gym/gym.js); ayarlar.gymProgramlari.
 // dogumYili: doğum gününde isteğe bağlı yıl (yaş gösterilir).
 // sabit: tekrarlı notun tüm tekrarları aynı (açarken/taşırken "yalnız bu gün" sorulmaz).
 // Eşleme için (sürüm 3): not.degisti = son değişme zamanı (ms, 0 = bilinmiyor), veri.silinenler = { id: silinme zamanı },
 // ayarlar.degisti = ayarların son değişme zamanı.
 import { gecerliTarih } from '../ortak/tarih.js';
 import { SECILEBILIR, TURLER, OLCUMLER } from '../ortak/turler.js';
+import { notGym, programlar } from '../gym/gym.js';
 
 export const SURUM = 4;
 
 export function bosVeri() {
-  return { surum: SURUM, notlar: {}, silinenler: {}, ayarlar: { gizliOzelGunler: [], ozelGunlerGizli: false, degisti: 0 } };
+  return { surum: SURUM, notlar: {}, silinenler: {}, ayarlar: { gizliOzelGunler: [], ozelGunlerGizli: false, gymProgramlari: [], degisti: 0 } };
 }
 
 const sayi = d => (typeof d === 'number' && isFinite(d) && d >= 0 ? d : null);
@@ -73,6 +75,7 @@ export function donustur(veri) {
     if (n.tur === 'takip' && n.olcum && typeof n.olcum === 'object') {
       n.olcum = Object.fromEntries([...OLCUMLER.map(([k]) => k), 'km'].map(k => [k, sayi(n.olcum[k])]).filter(([, d]) => d != null));
     } else n.olcum = null;
+    n.gym = n.tur === 'spor' ? notGym(n.gym) : null;
     n.degisken = !!tur.miktarli && n.degisken === true;
     n.miktarlar = n.degisken && n.miktarlar && typeof n.miktarlar === 'object'
       ? Object.fromEntries(Object.entries(n.miktarlar).filter(([t, d]) => gecerliTarih(t) && sayi(d) != null))
@@ -85,6 +88,7 @@ export function donustur(veri) {
     ? Object.fromEntries(Object.entries(veri.silinenler).filter(([, z]) => sayi(z) != null))
     : {};
   const ayarlar = { ...bosVeri().ayarlar, ...veri.ayarlar };
+  ayarlar.gymProgramlari = programlar(ayarlar.gymProgramlari);
   ayarlar.degisti = zaman(ayarlar.degisti);
   return { surum: SURUM, notlar, silinenler, ayarlar };
 }
