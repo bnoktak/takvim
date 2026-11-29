@@ -1,7 +1,7 @@
 # Yapılacaklar
 
 ## Sıradaki iş
-- EŞLEME: ESLEME.md onaylandı; adım 1-3 bitti (surum 3, js/esleme, PWA), adım 4: git hazır, kullanıcı GitHub adımlarını yapıyor (ESLEME.md) (aşağıdaki eşleme notlarının güncel hâli orada).
+- EŞLEME: ESLEME.md onaylandı; adım 1-3 bitti (surum 3, js/esleme, PWA), adım 1-4 bitti (site yayında); kullanıcı telefonda eşlemeyi doğrulayacak, sonra adım 5 (Google Takvim) (aşağıdaki eşleme notlarının güncel hâli orada).
 - Kullanıcı deneyecek: hafta görünümü, klavye kısayolları, Çoğalt, doğum yılı/yaş, "Tutarı girilmedi" listesi.
 - Reddedildi: geri al, spor hedef/seri, PDF/çıktı.
 - SEÇİLDİ: A) Google Takvim'e otomatik aktarma (tek yön: uygulama → Google Takvim; telefonun kendi takvimi hatırlatır) + B) GitHub'a yedek (özel depo, geçmişli). Önce plan + onay. Kullanıcıya sorulacak: GitHub hesabı var mı; telefon Android mi iPhone mu; Google hesabı telefonda takvimle bağlı mı. Telefondan eklenen not uygulamaya gelmez (iki yönlü eşleme ayrı, büyük iş) — kullanıcıya açıklandı.
