@@ -598,8 +598,8 @@ button.kalem-miktar.duzelt:hover { background: var(--cam2); }
 .simge-dugme { padding: .25rem .4rem; border: 0; background: transparent; font-size: 1rem; line-height: 1; opacity: .65; cursor: pointer; }
 .simge-dugme:hover { opacity: 1; background: color-mix(in srgb, var(--tehlike) 18%, transparent); }
 .gym-satirlar { display: flex; flex-direction: column; gap: .35rem; width: 100%; }
-.gym-satir { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr) 3.2rem 3.7rem 3.9rem 2rem; gap: .35rem; align-items: center; }
-.gym-satir-baslik { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr) 3.2rem 3.7rem 3.9rem 2rem; gap: .35rem; font-size: .75rem; color: var(--soluk); padding-left: .2rem; }
+.gym-satir { display: grid; grid-template-columns: 1.1rem 5.5rem minmax(0, 1fr) 3.2rem 3.7rem 3.9rem 2rem; gap: .35rem; align-items: center; }
+.gym-satir-baslik { display: grid; grid-template-columns: 1.1rem 5.5rem minmax(0, 1fr) 3.2rem 3.7rem 3.9rem 2rem; gap: .35rem; font-size: .75rem; color: var(--soluk); padding-left: .2rem; }
 .gym-satirlar:not(:has(.gym-satir)) .gym-satir-baslik { display: none; }
 .gym-satir input { width: 100%; min-width: 0; box-sizing: border-box; }
 .gym-alan { display: flex; flex-direction: column; gap: .45rem; align-items: flex-start; }
@@ -612,7 +612,20 @@ button.kalem-miktar.duzelt:hover { background: var(--cam2); }
 .gym-satir input::placeholder { color: transparent; }
 @media (max-width: 560px) {
   .gym-satir-baslik { display: none !important; }
-  .gym-satir { grid-template-columns: repeat(3, minmax(0, 1fr)) 2rem; padding-bottom: .35rem; border-bottom: 1px solid var(--cizgi); }
-  .gym-satir .h-ad { grid-column: 2 / -1; }
+  .gym-satir { grid-template-columns: 1.1rem repeat(3, minmax(0, 1fr)) 2rem; padding-bottom: .35rem; border-bottom: 1px solid var(--cizgi); }
+  .gym-satir .tutamac { grid-row: span 2; }
+  .gym-satir .h-ad { grid-column: 3 / -1; }
   .gym-satir input::placeholder { color: var(--soluk); }
 }
+/* Gym kutuları: formdaki gibi yumuşak, temaya uygun */
+.gym-pencere input { background: rgba(255, 255, 255, .05); border: 1px solid var(--cizgi); border-radius: 9px; padding: .42rem .55rem; color: var(--yazi); transition: border-color .18s, box-shadow .18s, background .18s; }
+.gym-pencere input:hover { background: rgba(255, 255, 255, .08); }
+.gym-pencere input:focus { outline: none; border-color: var(--vurgu); box-shadow: 0 0 0 3px color-mix(in srgb, var(--vurgu) 25%, transparent); }
+.tutamac { cursor: grab; color: var(--soluk); text-align: center; user-select: none; touch-action: none; font-size: 1rem; line-height: 1; opacity: .6; }
+.tutamac:hover { opacity: 1; }
+.gym-satir.tasiniyor { opacity: .7; }
+.gym-satir.tasiniyor .tutamac { cursor: grabbing; }
+.gym-satir.tasiniyor input { border-color: var(--vurgu); }
+/* Sayı kutularında yukarı/aşağı okları yok */
+input[type=number] { -moz-appearance: textfield; appearance: textfield; }
+input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }

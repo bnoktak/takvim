@@ -1,7 +1,7 @@
 // Gym programı: veri temizleme, notta program kopyası, kayıtta korunma.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { programlar, notGym, gymOlustur, hareketYaz } from '../js/gym/gym.js';
+import { programlar, notGym, gymOlustur, hareketYaz, benzerAdlar } from '../js/gym/gym.js';
 import { donustur } from '../js/kayit/surum.js';
 
 const ust = { id: 'u', ad: 'Üst gün', hareketler: [{ bolge: 'Göğüs', ad: 'Şınav', set: 3, tekrar: 10, kg: null }] };
@@ -40,4 +40,10 @@ test('hareket yazısı', () => {
   assert.equal(hareketYaz({ ad: 'Bench', set: 4, tekrar: 8, kg: 62.5 }), 'Bench — 4×8 · 62,5 kg');
   assert.equal(hareketYaz({ ad: 'Plank', set: null, tekrar: null, kg: null }), 'Plank');
   assert.equal(hareketYaz({ bolge: 'Göğüs', ad: 'Bench', set: 4, tekrar: 8, kg: null }), 'Göğüs: Bench — 4×8');
+});
+
+test('benzer adlar: Türkçe harf, büyük/küçük, boşluk farkı yakalanır', () => {
+  assert.deepEqual(benzerAdlar(['Göğüs', 'Gögüs', 'göğüs ', 'Sırt', 'Sirt', 'Bacak', 'Bacak', null]), [['Göğüs', 'Gögüs', 'göğüs'], ['Sırt', 'Sirt']]);
+  assert.deepEqual(benzerAdlar(['Bench press', 'Benchpress']), [['Bench press', 'Benchpress']]);
+  assert.deepEqual(benzerAdlar(['Omuz', 'Kol']), []);
 });

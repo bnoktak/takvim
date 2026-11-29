@@ -2,6 +2,7 @@
 import { el } from '../ortak/dom.js';
 import * as depo from '../kayit/depo.js';
 import { hareketSatiri, satirBasligi, satirlariOku, silDugmesi } from './satir.js';
+import { benzerAdlar } from './gym.js';
 
 const yeniId = () => `p${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
 
@@ -20,11 +21,21 @@ export function ac() {
   const d = document.getElementById('sor');
   const liste = el('div', { class: 'gym-programlar' }, depo.ayarlar().gymProgramlari.map(programKutusu));
   const hata = el('p', { class: 'esleme-hata' });
+  let uyarilan = '';
   const kaydet = () => {
     const programlar = [...liste.querySelectorAll('.gym-program')].map(k => ({
       id: k.dataset.id, ad: k.querySelector('.p-ad').value.trim(), hareketler: satirlariOku(k),
     }));
     if (programlar.some(p => !p.ad)) { hata.textContent = 'Her programa bir ad yaz.'; return; }
+    // Göğüs / Gögüs gibi: bir kez uyarır; aynen yeniden Kaydet'e basılırsa kaydeder
+    const hepsi = programlar.flatMap(p => p.hareketler);
+    const benzer = [...benzerAdlar(hepsi.map(h => h.bolge)), ...benzerAdlar(hepsi.map(h => h.ad))];
+    const imza = JSON.stringify(benzer);
+    if (benzer.length && imza !== uyarilan) {
+      uyarilan = imza;
+      hata.textContent = `Benzer yazılmış adlar: ${benzer.map(g => g.join(' / ')).join(', ')}. Aynıysa düzelt; farklıysa yeniden Kaydet'e bas.`;
+      return;
+    }
     depo.ayarGuncelle({ gymProgramlari: programlar });
     d.close();
   };

@@ -49,3 +49,17 @@ export function hareketYaz(h) {
   const ad = h.bolge ? `${h.bolge}: ${h.ad}` : h.ad;
   return sayilar.length ? `${ad} — ${sayilar.join(' · ')}` : ad;
 }
+
+// Yazımı farklı ama aynı olabilecek adlar (Göğüs / Gögüs / göğüs): Türkçe harf, büyük/küçük ve boşluk farkı
+const HARF = { ç: 'c', ğ: 'g', ı: 'i', ö: 'o', ş: 's', ü: 'u', â: 'a', î: 'i' };
+const sade = s => s.toLocaleLowerCase('tr').replace(/[çğıöşüâî]/g, h => HARF[h]).replace(/\s+/g, '');
+export function benzerAdlar(adlar) {
+  const gruplar = new Map();
+  for (const a of adlar) {
+    if (!a) continue;
+    const k = sade(a);
+    if (!gruplar.has(k)) gruplar.set(k, new Set());
+    gruplar.get(k).add(a.trim());
+  }
+  return [...gruplar.values()].filter(g => g.size > 1).map(g => [...g]);
+}

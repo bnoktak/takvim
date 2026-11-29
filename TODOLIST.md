@@ -3,6 +3,7 @@
 ## Sıradaki iş
 - EŞLEME bitti (ESLEME.md): eşleme, PWA, site, Google Takvim aktarma çalışıyor. Kullanıcı ilk hatırlatmanın (gelir 09:00 / gider 19:00) iPhone'da gelip gelmediğini söyleyecek. Kod değişince: commit + kullanıcı git push.
 - Kullanıcı deneyecek: hafta görünümü, klavye kısayolları, Çoğalt, doğum yılı/yaş, "Tutarı girilmedi" listesi.
+- Fikir (kullanıcı söyledi): Özet'te Gym hareket takibi (aynı adlı hareketlerin kg/tekrar gelişimi); listede tuhaf/yanlış yazılmış adlar orada da göze çarpar.
 - Reddedildi: geri al, spor hedef/seri, PDF/çıktı.
 - SEÇİLDİ: A) Google Takvim'e otomatik aktarma (tek yön: uygulama → Google Takvim; telefonun kendi takvimi hatırlatır) + B) GitHub'a yedek (özel depo, geçmişli). Önce plan + onay. Kullanıcıya sorulacak: GitHub hesabı var mı; telefon Android mi iPhone mu; Google hesabı telefonda takvimle bağlı mı. Telefondan eklenen not uygulamaya gelmez (iki yönlü eşleme ayrı, büyük iş) — kullanıcıya açıklandı.
 - Cevaplar: GitHub hesabı var; telefon iPhone; Google hesabı telefonda giriş yapılı.

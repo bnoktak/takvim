@@ -24,8 +24,8 @@
 - pencere.js → Menü > Google Takvim; ust.js bağlar, main.js baslat
 
 ## Gym programı (js/gym)
-- gym.js → program/hareket doğrulama, not.gym (program kopyası + ekstra), hareketYaz; surum.js kullanır
-- satir.js → hareket satırı (bölge önerili, ad, set, tekrar, kg, 🗑️) + sütun başlığı, satırları okuma
+- gym.js → program/hareket doğrulama, not.gym (program kopyası + ekstra), hareketYaz, benzerAdlar (Türkçe harf/büyük-küçük farkı); surum.js kullanır
+- satir.js → hareket satırı (⠿ sürükle, bölge, ad, set, tekrar, kg, 🗑️) + sütun başlığı, satırları okuma
 - pencere.js → Menü › Gym programı (ayarlara yazar); ust.js bağlar
 - formAlani.js → Gym notunda program seçimi + ekstra hareket; form.js bağlar
 
