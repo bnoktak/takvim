@@ -6,7 +6,7 @@ import { bugun } from '../ortak/tarih.js';
 import { olaylar, ZAMAN_DILIMI } from './olaylar.js';
 
 // Google Cloud'daki OAuth istemci kimliği (gizli değil). Boşsa aktarma kapalı.
-export const ISTEMCI = '';
+export const ISTEMCI = '1094168023956-8q5ulnds19hhb6ve66bikduql4ormfmm.apps.googleusercontent.com';
 const KAPSAM = 'https://www.googleapis.com/auth/calendar.app.created';
 const API = 'https://www.googleapis.com/calendar/v3';
 const TAKVIM_ADI = 'Takvim (uygulama)';
