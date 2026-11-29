@@ -639,6 +639,6 @@ input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer
 .gym-artti { color: var(--gelir); text-align: right; }
 .gym-azaldi { color: var(--gider); text-align: right; }
 .gym-ozet-grafik { padding: .2rem .4rem .6rem; }
-/* Gym seçiliyken not penceresi geniş; set/tekrar/kg ortalı */
-#form:has(.gym-alan:not([hidden])) { width: min(640px, calc(100vw - 2rem)); }
+/* Not penceresi her türde geniş; set/tekrar/kg ortalı */
+#form { width: min(640px, calc(100vw - 2rem)); }
 .gym-satir input[type=number] { text-align: center; }
