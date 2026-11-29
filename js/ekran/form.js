@@ -47,7 +47,7 @@ function goster(mod, not, tarih, gezinme = null, { kaynak = null, yon = 0 } = {}
     el('div', { class: 'form-ust' },
       el('h2', {}, mod === 'yeni' ? (not ? 'Notun kopyası' : 'Yeni not') : mod === 'yalniz' ? 'Yalnız bu günü değiştir' : 'Notu düzenle'),
       gezinme ? el('span', { class: 'gezinme', title: 'Fare tekeriyle notlar arasında geç' }, `${gezinme.i + 1} / ${gezinme.liste.length}`) : null),
-    el('label', {}, 'Başlık', el('input', { name: 'baslik', required: true, maxlength: 120, value: v.baslik, autocomplete: 'off' })),
+    el('label', { class: 'baslik-alan' }, 'Başlık', el('input', { name: 'baslik', required: true, maxlength: 120, value: v.baslik, autocomplete: 'off' })),
     el('fieldset', { class: 'secim tur-secim' }, el('legend', {}, 'Tür'),
       FORM_TURLERI.map(t => el('label', {}, el('input', { type: 'radio', name: 'tur', value: t.deger, checked: formTur(v.tur) === t.deger }),
         el('span', { class: 'tur-simge', 'aria-hidden': 'true' }, t.simge), t.ad))),
@@ -110,6 +110,8 @@ function goster(mod, not, tarih, gezinme = null, { kaynak = null, yon = 0 } = {}
     alan('miktar').required = ft === 'para' && kat && !degisken;
     ac('.sure-alan', !!TURLER[ft]?.sureli);
     ac('.olcum-alan', ft === 'takip');
+    ac('.baslik-alan', ft !== 'spor'); // Gym'in başlığı hep "Gym"
+    alan('baslik').required = ft !== 'spor';
     ac('.dogum-alan', ft === 'dogum');
     const tatil = ft === 'tatil';
     ac('.son-alan', tatil);
@@ -201,7 +203,7 @@ function kaydet(mod, not, tarih, fd) {
   const kart = tur === 'gider' && fd.get('kat-gider') === 'kart';
   const olcum = Object.fromEntries(OLCUMLER.map(([k]) => [k, sayiOku(fd.get(k))]).filter(([, d]) => d != null));
   const deger = {
-    baslik: fd.get('baslik').trim(),
+    baslik: tur === 'spor' ? TURLER.spor.ad : fd.get('baslik').trim(),
     tur,
     onemli: !!not?.onemli, // işaret formdan kalktı; eski notlarda korunur
     sabit: mod === 'yalniz' ? false : tip !== 'yok' && !t.aralik && fd.get('sabit') === 'on' && fd.get('degisken') !== 'on',
