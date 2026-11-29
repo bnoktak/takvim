@@ -7,7 +7,7 @@
 
 ## Kayıt (js/kayit)
 - depo.js → tüm veri işlemleri (miktarGir: tek günün tutarı), abonelik, kayitDinle (kayıt hatası; 5 sn'de bir yeniden dener); açılışta eski sürümse önce yedekle sonra dönüştürüp yaz → surum.js
-- surum.js → veri biçimi (SURUM 3: not.degisti, silinenler, ayarlar.degisti — eşleme için), dönüştürücü 1→2→3, doğrulama → turler.js, tarih.js
+- surum.js → veri biçimi (SURUM 4: not.degisti, silinenler, ayarlar.degisti — eşleme için; 3→4 Gym ölçümleri → Takip notu), dönüştürücü 1→2→3→4, doğrulama → turler.js, tarih.js
 - dosya.js → asıl arka uç: /api/veri (GET/PUT) → veri/takvim.json; sıralı gönderim; dosya yoksa tarayıcıdaki notları bir kez aktarır
 - yerel.js → (eski) localStorage `takvim-veri`; eski sürüm kopyası `takvim-veri-yedek-surumN` (üzerine yazılmaz)
 - yedek.js → Yedek al: /api/yedek ile yedek/ klasörüne yazar; yedekten yükle → depo, surum
@@ -37,7 +37,7 @@
 
 ## Hesap
 - js/tekrar/tekrar.js → hepsiAyni (sabit/doğum günü: sormadan tümü); notun düştüğü günler (tekrar; aylıkta isteğe bağlı hafta sonu/resmî tatil → önceki iş günü; tatilde tarih–son arası), tekrariKaydir → tarih.js, ozelgunler.js
-- js/ozet/hesap.js → aylikOzet (spor+halısaha saati, maç, şınav/mekik/barfiks/ip/koşu dk, kilo ilk/son/geçen ay farkı; yalnız bugüne kadar → tekrar.js
+- js/ozet/hesap.js → aylikOzet (gym+halısaha saati, maç; Takip notlarından şınav/mekik/barfiks/ip/koşu dk, kilo ilk/son/geçen ay farkı; yalnız bugüne kadar → tekrar.js
 - js/arama/ara.js → not + hazır gün arama (Türkçe harf farkı yok; yaklaşan önce) → tekrar.js; kutu.js → üst çubuktaki kutu + sonuç listesi (ust.js .arama'yı korur) → ara, depo, durum, form, ozelgunler
 - js/ozelgunler/ozelgunler.js, hicri.js → hazır günler, bayram/kandil (tarayıcının hicri takvimi)
 
@@ -51,7 +51,7 @@
 - kiloGrafik.js → son 12 ay kilo çizgi grafiği (SVG, üstüne gelince değer)
 - gun.js → seçili günün notları → kalem, form
 - liste.js → Tutarı girilmedi / Bugün / Geciken / Yaklaşanlar (tatil bir kez) → kalem, form
-- form.js → not penceresi (Çoğalt düğmesi; doğum gününde doğum yılı); türün altında yalnız o türün alanları (Gelir/Gider → kategori → miktar; spor süre+ölçümler; halısaha süre; tatil bitiş); tıklanan yerden büyüyerek açılır, tekerle notlar arası kayarak geçer → turler, depo
+- form.js → not penceresi (Çoğalt düğmesi; doğum gününde doğum yılı); türün altında yalnız o türün alanları (Gelir/Gider → kategori → miktar; gym süre; takip ölçümler; halısaha süre; tatil bitiş); tıklanan yerden büyüyerek açılır, tekerle notlar arası kayarak geçer → turler, depo
 - daralt.js → geniş ekranda sol/sağ sütunu ince şeride daraltır (bu cihazda hatırlanır; main.js'de en son çizilir)
 - js/uyari/uyari.js → saatli not uyarısı (uygulama açıkken)
 

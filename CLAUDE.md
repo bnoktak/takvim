@@ -1,5 +1,5 @@
 # Takvim
-Kişisel takvim: günlere not (yapılacak, doğum günü, gelir/gider, spor, halısaha, tatil, diğer), tekrar,
+Kişisel takvim: günlere not (yapılacak, doğum günü, gelir/gider, gym, takip (ölçümler), halısaha, tatil, diğer), tekrar,
 Bugün/Yaklaşanlar, saatli uyarı, hazır özel günler, ay/yıl görünümü, aylık spor özeti.
 İleride: hesap/bütçe, en son Firebase + telefon. Uzun vadeli plan: BUYUK-RESIM.md (yeni parça/özellikte oku).
 Harita: MINDMAP.md. Bekleyen işler: TODOLIST.md.
@@ -12,7 +12,7 @@ Git: commit kimliği bk / noreply (depo ayarı); push kullanıcının girişiyle
 ## Kayıt kararı
 - Şimdi: uygulama klasöründe `veri/takvim.json` (yerel sunucu yazar; klasörü kopyalamak taşımaya yeter). Uygulama kısayol/baslat.vbs ile açılmalı. Eski localStorage notları dosya yokken bir kez aktarılır, tarayıcıdaki kopya silinmez. Sonra: Firebase (Google girişi), tek belge.
 - Güvenli yazma: geçici dosya → yerine koy. Otomatik yedek: `yedek/otomatik/` (günde bir, son 30 gün; sürüm değişince `takvim-surumN.json`).
-- Biçim: `{ surum: 3, notlar: {id: not}, silinenler: {id: zaman}, ayarlar }`; her notta `degisti` (ms). depo.js değişince zamanı yazar; yedekten yükleme her şeyi "şimdi" sayar. Biçim değişirse surum.js'de dönüştürücü; açılışta eski veri önce yedeklenir.
+- Biçim: `{ surum: 4, notlar: {id: not}, silinenler: {id: zaman}, ayarlar }`; her notta `degisti` (ms). depo.js değişince zamanı yazar; yedekten yükleme her şeyi "şimdi" sayar. Biçim değişirse surum.js'de dönüştürücü; açılışta eski veri önce yedeklenir.
 - Yedek: "Yedek al" sunucu üzerinden `yedek/takvim-yedek-TARIH.json` yazar (aynı gün ikincisi -2, üzerine yazmaz). Simge: `simge/` (masaüstü kısayolu takvim.ico).
 - Eşleme: özel GitHub deposu `bnoktak/takvim-veri` (takvim.json); anahtar yalnız cihazın tarayıcısında, asla dosyaya/depoya yazılmaz. Ayrıntı: ESLEME.md, kod js/esleme/.
 - Arka uç arayüzü: `{ oku(), yaz(veri), yedekle?(eski), dinle?(cb) }`.
@@ -32,9 +32,9 @@ Git: commit kimliği bk / noreply (depo ayarı); push kullanıcının girişiyle
 - Yalnız tekrarlı Gelir → Maaş ve Gider → Kart notunda "tutar her ay değişir" (degisken): miktar sorulmaz; her günün tutarı `miktarlar[tarih]`e listeden "Tutarı gir" ile girilir. Girilmemiş günde son girilen tutar soluk tahmin (~) olarak görünür. Tümünü düzenleyip tarihi değiştirince eski tutarlar eski günlerde kalır.
 - Doğum günü hep "Her yıl", bitişsiz; Gelir → Maaş ve Gider → Kart hep "Her ay"; ikisinde formda tekrar seçimi gösterilmez. Halısaha'da bitiş yok.
 - "Tutar her ay değişir" ile "Tüm tekrarlar aynı" birlikte seçilemez.
-- Spor: süre (formda dakika, kayıtta saat) + isteğe bağlı ölçümler (kilo, koşu, mekik, barfiks, şınav, ip atlama adet); koşu dakika (`kosu`; eski `km` korunur, gösterilmez); "kilo" = vücut ağırlığı. Halısaha her maç 1 saat (sorulmaz), spor saatine sayılır.
+- Gym (kayıtta tür anahtarı `spor` kalır): yalnız süre (formda dakika, kayıtta saat). Takip (`takip`, mavi): ölçümler (kilo, koşu, mekik, barfiks, şınav, ip atlama adet); koşu dakika (`kosu`; eski `km` korunur, gösterilmez); "kilo" = vücut ağırlığı. Sürüm 4'te eski Gym ölçümleri aynı günlere `<id>-takip` notuna taşındı. Halısaha her maç 1 saat (sorulmaz), spor saatine sayılır.
 - Tatil: başlangıç–bitiş (`son`), tekrar yok; Yaklaşanlar'da bir kez görünür; sürüklenince tümü kayar.
-- Özet iki bölüm: Spor (yalnız bugüne kadarki günler; son 12 ay kilo grafiği) ve Para (ayın tamamı; tutarı girilmemiş kalemler toplama girmez, sayısı yazılır). Dağılımda her not ayrı satır. Ay/yıl sonu tahmini kullanıcı isteğiyle Özet'ten kaldırıldı (hesap.paraTahmini duruyor).
+- Özet iki bölüm: Spor (gym+halısaha saati, Takip ölçümleri; yalnız bugüne kadarki günler; son 12 ay kilo grafiği) ve Para (ayın tamamı; tutarı girilmemiş kalemler toplama girmez, sayısı yazılır). Dağılımda her not ayrı satır. Ay/yıl sonu tahmini kullanıcı isteğiyle Özet'ten kaldırıldı (hesap.paraTahmini duruyor).
 - Formda saat, uyarı ve "önemli" işareti yok (kullanıcı isteği); eski notlardaki değerler korunur. Form sırası: tür ayrıntıları → tarih + tekrar + bitiş (tek satır) → açıklama. Tekrar sırası: yok, haftanın günleri, her gün, her ay, her yıl. Kutu içi örnek yazısı yok.
 - Renkler: gider kırmızı, gelir yeşil, tatil sarı, doğum günü pembe; hazır günler resmî (turuncu) / dinî (turkuaz) / diğer özel (lila).
 - Sürükle-bırak ve sütun daraltma yalnız bilgisayarda (geniş ekran).

@@ -85,10 +85,32 @@ test('dönüştürücü 1→2: eski türler yeni türlere geçer, yeni alanlar t
     t: { baslik: 't', tarih: '2026-01-05', tur: 'tatil', son: '2026-01-01' },
     k: { baslik: 'k', tarih: '2026-01-01', tur: 'gider', kategori: 'maas' },
   } }).notlar;
-  assert.deepEqual(s.s.olcum, { kilo: 80 });
+  assert.equal(s.s.olcum, null); // 3 → 4: ölçüm Takip notuna taşındı
+  assert.deepEqual(s['s-takip'].olcum, { kilo: 80 });
   assert.equal(s.s.sure, 1.5);
   assert.equal(s.t.son, null); // bitiş başlangıçtan önce olamaz
   assert.equal(s.k.kategori, 'diger'); // giderde "maaş" yok
+});
+
+test('3 → 4: Gym ölçümleri aynı günlere Takip notuna taşınır, iki cihazda aynı sonuç', () => {
+  const eski = { surum: 3, notlar: {
+    g: { baslik: 'Gym', tarih: '2026-03-02', tur: 'spor', sure: 1, degisti: 7, olcum: { kilo: 81, barfiks: 10, km: 3 },
+      tekrar: { tip: 'hafta', gunler: [1] }, atlanan: ['2026-03-09'] },
+    h: { baslik: 'Gym', tarih: '2026-03-03', tur: 'spor', sure: 1, olcum: {} },
+  } };
+  const v = donustur(eski);
+  assert.equal(v.surum, SURUM);
+  assert.equal(v.notlar.g.olcum, null);
+  assert.equal(v.notlar.g.sure, 1);
+  const t = v.notlar['g-takip'];
+  assert.equal(t.tur, 'takip');
+  assert.deepEqual(t.olcum, { kilo: 81, barfiks: 10, km: 3 });
+  assert.deepEqual(t.tekrar, eski.notlar.g.tekrar);
+  assert.deepEqual(t.atlanan, ['2026-03-09']);
+  assert.equal(t.degisti, 7);
+  assert.equal(v.notlar['h-takip'], undefined); // ölçümü yoksa not açılmaz
+  assert.deepEqual(donustur(eski), v);
+  assert.deepEqual(donustur(v), v); // ikinci kez değişmez
 });
 
 test('açılışta eski sürüm: önce ayrı anahtara yedek, sonra yeni biçim kaydedilir', async () => {

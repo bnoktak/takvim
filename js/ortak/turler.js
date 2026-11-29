@@ -6,7 +6,8 @@ export const TURLER = {
   dogum: { ad: 'Doğum günü', simge: '🎂', yillik: true },
   gelir: { ad: 'Gelir', simge: '💰', miktarli: true, isaret: '+', kategoriler: { maas: 'Maaş', kira: 'Kira', diger: 'Diğer' } },
   gider: { ad: 'Gider', simge: '💳', miktarli: true, isaret: '−', kategoriler: { kredi: 'Ev kredisi', araba: 'Araba kredisi', kart: 'Kredi kartı', diger: 'Diğer' } }, // 'kredi' anahtarı eski notlar için korunur
-  spor: { ad: 'Spor', simge: '🏋️', sureli: true },
+  spor: { ad: 'Gym', simge: '🏋️', sureli: true }, // anahtar 'spor' kalır (eski notlar)
+  takip: { ad: 'Takip', simge: '📏' }, // ölçümler (OLCUMLER)
   halisaha: { ad: 'Halısaha', simge: '⚽', sabitSure: 1 }, // her maç 1 saat
   tatil: { ad: 'Tatil', simge: '🏖️', aralik: true },
   diger: { ad: 'Diğer', simge: '📌' },
@@ -14,14 +15,14 @@ export const TURLER = {
 };
 
 // Kaydedilebilen türler
-export const SECILEBILIR = ['yapilacak', 'dogum', 'gelir', 'gider', 'spor', 'halisaha', 'tatil', 'diger'];
+export const SECILEBILIR = ['yapilacak', 'dogum', 'gelir', 'gider', 'spor', 'takip', 'halisaha', 'tatil', 'diger'];
 
 // Formdaki tür seçenekleri: 'para' seçilince Gelir | Gider sorulur
 export const FORM_TURLERI = [
-  ['yapilacak'], ['dogum'], ['para', 'Gelir/Gider', '💰'], ['spor'], ['halisaha'], ['tatil'], ['diger'],
+  ['yapilacak'], ['dogum'], ['para', 'Gelir/Gider', '💰'], ['spor'], ['takip'], ['halisaha'], ['tatil'], ['diger'],
 ].map(([k, ad, simge]) => ({ deger: k, ad: ad ?? TURLER[k].ad, simge: simge ?? TURLER[k].simge }));
 
-// Spor notunda isteğe bağlı ölçümler. (Eski 'km' alanı kayıtta korunur, gösterilmez.)
+// Takip notunda ölçümler. (Eski 'km' alanı kayıtta korunur, gösterilmez.)
 // Formda ilk ikisi yan yana geniş, kalan dördü tek satırda küçük kutu
 export const OLCUMLER = [['kilo', 'Vücut ağırlığı (kg)', 0.1], ['kosu', 'Koşu / yürüyüş (dk)', 1],
   ['mekik', 'Mekik', 1], ['barfiks', 'Barfiks', 1], ['sinav', 'Şınav', 1], ['ip', 'İp atlama', 1]];

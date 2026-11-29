@@ -109,7 +109,7 @@ function goster(mod, not, tarih, gezinme = null, { kaynak = null, yon = 0 } = {}
     form.querySelectorAll('input[name=yon]').forEach(i => { i.required = ft === 'para'; });
     alan('miktar').required = ft === 'para' && kat && !degisken;
     ac('.sure-alan', !!TURLER[ft]?.sureli);
-    ac('.olcum-alan', ft === 'spor');
+    ac('.olcum-alan', ft === 'takip');
     ac('.dogum-alan', ft === 'dogum');
     const tatil = ft === 'tatil';
     ac('.son-alan', tatil);
@@ -209,7 +209,7 @@ function kaydet(mod, not, tarih, fd) {
     miktar: t.miktarli ? paraOku(fd.get('miktar')) : null,
     kategori: t.kategoriler ? fd.get(`kat-${tur}`) || 'diger' : null,
     sure: t.sureli && sayiOku(fd.get('sure')) != null ? sayiOku(fd.get('sure')) / 60 : null, // formda dakika, kayıtta saat
-    olcum: tur === 'spor' && (Object.keys(olcum).length || not?.olcum?.km != null)
+    olcum: tur === 'takip' && (Object.keys(olcum).length || not?.olcum?.km != null)
       ? { ...(not?.olcum?.km != null ? { km: not.olcum.km } : {}), ...olcum } : null,
     son: t.aralik ? fd.get('son') || null : null,
     dogumYili: tur === 'dogum' && Number.isInteger(sayiOku(fd.get('dogumYili'))) ? sayiOku(fd.get('dogumYili')) : null,
@@ -246,7 +246,6 @@ const formTur = tur => (PARA_TUR.includes(tur) ? 'para' : tur);
 function ayrintiAlani(v) {
   const sayiAlan = (ad, etiket, adim, deger, { placeholder, ...ek } = {}) => el('label', ek, etiket,
     el('input', { type: 'number', name: ad, min: 0, step: String(adim), inputmode: 'decimal', placeholder, value: deger ?? '' }));
-  const olcumVar = !!v.olcum && Object.keys(v.olcum).length > 0;
   return el('div', { class: 'ayrinti' },
     el('div', { class: 'para-alan' },
       el('fieldset', { class: 'secim' }, el('legend', {}, 'Gelir mi, gider mi?'),
@@ -262,7 +261,7 @@ function ayrintiAlani(v) {
     el('label', { class: 'dogum-alan' }, 'Doğum yılı',
       el('input', { type: 'number', name: 'dogumYili', min: 1900, max: new Date().getFullYear(), step: 1, inputmode: 'numeric', value: v.dogumYili ?? '' })),
     sayiAlan('sure', 'Süre', 5, v.sure != null ? Math.round(v.sure * 60) : null, { class: 'sure-alan', placeholder: 'dakika' }),
-    el('details', { class: 'olcum-alan', open: olcumVar },
+    el('details', { class: 'olcum-alan', open: true },
       el('summary', {}, 'Ölçümler'),
       el('div', { class: 'olcum-izgara' }, OLCUMLER.map(([k, ad, adim]) => sayiAlan(k, ad, adim, v.olcum?.[k])))),
   );

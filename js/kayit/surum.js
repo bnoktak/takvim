@@ -1,6 +1,6 @@
 // Veri biçimi, sürüm ve dönüştürücü. Biçim değişirse SURUM artar ve donustur'e adım eklenir.
 // Not alanları (türe göre): miktar ₺, kategori (gelir/gider), sure saat (spor; formda dakika gösterilir),
-// olcum { kilo, sinav, mekik, barfiks, ip, kosu (dk), km (eski) } (spor), son = bitiş günü (tatil),
+// olcum { kilo, sinav, mekik, barfiks, ip, kosu (dk), km (eski) } (takip; sürüm 3'e kadar spor'daydı), son = bitiş günü (tatil),
 // degisken: tutar her ay değişir (gelir/gider) → miktarlar { 'YYYY-MM-DD': ₺ } o günün tutarı.
 // dogumYili: doğum gününde isteğe bağlı yıl (yaş gösterilir).
 // sabit: tekrarlı notun tüm tekrarları aynı (açarken/taşırken "yalnız bu gün" sorulmaz).
@@ -9,7 +9,7 @@
 import { gecerliTarih } from '../ortak/tarih.js';
 import { SECILEBILIR, TURLER, OLCUMLER } from '../ortak/turler.js';
 
-export const SURUM = 3;
+export const SURUM = 4;
 
 export function bosVeri() {
   return { surum: SURUM, notlar: {}, silinenler: {}, ayarlar: { gizliOzelGunler: [], ozelGunlerGizli: false, degisti: 0 } };
@@ -28,6 +28,22 @@ function v1den2ye(notlar) {
   }
 }
 
+// 3 → 4: spor (Gym) notundaki ölçümler aynı günlere ayrı bir Takip notuna taşınır.
+// Kimlik ve zaman sabit (id-takip, aynı degisti): iki cihaz ayrı dönüştürse de aynı sonuç çıkar.
+function v3den4e(notlar) {
+  for (const [id, n] of Object.entries(notlar)) {
+    if (n?.tur !== 'spor' || !n.olcum || typeof n.olcum !== 'object') continue;
+    const olcum = Object.fromEntries(Object.entries(n.olcum).filter(([, d]) => sayi(d) != null));
+    delete n.olcum;
+    const yeni = `${id}-takip`;
+    if (!Object.keys(olcum).length || notlar[yeni]) continue;
+    notlar[yeni] = {
+      baslik: 'Ölçümler', tur: 'takip', tarih: n.tarih, olcum, aciklama: '',
+      tekrar: structuredClone(n.tekrar ?? { tip: 'yok' }), atlanan: [...(n.atlanan ?? [])], yapilan: [], degisti: n.degisti,
+    };
+  }
+}
+
 // Eski ya da eksik veriyi güncel biçime getirir; bozuksa hata verir. Gelen veriyi değiştirmez.
 export function donustur(veri) {
   if (veri == null) return bosVeri();
@@ -39,6 +55,7 @@ export function donustur(veri) {
   const notlar = veri.notlar ?? {};
   if (typeof notlar !== 'object' || Array.isArray(notlar)) throw new Error('Veri bozuk: notlar okunamadı.');
   if (veri.surum === 1) v1den2ye(notlar);
+  if (veri.surum < 4) v3den4e(notlar);
 
   for (const [id, n] of Object.entries(notlar)) {
     if (!n || typeof n.baslik !== 'string' || !gecerliTarih(n.tarih)) throw new Error('Veri bozuk: hatalı not var.');
@@ -53,7 +70,7 @@ export function donustur(veri) {
     n.sabit = n.sabit === true;
     n.kategori = tur.kategoriler ? (n.kategori in tur.kategoriler ? n.kategori : 'diger') : null;
     n.sure = tur.sureli ? sayi(n.sure) : null;
-    if (n.tur === 'spor' && n.olcum && typeof n.olcum === 'object') {
+    if (n.tur === 'takip' && n.olcum && typeof n.olcum === 'object') {
       n.olcum = Object.fromEntries([...OLCUMLER.map(([k]) => k), 'km'].map(k => [k, sayi(n.olcum[k])]).filter(([, d]) => d != null));
     } else n.olcum = null;
     n.degisken = !!tur.miktarli && n.degisken === true;

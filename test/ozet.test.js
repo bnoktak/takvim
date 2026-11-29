@@ -12,19 +12,23 @@ test('tatil: başlangıç–bitiş arası her gün, ay sınırında kesilir', ()
   assert.deepEqual(olusumlar({ ...t, atlanan: ['2026-08-01'] }, '2026-08-01', '2026-08-31'), ['2026-08-02']);
 });
 
-test('özet: spor + halısaha saatleri, ölçümler, kilo farkı; gelecek sayılmaz', () => {
+test('özet: gym + halısaha saatleri, Takip ölçümleri, kilo farkı; gelecek sayılmaz', () => {
   const notlar = [
-    not({ tur: 'spor', tarih: '2026-10-20', sure: 1, olcum: { kilo: 82 } }),
-    not({ tur: 'spor', tarih: '2026-11-03', sure: 1.5, olcum: { kilo: 81, sinav: 30, kosu: 25 } }),
-    not({ tur: 'spor', tarih: '2026-11-10', sure: 1, olcum: { kilo: 80.4, sinav: 20, mekik: 40 } }),
+    not({ tur: 'takip', tarih: '2026-10-20', olcum: { kilo: 82 } }),
+    not({ tur: 'spor', tarih: '2026-11-03', sure: 1.5 }),
+    not({ tur: 'takip', tarih: '2026-11-03', olcum: { kilo: 81, sinav: 30, kosu: 25 } }),
+    not({ tur: 'spor', tarih: '2026-11-10', sure: 1 }),
+    not({ tur: 'takip', tarih: '2026-11-10', olcum: { kilo: 80.4, sinav: 20, mekik: 40 } }),
+    not({ tur: 'spor', tarih: '2026-11-11', sure: 0, olcum: { kilo: 50, sinav: 99 } }), // gym'de ölçüm sayılmaz
     not({ tur: 'halisaha', tarih: '2026-11-05', sure: 1, tekrar: { tip: 'hafta', gunler: [4] } }), // her perşembe
-    not({ tur: 'spor', tarih: '2026-11-25', sure: 2, olcum: { kilo: 70 } }), // bugünden sonra
+    not({ tur: 'spor', tarih: '2026-11-25', sure: 2 }), // bugünden sonra
+    not({ tur: 'takip', tarih: '2026-11-25', olcum: { kilo: 70 } }),
     not({ tur: 'yapilacak', tarih: '2026-11-04', sure: 9 }),
   ];
   const o = aylikOzet(notlar, '2026-11', '2026-11-20');
   assert.equal(o.mac, 3); // 5, 12, 19 Kasım
   assert.equal(o.saat, 5.5);
-  assert.equal(o.sporGunu, 2);
+  assert.equal(o.sporGunu, 3);
   assert.equal(o.sinav, 50);
   assert.equal(o.mekik, 40);
   assert.equal(o.kosu, 25);
@@ -70,10 +74,10 @@ test('tahmin: girilmemiş değişken tutar son girilenle dolar, tutarsız kalem 
 test('kilo serisi: aralıktaki tartılar sıralı, bugünden sonrası yok', async () => {
   const { kiloSerisi } = await import('../js/ozet/hesap.js');
   const notlar = [
-    not({ tur: 'spor', tarih: '2026-03-01', olcum: { kilo: 84 } }),
-    not({ tur: 'spor', tarih: '2025-01-01', olcum: { kilo: 90 } }), // aralık dışı
-    not({ tur: 'spor', tarih: '2026-11-25', olcum: { kilo: 79 } }), // gelecek
-    not({ tur: 'spor', tarih: '2026-06-10', olcum: { kilo: 82 } }),
+    not({ tur: 'takip', tarih: '2026-03-01', olcum: { kilo: 84 } }),
+    not({ tur: 'takip', tarih: '2025-01-01', olcum: { kilo: 90 } }), // aralık dışı
+    not({ tur: 'takip', tarih: '2026-11-25', olcum: { kilo: 79 } }), // gelecek
+    not({ tur: 'takip', tarih: '2026-06-10', olcum: { kilo: 82 } }),
   ];
   assert.deepEqual(kiloSerisi(notlar, '2025-11-20', '2026-11-30', '2026-11-20').map(s => s.kilo), [84, 82]);
 });

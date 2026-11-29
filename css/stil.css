@@ -15,6 +15,7 @@
   --gider: #ff5c5c;
   --gelir: #4ade80;
   --spor: #8b7cff;
+  --takip: #38c6ff;
   --halisaha: #a3e635;
   --tatil-not: #ffd84d;
   --hazir-resmi: #ff9f43;
@@ -322,6 +323,7 @@ main.gun-dar { --sag: 46px; }
 .tur-gider { color: var(--gider); }
 .tur-gelir { color: var(--gelir); }
 .tur-spor { color: var(--spor); }
+.tur-takip { color: var(--takip); }
 .tur-halisaha { color: var(--halisaha); }
 .tur-tatil { color: var(--tatil-not); }
 .tur-dogum { color: var(--dogum); }

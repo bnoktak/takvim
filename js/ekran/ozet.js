@@ -48,14 +48,14 @@ function sporBolumu(notlar, ay, bugunT) {
   if (ay > bugunT.slice(0, 7)) return el('section', {}, baslik, el('p', { class: 'bos' }, 'Bu ay henüz gelmedi.'));
   const o = aylikOzet(notlar, ay, bugunT);
   const k = o.kilo;
-  if (!o.saat && !o.mac && !o.sporGunu && !k) {
-    return el('section', {}, baslik, el('p', { class: 'bos' }, 'Bu ay spor ya da halısaha notu yok.'),
+  if (!o.saat && !o.mac && !o.sporGunu && !k && !o.sinav && !o.mekik && !o.barfiks && !o.ip && !o.kosu) {
+    return el('section', {}, baslik, el('p', { class: 'bos' }, 'Bu ay gym, halısaha ya da takip notu yok.'),
       el('div', { class: 'ozet-kilo' }, el('h4', {}, '⚖️ Kilo'), kiloBolumu(notlar, ay, bugunT)));
   }
   return el('section', {}, baslik,
     el('div', { class: 'ozet-izgara' },
       kutu('⏱️', sureYaz(o.saat), 'Toplam spor', o.macSaat ? `${sureYaz(o.macSaat)} halısaha dahil` : null),
-      kutu('🏋️', o.sporGunu, 'Spor günü'),
+      kutu('🏋️', o.sporGunu, 'Gym günü'),
       kutu('⚽', o.mac, 'Halısaha maçı'),
       kutu('💪', o.sinav, 'Şınav'),
       kutu('🔥', o.mekik, 'Mekik'),
@@ -69,7 +69,7 @@ function sporBolumu(notlar, ay, bugunT) {
         el('p', {},
           k.ilk.tarih !== k.son.tarih ? farkEtiket(k.ayIci, 'bu ay içinde') : null, ' ',
           k.onceki ? farkEtiket(k.oncekiFark, `geçen aya göre (${SAYI.format(k.onceki.kilo)} kg)`) : el('span', { class: 'soluk' }, 'Geçen ay tartı yok.')),
-      ] : el('p', { class: 'soluk' }, 'Bu ay tartı girilmedi. Spor notunda "Ölçümler" kısmına kilonu yazabilirsin.'),
+      ] : el('p', { class: 'soluk' }, 'Bu ay tartı girilmedi. Takip notuna kilonu yazabilirsin.'),
       kiloBolumu(notlar, ay, bugunT)));
 }
 

@@ -1,5 +1,5 @@
 // Ay sonu özeti hesabı.
-// Spor: saatler, maçlar, ölçüm toplamları, kilo değişimi; yalnız bugüne kadarki günler sayılır.
+// Spor: gym + halısaha saatleri, maçlar, Takip notlarındaki ölçüm toplamları, maçlar, ölçüm toplamları, kilo değişimi; yalnız bugüne kadarki günler sayılır.
 // Para: ayın tamamındaki gelir/gider (ileri tarihli olanlar dahil), kategoriye göre.
 // Tahmin: ay / yıl sonunda gelir − gider; tutarı girilmemiş günde son girilen tutar kullanılır.
 import { aydakiGun, parcala, yap } from '../ortak/tarih.js';
@@ -20,11 +20,12 @@ const oncekiAy = ay => {
 export function kiloSerisi(notlar, bas, son, bugunT) {
   const out = [];
   for (const n of notlar) {
-    if (n.tur !== 'spor' || n.olcum?.kilo == null) continue;
+    if (n.tur !== 'takip' || n.olcum?.kilo == null) continue;
     for (const t of olusumlar(n, bas, son < bugunT ? son : bugunT)) out.push({ tarih: t, kilo: n.olcum.kilo });
   }
   return out.sort((a, b) => (a.tarih < b.tarih ? -1 : a.tarih > b.tarih ? 1 : 0));
 }
+const OLCUM_TOPLAM = ['sinav', 'mekik', 'barfiks', 'ip', 'kosu'];
 const tartilar = (notlar, ay, bugunT) => kiloSerisi(notlar, ...ayAraligi(ay), bugunT);
 
 // ay: 'YYYY-MM'
@@ -33,13 +34,13 @@ export function aylikOzet(notlar, ay, bugunT) {
   const son = sonGun < bugunT ? sonGun : bugunT;
   const o = { saat: 0, sporGunu: 0, mac: 0, macSaat: 0, sinav: 0, mekik: 0, barfiks: 0, ip: 0, kosu: 0, kilo: null };
   for (const n of notlar) {
-    if (n.tur !== 'spor' && n.tur !== 'halisaha') continue;
+    if (n.tur !== 'spor' && n.tur !== 'halisaha' && n.tur !== 'takip') continue;
     for (const _ of olusumlar(n, bas, son)) {
+      if (n.tur === 'takip') { for (const k of OLCUM_TOPLAM) o[k] += n.olcum?.[k] || 0; continue; }
       const sure = n.tur === 'halisaha' ? TURLER.halisaha.sabitSure : n.sure || 0;
       o.saat += sure;
       if (n.tur === 'halisaha') { o.mac++; o.macSaat += sure; continue; }
       o.sporGunu++;
-      for (const k of ['sinav', 'mekik', 'barfiks', 'ip', 'kosu']) o[k] += n.olcum?.[k] || 0;
     }
   }
   o.saat = yuvarla(o.saat);
