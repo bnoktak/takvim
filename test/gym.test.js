@@ -23,9 +23,7 @@ test('notta o günün hareketleri (düzenlenmiş) saklanır; program silinse de 
   assert.equal(gymOlustur('u', [], g, gunun, []).programAd, 'Üst gün');
   assert.equal(gymOlustur(null, [ust], g, [], []), null);
   assert.equal(gymOlustur(null, [ust], null, [], [{ ad: 'Barfiks', set: 3, tekrar: 8, kg: null }]).ekstra.length, 1);
-  const kosu = hareketler([{ bolge: 'Kardiyo', ad: 'Koşu', sure: true, dk: 20, kg: 9 }]);
-  assert.deepEqual(kosu, [{ bolge: 'Kardiyo', ad: 'Koşu', sure: true, dk: 20 }]);
-  assert.equal(hareketYaz(kosu[0]), 'Kardiyo: Koşu — 20 dk');
+  assert.deepEqual(hareketler([{ ad: 'Koşu', sure: true, dk: 20 }]), [{ bolge: null, ad: 'Koşu', set: null, tekrar: null, kg: null }]); // eski süreli satır
   assert.equal(notGym({ program: '', programAd: 'x', hareketler: [{ ad: 'a' }] }), null);
 });
 
@@ -52,12 +50,12 @@ test('benzer adlar: Türkçe harf, büyük/küçük, boşluk farkı yakalanır',
   assert.deepEqual(benzerAdlar(['Omuz', 'Kol']), []);
 });
 
-test('özet: hareket adına göre (büyük/küçük farkı yok), en çok kg, geçen aya fark, kardiyo dk, gelecek sayılmaz', () => {
+test('özet: hareket adına göre (büyük/küçük farkı yok), en çok kg, geçen aya fark, gelecek sayılmaz', () => {
   const gym = (tarih, hareketler, ekstra = []) => ({ tur: 'spor', tarih, tekrar: { tip: 'yok' }, atlanan: [], yapilan: [], gym: { program: 'u', programAd: 'Üst', hareketler, ekstra } });
   const notlar = [
     gym('2026-10-10', [{ bolge: 'Göğüs', ad: 'Bench', set: 3, tekrar: 10, kg: 55 }]),
-    gym('2026-11-03', [{ bolge: 'Göğüs', ad: 'Bench', set: 3, tekrar: 10, kg: 60 }], [{ bolge: 'Kardiyo', ad: 'Koşu', sure: true, dk: 20 }]),
-    gym('2026-11-10', [{ bolge: 'Göğüs', ad: 'bench ', set: 4, tekrar: 8, kg: 62.5 }], [{ bolge: 'Kardiyo', ad: 'Koşu', sure: true, dk: 25 }]),
+    gym('2026-11-03', [{ bolge: 'Göğüs', ad: 'Bench', set: 3, tekrar: 10, kg: 60 }]),
+    gym('2026-11-10', [{ bolge: 'Göğüs', ad: 'bench ', set: 4, tekrar: 8, kg: 62.5 }]),
     gym('2026-11-12', [{ bolge: 'Göğüs', ad: 'Bençh', set: 1, tekrar: 1, kg: 99 }]), // yanlış yazım ayrı satır
     gym('2026-11-25', [{ bolge: 'Göğüs', ad: 'Bench', set: 1, tekrar: 1, kg: 100 }]), // gelecek
   ];
@@ -68,8 +66,5 @@ test('özet: hareket adına göre (büyük/küçük farkı yok), en çok kg, ge�
   assert.equal(bench.fark, 7.5);
   assert.equal(bench.son.tekrar, 8);
   assert.ok(o.some(x => x.ad === 'Bençh'));
-  const kosu = o.find(x => x.anahtar === 'koşu');
-  assert.equal(kosu.sure, true);
-  assert.equal(kosu.toplamDk, 45);
   assert.deepEqual(hareketSerisi(notlar, 'bench', '2026-01-01', '2026-11-30', '2026-11-20').map(s => s.kilo), [55, 60, 62.5]);
 });

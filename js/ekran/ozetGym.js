@@ -9,7 +9,6 @@ const ayAraligi = (y, a) => [`${y}-${String(a).padStart(2, '0')}-01`, `${y}-${St
 
 function sonYaz(o) {
   const h = o.son;
-  if (h.sure) return h.dk != null ? `${SAYI.format(h.dk)} dk` : '';
   return [h.set != null && h.tekrar != null ? `${h.set}×${h.tekrar}` : null, h.kg != null ? `${SAYI.format(h.kg)} kg` : null].filter(Boolean).join(' · ');
 }
 
@@ -30,7 +29,7 @@ export function gymBolumu(notlar, ay, bugunT) {
       el('h5', { class: 'ozet-ara' }, bolge),
       hareketler.map(o => {
         const grafik = el('div', { class: 'gym-ozet-grafik', hidden: true });
-        const birim = o.sure ? 'dk' : 'kg';
+        const birim = 'kg';
         const satir = el('button', {
           type: 'button', class: 'gym-ozet-satir', 'aria-expanded': 'false',
           onclick: () => {
@@ -42,7 +41,7 @@ export function gymBolumu(notlar, ay, bugunT) {
         },
         el('span', { class: 'gym-ozet-ad' }, o.ad, el('span', { class: 'soluk' }, ` · ${o.gun} gün`)),
         el('span', { class: 'soluk' }, sonYaz(o)),
-        el('span', {}, o.sure ? `${SAYI.format(o.toplamDk)} dk` : o.enCok != null ? `en çok ${SAYI.format(o.enCok)} kg` : ''),
+        el('span', {}, o.enCok != null ? `en çok ${SAYI.format(o.enCok)} kg` : ''),
         o.fark ? el('span', { class: o.fark > 0 ? 'gym-artti' : 'gym-azaldi' }, `${o.fark > 0 ? '↑' : '↓'} ${SAYI.format(Math.abs(o.fark))} ${birim}`) : el('span'));
         return [satir, grafik];
       }))));

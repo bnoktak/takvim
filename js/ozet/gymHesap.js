@@ -1,5 +1,5 @@
 // Özet: Gym hareketlerinin hareket adına göre takibi (yalnız bugüne kadarki Gym notları).
-// Ağırlıklı harekette ölçü en yüksek kg, süreli (kardiyo) harekette toplam dk.
+// Ölçü: en yüksek kg.
 import { olusumlar } from '../tekrar/tekrar.js';
 import { hareketAnahtari } from '../gym/gym.js';
 
@@ -14,21 +14,19 @@ function yapilanlar(notlar, bas, son, bugunT) {
   return out.sort((a, b) => (a.tarih < b.tarih ? -1 : a.tarih > b.tarih ? 1 : 0));
 }
 
-const deger = h => (h.sure ? h.dk : h.kg);
+const deger = h => h.kg;
 
-// Ayın hareketleri: [{ anahtar, ad, bolge, sure, gun, son, enCok, toplamDk, oncekiEnCok, fark }], bölge ve ada göre sıralı
+// Ayın hareketleri: [{ anahtar, ad, bolge, gun, son, enCok, oncekiEnCok, fark }], bölge ve ada göre sıralı
 export function hareketOzeti(notlar, bas, son, oncekiBas, oncekiSon, bugunT) {
   const m = new Map();
   for (const { tarih, h } of yapilanlar(notlar, bas, son, bugunT)) {
     const k = hareketAnahtari(h.ad);
-    const o = m.get(k) ?? { anahtar: k, ad: h.ad, bolge: null, sure: false, gunler: new Set(), son: null, enCok: null, toplamDk: 0 };
+    const o = m.get(k) ?? { anahtar: k, ad: h.ad, bolge: null, gunler: new Set(), son: null, enCok: null };
     o.ad = h.ad; // en son yazılış
     o.bolge = h.bolge ?? o.bolge;
-    o.sure = !!h.sure;
     o.gunler.add(tarih);
     o.son = { ...h, tarih };
     if (deger(h) != null) o.enCok = Math.max(o.enCok ?? 0, deger(h));
-    if (h.sure) o.toplamDk += h.dk || 0;
     m.set(k, o);
   }
   const onceki = new Map();

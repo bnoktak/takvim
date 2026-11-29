@@ -55,7 +55,7 @@
 - kisayol.js → klavye kısayolları (main.js'de başlatılır; KISAYOLLAR menüde) → takvim, form, durum
 - ozet.js → özet görünümü: Spor + Para (gelir/gider/net, ay/yıl sonu tahmini, kategori dağılımı) → ozet/hesap.js (aylikPara, paraTahmini, kiloSerisi), kiloGrafik.js
 - ozetGym.js → Özet › Gym hareketleri (bölgeye göre, tıklayınca grafik) → ozet/gymHesap.js (hareketOzeti, hareketSerisi), kiloGrafik
-- kiloGrafik.js → son 12 ay çizgi grafiği (birim: kg/dk) (SVG, üstüne gelince değer)
+- kiloGrafik.js → son 12 ay çizgi grafiği (birim parametresi) (SVG, üstüne gelince değer)
 - gun.js → seçili günün notları → kalem, form
 - liste.js → Tutarı girilmedi / Bugün / Geciken / Yaklaşanlar (tatil bir kez) → kalem, form
 - form.js → not penceresi (Çoğalt düğmesi; doğum gününde doğum yılı); türün altında yalnız o türün alanları (Gelir/Gider → kategori → miktar; gym süre; takip ölçümler; halısaha süre; tatil bitiş); tıklanan yerden büyüyerek açılır, tekerle notlar arası kayarak geçer → turler, depo

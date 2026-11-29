@@ -1,7 +1,6 @@
-// Hareket satırı (tutamaç, bölge, ad, set/tekrar/kg ya da dk, ağırlık/süre düğmesi, sil), satırları okuma, sürükleyerek sıralama.
+// Hareket satırı (tutamaç, bölge, ad, set, tekrar, kg, sil), satırları okuma, sürükleyerek sıralama.
 // Program penceresi ve Gym formu kullanır.
 import { el } from '../ortak/dom.js';
-import { kardiyoMu } from './gym.js';
 
 const kutu = (sinif, etiket, deger, ek = {}) => el('input', { class: sinif, 'aria-label': etiket, placeholder: etiket, autocomplete: 'off', value: deger ?? '', ...ek });
 const sayiKutu = (ad, etiket, deger, adim = 1) => kutu(`h-${ad}`, etiket, deger, { type: 'number', min: 0, step: String(adim), inputmode: 'decimal' });
@@ -19,24 +18,12 @@ export function silDugmesi(etiket, f) {
 }
 
 export function hareketSatiri(h = {}) {
-  const tipDugme = el('button', { type: 'button', class: 'tip-dugme', onclick: () => tipYap(!satir.classList.contains('sureli')) });
-  const bolge = kutu('h-bolge', 'Bölge', h.bolge, { type: 'text', maxlength: 30 });
   const satir = el('div', { class: 'gym-satir' },
     el('span', { class: 'tutamac', title: 'Sürükleyerek taşı', 'aria-hidden': 'true', onpointerdown: e => surukle(e, satir) }, '⠿'),
-    bolge,
+    kutu('h-bolge', 'Bölge', h.bolge, { type: 'text', maxlength: 30 }),
     kutu('h-ad', 'Hareket', h.ad, { type: 'text', maxlength: 80 }),
     sayiKutu('set', 'Set', h.set), sayiKutu('tekrar', 'Tekrar', h.tekrar), sayiKutu('kg', 'kg', h.kg, 0.5),
-    sayiKutu('dk', 'Süre (dk)', h.dk),
-    tipDugme,
     silDugmesi('Hareketi sil', () => satir.remove()));
-  const tipYap = sureli => {
-    satir.classList.toggle('sureli', sureli);
-    tipDugme.textContent = sureli ? '⏱️' : '🏋️';
-    tipDugme.title = sureli ? 'Süreli (dk) — ağırlığa çevir' : 'Ağırlık (set/tekrar/kg) — süreye çevir';
-  };
-  // Bölgeye "Kardiyo" yazılınca kendiliğinden süreli olur
-  bolge.addEventListener('change', () => { if (kardiyoMu(bolge.value)) tipYap(true); });
-  tipYap(h.sure === true || (h.sure == null && h.set == null && h.tekrar == null && h.kg == null && kardiyoMu(h.bolge)));
   return satir;
 }
 
@@ -76,7 +63,6 @@ const oku = (k, s) => { const d = k.querySelector(s).value; return d === '' || !
 export function satirlariOku(kap) {
   return [...kap.querySelectorAll('.gym-satir')].map(s => {
     const t = { bolge: s.querySelector('.h-bolge').value.trim() || null, ad: s.querySelector('.h-ad').value.trim() };
-    return s.classList.contains('sureli') ? { ...t, sure: true, dk: oku(s, '.h-dk') }
-      : { ...t, set: oku(s, '.h-set'), tekrar: oku(s, '.h-tekrar'), kg: oku(s, '.h-kg') };
+    return { ...t, set: oku(s, '.h-set'), tekrar: oku(s, '.h-tekrar'), kg: oku(s, '.h-kg') };
   }).filter(h => h.ad);
 }
