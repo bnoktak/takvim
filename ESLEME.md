@@ -25,4 +25,5 @@
 - Hatırlatma: tüm Gelirler → aynı gün 09:00. Tüm Giderler → aynı gün 19:00. Diğer notlar → aynı gün 09:00.
 - Yerel sürüm bilgisayarda kalır.
 - Telefon sürümü (localhost dışı): veri tarayıcıda (localStorage) + eşleme, "Yedek al" dosya indirir, "Uygulamayı kapat" yok (js/ortak/ortam.js). sw.js yalnız https'te.
-- Sıradaki: kullanıcı telefonda notların geldiğini doğrulayacak; sonra adım 5 (Google Takvim).
+- Eşleme gerçek anahtarla doğrulandı (telefon ↔ bilgisayar çalışıyor, 2026-11-29).
+- Sıradaki: adım 5 (Google Takvim).
