@@ -16,6 +16,7 @@ import * as daralt from './ekran/daralt.js';
 import * as uyari from './uyari/uyari.js';
 import * as kisayol from './ekran/kisayol.js';
 import * as esleme from './esleme/pencere.js';
+import * as google from './google/aktar.js';
 
 const EKRANLAR = [[ust, 'ust'], [arama, 'ust'], [liste, 'liste'], [takvim, 'takvim'], [gun, 'gun'], [daralt, 'ana']]; // daralt en sonda
 
@@ -46,6 +47,7 @@ async function basla() {
   uyari.baslat();
   kisayol.baslat();
   esleme.baslat(); // GitHub eşlemesi (anahtar girildiyse)
+  google.baslat(); // Google Takvim'e aktarma (girişliyken değişiklikte)
 
   // Gece yarısı "bugün" değişince yeniden çiz
   let sonGun = bugun();

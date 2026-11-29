@@ -8,6 +8,7 @@ import { OZEL_GUN_LISTESI } from '../ozelgunler/ozelgunler.js';
 import { KISAYOLLAR } from './kisayol.js';
 import { YEREL_SUNUCU } from '../ortak/ortam.js';
 import * as esleme from '../esleme/pencere.js';
+import * as google from '../google/pencere.js';
 
 let kok;
 let dosyaSecici;
@@ -64,6 +65,7 @@ export function ciz() {
           h => bildirimGoster('Yedek alınamadı', h.message, 0))),
         islem('Yedekten yükle', () => dosyaSecici.click()),
         islem('Eşleme (telefon)', esleme.ac),
+        islem('Google Takvim', google.ac),
         el('hr'),
         islem(ay.ozelGunlerGizli ? 'Hazır günleri göster' : 'Hazır günlerin hepsini gizle',
           () => depo.ayarGuncelle({ ozelGunlerGizli: !ay.ozelGunlerGizli })),

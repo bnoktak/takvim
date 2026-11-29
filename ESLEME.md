@@ -13,7 +13,7 @@
 2. ✅ YAPILDI (js/esleme/; gerçek anahtarla henüz denenmedi) — js/kayit/senkron.js: GitHub içerik API'si (oku: içerik+sha; yaz: sha ile; çakışırsa yeniden oku → birleştir → yaz). Birleştirme: not bazında yeni olan kazanır; silme daha yeniyse silinir. Ne zaman: açılış, değişiklikten ~5 sn sonra, arka plana geçince, internet gelince. Menü > "Eşleme": token gir/sil, son eşleme zamanı, hata uyarısı.
 3. ✅ YAPILDI — PWA: manifest, service worker, iPhone simgesi.
 4. ✅ YAPILDI (site: https://bnoktak.github.io/takvim/; güncellemek için commit + kullanıcı push eder) — Git + GitHub: depo, Pages yayını (push kullanıcının girişiyle, Terminal'de).
-5. Google Takvim aktarması (tek yön): Google Identity Services (tarayıcıdan, sunucusuz). Uygulama Google'da ayrı "Takvim" takvimi açar (kullanıcının kendi takvimine dokunmaz). Önümüzdeki 12 ayın olayları tek tek, tüm gün; olay kimliği notId+tarih'ten → yalnız değişenler yazılır, kalkanlar silinir. Hazır günler aktarılmaz. Hatırlatma: karar bekliyor.
+5. ⏳ KOD HAZIR (js/google/), istemci kimliği bekleniyor (aktar.js ISTEMCI) — Google Takvim aktarması (tek yön): Google Identity Services (tarayıcıdan, sunucusuz). Uygulama Google'da ayrı "Takvim" takvimi açar (kullanıcının kendi takvimine dokunmaz). Önümüzdeki 12 ayın olayları tek tek, tüm gün; olay kimliği notId+tarih'ten → yalnız değişenler yazılır, kalkanlar silinir. Hazır günler aktarılmaz. Uygulanan: tüm gün yerine hatırlatma saatinde 30 dk'lık olay (API tüm gün olayda "aynı gün 09:00" uyarısı veremez); tatil tüm gün, uyarısız; yapıldı günde uyarı yok. Giriş 1 saat (sunucusuz olduğu için); o sürede değişiklik kendiliğinden aktarılır, sonra Menü > Google Takvim > Aktar. Takvim kimliği ayarlar.googleTakvimId (eşlenir).
 6. Testler (birleştirme, dönüştürücü, olay listesi), notlar.
 
 ## Kullanıcının yapacakları (adım adım anlatılacak)
@@ -26,4 +26,4 @@
 - Yerel sürüm bilgisayarda kalır.
 - Telefon sürümü (localhost dışı): veri tarayıcıda (localStorage) + eşleme, "Yedek al" dosya indirir, "Uygulamayı kapat" yok (js/ortak/ortam.js). sw.js yalnız https'te.
 - Eşleme gerçek anahtarla doğrulandı (telefon ↔ bilgisayar çalışıyor, 2026-11-29).
-- Sıradaki: adım 5 (Google Takvim).
+- Sıradaki: kullanıcı Google Cloud adımlarını yapıp istemci kimliğini verecek → aktar.js ISTEMCI'ye yaz, commit, kullanıcı push → gerçek aktarmayı ve iPhone'da hatırlatmayı doğrula.
