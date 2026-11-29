@@ -1,0 +1,11 @@
+# Kişisel veri: herkese açık depoya asla girmez (notlar GitHub'da ayrı ÖZEL depoda: takvim-veri)
+veri/
+yedek/
+
+# Claude Code yerel ayarları
+.claude/settings.local.json
+
+# Sistem dosyaları
+Thumbs.db
+desktop.ini
+.DS_Store

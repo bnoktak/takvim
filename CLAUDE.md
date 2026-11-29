@@ -1,0 +1,44 @@
+# Takvim
+Kişisel takvim: günlere not (yapılacak, doğum günü, gelir/gider, spor, halısaha, tatil, diğer), tekrar,
+Bugün/Yaklaşanlar, saatli uyarı, hazır özel günler, ay/yıl görünümü, aylık spor özeti.
+İleride: hesap/bütçe, en son Firebase + telefon. Uzun vadeli plan: BUYUK-RESIM.md (yeni parça/özellikte oku).
+Harita: MINDMAP.md. Bekleyen işler: TODOLIST.md.
+
+## Teknoloji
+Düz HTML/CSS/JS (ES modülleri), derleme yok, bağımlılık yok (kurulum yok, taşınabilir). Node yalnız test ve yerel sunucu için.
+Çalıştır: masaüstü kısayolu → `baslat.vbs` (sunucuyu penceresiz başlatır, açıksa yalnız tarayıcıyı açar) → http://localhost:8080. Menü > "Uygulamayı kapat" sunucuyu kapatır. Telefon sürümü (GitHub Pages, PWA): sw.js + manifest.webmanifest; yeni js/css dosyası sw.js listesine eklenir (test/pwa.test.js). Siyah pencereli: `baslat.bat` (hata ayıklama).
+
+## Kayıt kararı
+- Şimdi: uygulama klasöründe `veri/takvim.json` (yerel sunucu yazar; klasörü kopyalamak taşımaya yeter). Uygulama kısayol/baslat.vbs ile açılmalı. Eski localStorage notları dosya yokken bir kez aktarılır, tarayıcıdaki kopya silinmez. Sonra: Firebase (Google girişi), tek belge.
+- Güvenli yazma: geçici dosya → yerine koy. Otomatik yedek: `yedek/otomatik/` (günde bir, son 30 gün; sürüm değişince `takvim-surumN.json`).
+- Biçim: `{ surum: 3, notlar: {id: not}, silinenler: {id: zaman}, ayarlar }`; her notta `degisti` (ms). depo.js değişince zamanı yazar; yedekten yükleme her şeyi "şimdi" sayar. Biçim değişirse surum.js'de dönüştürücü; açılışta eski veri önce yedeklenir.
+- Yedek: "Yedek al" sunucu üzerinden `yedek/takvim-yedek-TARIH.json` yazar (aynı gün ikincisi -2, üzerine yazmaz). Simge: `simge/` (masaüstü kısayolu takvim.ico).
+- Eşleme: özel GitHub deposu `bnoktak/takvim-veri` (takvim.json); anahtar yalnız cihazın tarayıcısında, asla dosyaya/depoya yazılmaz. Ayrıntı: ESLEME.md, kod js/esleme/.
+- Arka uç arayüzü: `{ oku(), yaz(veri), yedekle?(eski), dinle?(cb) }`.
+- Ekran tercihleri (sütun daraltma, liste küçültme) veride değil, cihazın localStorage'ında.
+
+## Test
+`npm test` (yalnız biri: `node --test test/ozet.test.js`)
+
+## Kısıtlar ve kararlar
+- Yalnız Gelir → Maaş notunda: aylık tekrarda "önceki iş gününe çek" (tekrar.isGunu): hafta sonu ya da resmî tatile denk gelen gün önceki iş gününe kayar (maaş). Arife iş günü sayılır; gizlenen hazır günler de hesaba girer.
+- Tekrarlı notta "Tüm tekrarlar aynı" (`sabit`) işaretliyse ya da doğum günüyse açarken/taşırken sorulmaz, hepsi değişir (tekrar.hepsiAyni).
+- Tekrarlanan notu değiştirirken "yalnız bu gün / tüm tekrarlar" sorulur; "yalnız bu gün" = o gün atlanır + ayrı tek not (başlangıç bozulmasın).
+- Gecikenler yalnız tekrarsız "yapılacak"lar (tekrarlılar zaten yine gelir).
+- Bayram/kandil tarayıcının hicri takviminden; 2026-2027 Diyanet'le doğrulandı, sonrası "tahmini".
+- Bilinmeyen/kaldırılan tür yüklenirken "Diğer" olur (sürüm 1'de randevu/özel gün → Diğer, ödeme → Gider).
+- Gelir/Gider: kategori (gelir: maaş/kira/diğer; gider: ev kredisi (`kredi`)/araba kredisi/kredi kartı (`kart`)/diğer) + zorunlu miktar ₺; 2. aşama bütçe bunları kullanacak.
+- Yalnız tekrarlı Gelir → Maaş ve Gider → Kart notunda "tutar her ay değişir" (degisken): miktar sorulmaz; her günün tutarı `miktarlar[tarih]`e listeden "Tutarı gir" ile girilir. Girilmemiş günde son girilen tutar soluk tahmin (~) olarak görünür. Tümünü düzenleyip tarihi değiştirince eski tutarlar eski günlerde kalır.
+- Doğum günü hep "Her yıl", bitişsiz; Gelir → Maaş ve Gider → Kart hep "Her ay"; ikisinde formda tekrar seçimi gösterilmez. Halısaha'da bitiş yok.
+- "Tutar her ay değişir" ile "Tüm tekrarlar aynı" birlikte seçilemez.
+- Spor: süre (formda dakika, kayıtta saat) + isteğe bağlı ölçümler (kilo, koşu, mekik, barfiks, şınav, ip atlama adet); koşu dakika (`kosu`; eski `km` korunur, gösterilmez); "kilo" = vücut ağırlığı. Halısaha her maç 1 saat (sorulmaz), spor saatine sayılır.
+- Tatil: başlangıç–bitiş (`son`), tekrar yok; Yaklaşanlar'da bir kez görünür; sürüklenince tümü kayar.
+- Özet iki bölüm: Spor (yalnız bugüne kadarki günler; son 12 ay kilo grafiği) ve Para (ayın tamamı; tutarı girilmemiş kalemler toplama girmez, sayısı yazılır). Dağılımda her not ayrı satır. Ay/yıl sonu tahmini kullanıcı isteğiyle Özet'ten kaldırıldı (hesap.paraTahmini duruyor).
+- Formda saat, uyarı ve "önemli" işareti yok (kullanıcı isteği); eski notlardaki değerler korunur. Form sırası: tür ayrıntıları → tarih + tekrar + bitiş (tek satır) → açıklama. Tekrar sırası: yok, haftanın günleri, her gün, her ay, her yıl. Kutu içi örnek yazısı yok.
+- Renkler: gider kırmızı, gelir yeşil, tatil sarı, doğum günü pembe; hazır günler resmî (turuncu) / dinî (turkuaz) / diğer özel (lila).
+- Sürükle-bırak ve sütun daraltma yalnız bilgisayarda (geniş ekran).
+- Görünümler: Hafta (seçili günün haftası, 7 sütun, notlar tam satır) / Ay / Yıl / Özet. Klavye: N yeni not, ←/→ önceki/sonraki, T bugün, H/A/Y/Ö görünüm (yazarken ve pencere açıkken çalışmaz); liste menüde.
+- Doğum gününde isteğe bağlı doğum yılı (`dogumYili`) → "30 yaşında" (takvimde "Ad (30)").
+- Notu çoğalt: formda "Çoğalt" → aynı bilgilerle yeni not (yapıldı işaretleri ve aylık tutarlar alınmaz).
+- Sol listenin en üstünde "Tutarı girilmedi": günü geçmiş (son 60 gün, bugün hariç), tutarı girilmemiş değişken tutarlı notlar.
+- Güne çift tık: o günün notları üstteki ilkten açılır; teker aşağı = sonraki, yukarı = önceki, sondan başa dönmez. Tekrarlı notta yine "yalnız bu gün / tümü" sorulur.

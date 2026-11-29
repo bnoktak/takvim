@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "takvim",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["sunucu.js"],
+      "port": 8080
+    }
+  ]
+}

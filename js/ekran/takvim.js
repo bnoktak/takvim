@@ -1,0 +1,151 @@
+// Takvim alanı: üst çubuk (gezinme, Hafta/Ay/Yıl/Özet) + ay görünümü (6 hafta x 7 gün, Pazartesi başlar).
+// Hafta görünümü hafta.js'de, yıl yil.js'de, özet ozet.js'de. kaydir/bugunGit klavye kısayollarında da kullanılır. Güne sağ tık → o güne yeni not.
+import { el } from '../ortak/dom.js';
+import * as durum from '../ortak/durum.js';
+import { etkinlikler, gunlereGore } from '../ortak/etkinlikler.js';
+import { suruklenir, birakilir } from '../ortak/tasi.js';
+import { yap, parcala, gunEkle, haftaGunu, bugun, okunur, AYLAR, GUNLER_KISA } from '../ortak/tarih.js';
+import { TURLER } from '../ortak/turler.js';
+import { yilIzgara } from './yil.js';
+import { ozetGorunum } from './ozet.js';
+import { haftaIzgara, haftaBasligi, haftaBasi } from './hafta.js';
+import { formAc } from './form.js';
+
+let kok;
+let yon = 0;            // son kaydırma yönü: 1 ileri, -1 geri (geçiş hareketi için)
+let oncekiGorunus = null;
+let oncekiSecili = null;
+
+// Fare tekeri: bir hareket = bir ay (yıl görünümünde bir yıl). Sürekli çevirmede en fazla ~0,4 sn'de bir geçiş.
+const ARA_MS = 250;
+const EN_HIZLI_MS = 400;
+let sonOlay = 0;
+let sonGecis = 0;
+
+function teker(e) {
+  if (Math.abs(e.deltaY) < Math.abs(e.deltaX) || e.deltaY === 0) return;
+  e.preventDefault();
+  const simdi = Date.now();
+  const yeniHareket = simdi - sonOlay > ARA_MS;
+  sonOlay = simdi;
+  if (!yeniHareket && simdi - sonGecis < EN_HIZLI_MS) return;
+  sonGecis = simdi;
+  kaydir(e.deltaY > 0 ? 1 : -1);
+}
+
+export function kur(k) {
+  kok = k;
+  kok.addEventListener('wheel', teker, { passive: false });
+
+}
+
+const yilMi = () => durum.al().gorunum === 'yil';
+const haftaMi = () => durum.al().gorunum === 'hafta';
+
+// Bir adım ileri/geri: haftada bir hafta, yılda bir yıl, diğerlerinde bir ay
+export function kaydir(n) {
+  if (!haftaMi()) return ayKaydir(yilMi() ? n * 12 : n);
+  yon = Math.sign(n);
+  const secili = gunEkle(durum.al().secili, 7 * n);
+  durum.degistir({ secili, ay: secili.slice(0, 7) });
+}
+
+function ayKaydir(n) {
+  yon = Math.sign(n);
+  const [y, a] = durum.al().ay.split('-').map(Number);
+  const toplam = y * 12 + (a - 1) + n;
+  durum.degistir({ ay: yap(Math.floor(toplam / 12), (toplam % 12) + 1, 1).slice(0, 7) });
+}
+
+export function bugunGit() {
+  const b = bugun();
+  const ay = b.slice(0, 7);
+  const simdiki = haftaMi() ? durum.al().secili : durum.al().ay;
+  const hedef = haftaMi() ? b : ay;
+  yon = hedef > simdiki ? 1 : hedef < simdiki ? -1 : 0;
+  durum.degistir({ secili: b, ay });
+}
+
+function ustCubuk(y, a) {
+  const yil = yilMi(), hafta = haftaMi();
+  const adim = yil ? 'yıl' : hafta ? 'hafta' : 'ay';
+  const gorunumDugme = (deger, ad) => el('button', {
+    type: 'button', class: durum.al().gorunum === deger ? 'etkin' : null,
+    onclick: () => durum.degistir({ gorunum: deger }),
+  }, ad);
+  return el('div', { class: 'alan-ust' },
+    el('button', { type: 'button', class: 'kucuk', 'aria-label': `Önceki ${adim}`, onclick: () => kaydir(-1) }, '‹'),
+    el('h2', { class: 'ay-adi' }, yil ? String(y) : hafta ? haftaBasligi(durum.al().secili) : `${AYLAR[a - 1]} ${y}`),
+    el('button', { type: 'button', class: 'kucuk', 'aria-label': `Sonraki ${adim}`, onclick: () => kaydir(1) }, '›'),
+    el('div', { class: 'gorunum-sec bugun-dugme' }, gorunumDugme('hafta', 'Hafta'), gorunumDugme('ay', 'Ay'), gorunumDugme('yil', 'Yıl'), gorunumDugme('ozet', 'Özet')),
+    el('button', { type: 'button', class: 'kucuk', onclick: bugunGit }, 'Bugün'));
+}
+
+export function ciz() {
+  const { ay, secili, gorunum } = durum.al();
+  const [y, a] = ay.split('-').map(Number);
+  const icerik = gorunum === 'yil' ? yilIzgara(y) : gorunum === 'ozet' ? ozetGorunum(y, a)
+    : gorunum === 'hafta' ? haftaIzgara(secili) : ayIzgara(y, a, secili);
+
+  // Geçiş hareketi yalnız görünen ay/yıl değişince
+  const gorunus = gorunum === 'yil' ? `yil|${y}` : gorunum === 'hafta' ? `hafta|${haftaBasi(secili)}` : `${gorunum}|${ay}`;
+  if (oncekiGorunus && gorunus !== oncekiGorunus) {
+    const ayniTur = oncekiGorunus.split('|')[0] === gorunum;
+    icerik.classList.add(ayniTur && yon ? (yon > 0 ? 'kay-ileri' : 'kay-geri') : 'solarak');
+  }
+  oncekiGorunus = gorunus;
+  oncekiSecili = secili;
+  yon = 0;
+  kok.replaceChildren(ustCubuk(y, a), icerik);
+}
+
+// Çift tık kendimiz sayılır: ilk tıkta takvim yeniden çizildiği için tarayıcının dblclick'i gelmez.
+// Aynı güne 400 ms içinde ikinci tık → o günün notları sırayla açılır (pencerede tekerle ileri/geri).
+const CIFT_TIK_MS = 400;
+let sonTik = { t: null, an: 0 };
+function ciftTik(t, kaynak) {
+  const simdi = Date.now();
+  const cift = sonTik.t === t && simdi - sonTik.an < CIFT_TIK_MS;
+  sonTik = cift ? { t: null, an: 0 } : { t, an: simdi };
+  if (!cift) return false;
+  const liste = etkinlikler(t, t).filter(x => !x.hazir).map(x => x.notId);
+  if (liste.length) formAc({ notId: liste[0], tarih: t, liste, kaynak });
+  return true;
+}
+
+function ayIzgara(y, a, secili) {
+  const ilk = yap(y, a, 1);
+  const bas = gunEkle(ilk, -(haftaGunu(ilk) - 1));
+  const gunler = gunlereGore(etkinlikler(bas, gunEkle(bas, 41)));
+  const bugunT = bugun();
+  const yeniSecim = oncekiSecili !== null && oncekiSecili !== secili;
+
+  const izgara = el('div', { class: 'izgara' }, GUNLER_KISA.map((g, i) => el('div', { class: i >= 5 ? 'gun-adi haftasonu' : 'gun-adi' }, g)));
+  for (let i = 0; i < 42; i++) {
+    const t = gunEkle(bas, i);
+    const liste = gunler.get(t) || [];
+    const disari = parcala(t).a !== a;
+    const sinif = ['hucre', disari && 'disari', haftaGunu(t) >= 6 && 'haftasonu', t === bugunT && 'bugun',
+      t === secili && 'secili', t === secili && yeniSecim && 'yeni-secim', liste.some(e => e.resmi) && 'tatil'].filter(Boolean).join(' ');
+    // Konum, takvim yeniden çizilmeden önce alınır (pencere o günden büyüyerek açılsın)
+    const sec = ev => { if (!ciftTik(t, ev?.currentTarget.getBoundingClientRect())) durum.degistir(disari ? { secili: t, ay: t.slice(0, 7) } : { secili: t }); };
+    izgara.append(el('div', {
+      class: sinif, role: 'button', tabindex: '0', 'data-tarih': t, 'aria-label': `${okunur(t)}, ${liste.length} not`,
+      onclick: sec,
+      oncontextmenu: e => { e.preventDefault(); const kaynak = e.currentTarget.getBoundingClientRect(); sec(); formAc({ tarih: t, kaynak }); },
+      onkeydown: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); sec(); } },
+      ...birakilir(t),
+    },
+      el('span', { class: 'hucre-ust' },
+        el('span', { class: 'sayi' }, parcala(t).g),
+        t === bugunT ? el('span', { class: 'bugun-etiket' }, 'Bugün') : null),
+      el('span', { class: 'basliklar' },
+        liste.slice(0, 3).map(e => el('span', {
+          class: `kisa tur-${e.tur} ${e.renk || ''}${e.yapildi ? ' yapildi' : ''}${e.onemli ? ' onemli' : ''}`, title: e.baslik, ...suruklenir(e),
+        }, e.hazir ? null : el('span', { class: 'kisa-simge', 'aria-hidden': 'true' }, TURLER[e.tur].simge), e.yas != null ? `${e.baslik} (${e.yas})` : e.baslik)),
+        liste.length > 3 ? el('span', { class: 'fazla' }, `+${liste.length - 3}`) : null),
+      el('span', { class: 'noktalar' }, liste.slice(0, 4).map(e => el('span', { class: `nokta tur-${e.tur} ${e.renk || ''}` }))),
+    ));
+  }
+  return izgara;
+}
