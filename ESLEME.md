@@ -12,7 +12,7 @@
 1. ✅ YAPILDI — Veri biçimi surum 3: notlara `degisti` (zaman), `silinenler {id: zaman}`, ayarlara zaman. Dönüştürücü 2→3, önce yedek.
 2. ✅ YAPILDI (js/esleme/; gerçek anahtarla henüz denenmedi) — js/kayit/senkron.js: GitHub içerik API'si (oku: içerik+sha; yaz: sha ile; çakışırsa yeniden oku → birleştir → yaz). Birleştirme: not bazında yeni olan kazanır; silme daha yeniyse silinir. Ne zaman: açılış, değişiklikten ~5 sn sonra, arka plana geçince, internet gelince. Menü > "Eşleme": token gir/sil, son eşleme zamanı, hata uyarısı.
 3. ✅ YAPILDI — PWA: manifest, service worker, iPhone simgesi.
-4. Git + GitHub: depo, Pages yayını (push kullanıcının girişiyle, Terminal'de).
+4. ⏳ git hazır (ilk commit, origin = bnoktak/takvim); kullanıcı depoları açıp push edecek, Pages açacak — Git + GitHub: depo, Pages yayını (push kullanıcının girişiyle, Terminal'de).
 5. Google Takvim aktarması (tek yön): Google Identity Services (tarayıcıdan, sunucusuz). Uygulama Google'da ayrı "Takvim" takvimi açar (kullanıcının kendi takvimine dokunmaz). Önümüzdeki 12 ayın olayları tek tek, tüm gün; olay kimliği notId+tarih'ten → yalnız değişenler yazılır, kalkanlar silinir. Hazır günler aktarılmaz. Hatırlatma: karar bekliyor.
 6. Testler (birleştirme, dönüştürücü, olay listesi), notlar.
 
@@ -25,4 +25,4 @@
 - Hatırlatma: tüm Gelirler → aynı gün 09:00. Tüm Giderler → aynı gün 19:00. Diğer notlar → aynı gün 09:00.
 - Yerel sürüm bilgisayarda kalır.
 - Telefon sürümü (localhost dışı): veri tarayıcıda (localStorage) + eşleme, "Yedek al" dosya indirir, "Uygulamayı kapat" yok (js/ortak/ortam.js). sw.js yalnız https'te.
-- Sıradaki: adım 4 (git + GitHub Pages; kullanıcıya adım adım).
+- Sıradaki: kullanıcı GitHub adımlarını bitirince gerçek anahtarla eşlemeyi doğrula, sonra adım 5 (Google Takvim).
