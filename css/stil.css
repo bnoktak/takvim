@@ -278,7 +278,8 @@ main.gun-dar { --sag: 46px; }
 .hucre.tatil, .hafta-gun.tatil { background: var(--resmi-zemin); border-color: rgba(255, 159, 67, .55); }
 .hucre.tatil:hover { background: rgba(255, 159, 67, .28); }
 .hucre.tatil .sayi, .hafta-gun.tatil .hafta-sayi { color: var(--hazir-resmi); }
-.hucre.yarim-tatil:not(.tatil), .hafta-gun.yarim-tatil:not(.tatil) { background: linear-gradient(to bottom right, transparent calc(50% - .5px), var(--resmi-zemin) calc(50% + .5px)), var(--hucre); border-color: rgba(255, 159, 67, .35); }
+.hucre.yarim-tatil:not(.tatil), .hafta-gun.yarim-tatil:not(.tatil) { background: linear-gradient(to bottom right, transparent calc(50% - .5px), var(--resmi-zemin) calc(50% + .5px)), var(--hucre); border-color: rgba(255, 159, 67, .55); }
+.hucre.yarim-tatil .sayi, .hafta-gun.yarim-tatil .hafta-sayi, .mini-gun.yarim-tatil { color: var(--hazir-resmi); }
 .mini-gun.tatil { background: var(--resmi-zemin); border-radius: 6px; color: var(--hazir-resmi); }
 .mini-gun.yarim-tatil:not(.tatil) { background: linear-gradient(to bottom right, transparent calc(50% - .5px), var(--resmi-zemin) calc(50% + .5px)); border-radius: 6px; }
 
