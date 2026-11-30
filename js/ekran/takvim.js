@@ -127,7 +127,7 @@ function ayIzgara(y, a, secili) {
     const liste = gunler.get(t) || [];
     const disari = parcala(t).a !== a;
     const sinif = ['hucre', disari && 'disari', haftaGunu(t) >= 6 && 'haftasonu', t === bugunT && 'bugun',
-      t === secili && 'secili', t === secili && yeniSecim && 'yeni-secim', liste.some(e => e.resmi) && 'tatil'].filter(Boolean).join(' ');
+      t === secili && 'secili', t === secili && yeniSecim && 'yeni-secim', liste.some(e => e.resmi) && 'tatil', liste.some(e => e.yarim) && 'yarim-tatil'].filter(Boolean).join(' ');
     // Konum, takvim yeniden çizilmeden önce alınır (pencere o günden büyüyerek açılsın)
     const sec = ev => { if (!ciftTik(t, ev?.currentTarget.getBoundingClientRect())) durum.degistir(disari ? { secili: t, ay: t.slice(0, 7) } : { secili: t }); };
     izgara.append(el('div', {

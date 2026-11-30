@@ -21,7 +21,7 @@ export function yilIzgara(y) {
       const t = gunEkle(ilk, g);
       const liste = gunler.get(t) || [];
       const ilkNot = liste.find(e => !e.hazir) || liste[0];
-      const sinif = ['mini-gun', haftaGunu(t) >= 6 && 'haftasonu', liste.some(e => e.resmi) && 'tatil',
+      const sinif = ['mini-gun', haftaGunu(t) >= 6 && 'haftasonu', liste.some(e => e.resmi) && 'tatil', liste.some(e => e.yarim) && 'yarim-tatil',
         ilkNot && `dolu tur-${ilkNot.tur} ${ilkNot.renk || ""}`, t === bugunT && 'bugun', t === secili && 'secili'].filter(Boolean).join(' ');
       izgara.append(el('button', {
         type: 'button', class: sinif,

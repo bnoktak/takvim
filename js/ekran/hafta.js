@@ -28,7 +28,7 @@ export function haftaIzgara(secili) {
     const liste = gunler.get(t) || [];
     const notlar = liste.filter(e => !e.hazir).map(e => e.notId);
     const ac = o => formAc({ ...o, liste: notlar });
-    const sinif = ['hafta-gun', t === b && 'bugun', t === secili && 'secili', i >= 5 && 'haftasonu', liste.some(e => e.resmi) && 'tatil']
+    const sinif = ['hafta-gun', t === b && 'bugun', t === secili && 'secili', i >= 5 && 'haftasonu', liste.some(e => e.resmi) && 'tatil', liste.some(e => e.yarim) && 'yarim-tatil']
       .filter(Boolean).join(' ');
     return el('section', {
       class: sinif, 'data-tarih': t, 'aria-label': `${okunur(t)}, ${liste.length} not`,

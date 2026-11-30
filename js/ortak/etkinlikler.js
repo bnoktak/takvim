@@ -18,7 +18,7 @@ export function etkinlikler(bas, son) {
       const aciklama = [o.resmi ? 'Resmî tatil' : null, o.aciklama || null, o.tahmini ? 'tarih tahmini' : null].filter(Boolean).join(' · ');
       liste.push({
         anahtar: `oz|${o.id}|${o.tarih}`, tarih: o.tarih, baslik: o.ad, tur: 'hazir', saat: '',
-        aciklama, ozelId: o.id, renk: hazirRenk(o), hazir: true, resmi: o.resmi, tekrarli: false, yapildi: false,
+        aciklama, ozelId: o.id, renk: hazirRenk(o), hazir: true, resmi: o.resmi, yarim: !!o.yarim, tekrarli: false, yapildi: false,
       });
     }
   }

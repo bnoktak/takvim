@@ -27,7 +27,8 @@
   --hazir: #4fd8c4;
   --bugun: #ffbf5e;
   --hucre: rgba(255, 255, 255, .05);
-  --haftasonu: rgba(180, 140, 255, .08);
+  --haftasonu: rgba(180, 140, 255, .17);
+  --resmi-zemin: rgba(255, 159, 67, .2);
   --yaricap: 18px;
   --egri: cubic-bezier(.2, .8, .2, 1);
   color-scheme: dark;
@@ -268,10 +269,18 @@ main.gun-dar { --sag: 46px; }
 }
 .hucre:hover { background: rgba(255, 255, 255, .09); border-color: rgba(255, 255, 255, .16); transform: translateY(-1px); }
 .hucre.haftasonu { background: var(--haftasonu); }
-.hucre.haftasonu:hover { background: rgba(180, 140, 255, .14); }
+.hucre.haftasonu:hover { background: rgba(180, 140, 255, .24); }
+.hucre.haftasonu .sayi { color: #d4b8ff; }
 .hucre-ust { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
 .hucre .sayi { font-size: .9rem; font-weight: 600; font-variant-numeric: tabular-nums; }
 .hucre.tatil .sayi { color: var(--tatil); }
+/* İş gününe denk gelen resmî tatil: turuncu zemin + çerçeve; yarım gün (arife): yarısı turuncu */
+.hucre.tatil, .hafta-gun.tatil { background: var(--resmi-zemin); border-color: rgba(255, 159, 67, .55); }
+.hucre.tatil:hover { background: rgba(255, 159, 67, .28); }
+.hucre.tatil .sayi, .hafta-gun.tatil .hafta-sayi { color: var(--hazir-resmi); }
+.hucre.yarim-tatil:not(.tatil), .hafta-gun.yarim-tatil:not(.tatil) { background: linear-gradient(135deg, transparent 50%, var(--resmi-zemin) 50%), var(--hucre); border-color: rgba(255, 159, 67, .35); }
+.mini-gun.tatil { background: var(--resmi-zemin); border-radius: 6px; color: var(--hazir-resmi); }
+.mini-gun.yarim-tatil:not(.tatil) { background: linear-gradient(135deg, transparent 50%, var(--resmi-zemin) 50%); border-radius: 6px; }
 
 /* Başka ayın günleri: soluk */
 .hucre.disari { background: transparent; border-color: transparent; opacity: .28; }
@@ -354,7 +363,6 @@ main.gun-dar { --sag: 46px; }
 }
 .mini-gun:hover { background: var(--cam3); }
 .mini-gun.haftasonu { color: #c9a8ff; }
-.mini-gun.tatil { color: var(--tatil); }
 .mini-gun.dolu::after {
   content: ""; position: absolute; left: 50%; bottom: 1px; width: 4px; height: 4px; margin-left: -2px;
   border-radius: 50%; background: currentColor; box-shadow: 0 0 5px currentColor;
@@ -545,7 +553,6 @@ button.kalem-miktar.duzelt:hover { background: var(--cam2); }
 .hafta-gunadi { font-size: .72rem; color: var(--soluk); font-weight: 600; letter-spacing: .06em; }
 .haftasonu .hafta-gunadi { color: #c9a8ff; }
 .hafta-sayi { font-size: 1.05rem; font-weight: 700; font-variant-numeric: tabular-nums; }
-.hafta-gun.tatil .hafta-sayi { color: var(--tatil); }
 .hafta-gun.bugun .hafta-sayi { color: var(--bugun); }
 .hafta-gun .kalemler { margin: 0; }
 .hafta-gun .kalem { flex-wrap: wrap; align-items: flex-start; padding: 5px 6px; gap: 4px 5px; font-size: .8rem; border-radius: 8px; }
