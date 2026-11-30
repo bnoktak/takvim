@@ -2,7 +2,7 @@
 // yillik: seçilince tekrar kendiliğinden "Her yıl". miktarli: miktar (₺) zorunlu; isaret: listede + / −
 // kategoriler: Gelir/Gider alt seçenekleri. sureli: süre (saat) sorulur; sabitSure: süre sorulmaz, hep bu kadar. aralik: başlangıç–bitiş.
 export const TURLER = {
-  is: { ad: 'İş', simge: '💼' }, // sürüm 5'e kadar 'yapilacak' (Yapılacak)
+  is: { ad: 'İş', simge: '🏢' }, // sürüm 5'e kadar 'yapilacak' (Yapılacak)
   dogum: { ad: 'Doğum günü', simge: '🎂', yillik: true },
   gelir: { ad: 'Gelir', simge: '💵', miktarli: true, isaret: '+', kategoriler: { maas: 'Maaş', kira: 'Kira', emekli: 'Emekli maaşı', oyak: 'OYAK', diger: 'Diğer' } },
   gider: { ad: 'Gider', simge: '💸', miktarli: true, isaret: '−', kategoriler: { kredi: 'Ev kredisi', araba: 'Araba kredisi', kart: 'Kredi kartı', yatirim: 'Yatırım', diger: 'Diğer' } }, // 'kredi' anahtarı eski notlar için korunur

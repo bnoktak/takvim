@@ -25,7 +25,7 @@ Git: commit kimliği bk / noreply (depo ayarı); push'u Claude yapar (bilgisayar
 - Yalnız Gelir → Maaş notunda: aylık tekrarda "önceki iş gününe çek" (tekrar.isGunu): hafta sonu ya da resmî tatile denk gelen gün önceki iş gününe kayar (maaş). Arife iş günü sayılır; gizlenen hazır günler de hesaba girer.
 - Tekrarlı notta "Tüm tekrarlar aynı" (`sabit`) işaretliyse ya da doğum günüyse açarken/taşırken sorulmaz, hepsi değişir (tekrar.hepsiAyni).
 - Tekrarlanan notu değiştirirken "yalnız bu gün / tüm tekrarlar" sorulur; "yalnız bu gün" = o gün atlanır + ayrı tek not (başlangıç bozulmasın).
-- İş (`is`, bakır rengi, 💼; sürüm 5'te Yapılacak kaldırılıp yerine geldi): ✓ ile yapıldı işaretlenir, yeni notta varsayılan tür. Gecikenler yalnız tekrarsız İş notları (tekrarlılar zaten yine gelir).
+- İş (`is`, gümüş beyaz, 🏢; sürüm 5'te Yapılacak kaldırılıp yerine geldi): ✓ ile yapıldı işaretlenir, yeni notta varsayılan tür. Gecikenler yalnız tekrarsız İş notları (tekrarlılar zaten yine gelir).
 - Bayram/kandil tarayıcının hicri takviminden; 2026-2027 Diyanet'le doğrulandı, sonrası "tahmini".
 - Bilinmeyen/kaldırılan tür yüklenirken "Diğer" olur (sürüm 1'de randevu/özel gün → Diğer, ödeme → Gider).
 - Gelir/Gider: kategori (gelir: maaş/kira/emekli maaşı (`emekli`)/OYAK (`oyak`)/diğer; gider: ev kredisi (`kredi`)/araba kredisi/kredi kartı (`kart`)/yatırım/diğer) + zorunlu miktar ₺; 2. aşama bütçe bunları kullanacak.
