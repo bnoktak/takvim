@@ -141,20 +141,19 @@ test('yedek: geçerli dosya okunur, bozuk dosya reddedilir', () => {
   assert.throws(() => yedekOku('{"a":1}'), /yedeği değil/);
 });
 
-test('tutarı her ay değişen not: o günün tutarı, yoksa son girilen tutar tahmin', async () => {
+test('tutarı her ay değişen not: o günün tutarı, yoksa önceki tutarların ortalaması tahmin', async () => {
   const { etkinlikler } = await import('../js/ortak/etkinlikler.js');
   await depo.baslat(yerelArka(sahteDepolama()));
-  depo.ayarGuncelle({ ozelGunlerGizli: true });
   const id = depo.notEkle({ baslik: 'Maaş', tur: 'gelir', kategori: 'maas', degisken: true, miktar: null,
     tarih: '2026-09-15', tekrar: { tip: 'ay' } });
   depo.miktarGir(id, '2026-09-15', 50000);
   depo.miktarGir(id, '2026-10-15', 52500);
-  const [eyl, eki, kas] = etkinlikler('2026-09-01', '2026-11-30');
+  const [eyl, eki, kas] = etkinlikler('2026-09-01', '2026-11-30').filter(e => !e.hazir);
   assert.equal(eyl.miktar, 50000);
   assert.equal(eki.miktar, 52500);
   assert.equal(eki.tahmin, null);
   assert.equal(kas.miktar, null);
-  assert.equal(kas.tahmin, 52500);
+  assert.equal(kas.tahmin, 51250); // (50000 + 52500) / 2
   depo.miktarGir(id, '2026-10-15', null);
   assert.deepEqual(depo.notAl(id).miktarlar, { '2026-09-15': 50000 });
   const v = donustur({ notlar: {

@@ -33,7 +33,7 @@ export function kalem(e, ac, { tarihGoster = false, sira = 0 } = {}) {
 }
 
 // Tutar: sabit tutar yazılır. Her ay değişen tutarda o günün tutarı (tıklanınca düzeltilir),
-// girilmemişse soluk tahmin (son girilen tutar) ve "Tutarı gir" düğmesi.
+// girilmemişse soluk tahmin (önceki tutarların ortalaması) ve "Tutarı gir" düğmesi.
 function miktarAlani(e) {
   const isaret = TURLER[e.tur].isaret || '';
   if (!e.degisken) return e.miktar != null ? el('span', { class: 'kalem-miktar' }, `${isaret}${PARA.format(e.miktar)}`) : null;
@@ -44,13 +44,13 @@ function miktarAlani(e) {
   }
   return el('button', {
     type: 'button', class: 'kalem-miktar tutar-gir', onclick: gir,
-    title: e.tahmin != null ? 'Tahmin (son girilen tutar). Tıkla, bu ayın tutarını gir.' : 'Bu ayın tutarını gir',
+    title: e.tahmin != null ? 'Tahmin (önceki tutarların ortalaması). Tıkla, bu ayın tutarını gir.' : 'Bu ayın tutarını gir',
   }, e.tahmin != null ? `~${PARA.format(e.tahmin)}` : 'Tutarı gir');
 }
 
 async function tutarGir(e) {
   const deger = await sorSayi(`${e.baslik} · ${kisaOkunur(e.tarih)} tutarı (₺)`, {
-    deger: e.miktar, ipucu: e.tahmin != null ? `geçen: ${PARA.format(e.tahmin)}` : 'ör. 52.000', sil: e.miktar != null,
+    deger: e.miktar, ipucu: e.tahmin != null ? `ortalama: ${PARA.format(e.tahmin)}` : 'ör. 52.000', sil: e.miktar != null,
   });
   if (deger !== undefined) depo.miktarGir(e.notId, e.tarih, deger);
 }

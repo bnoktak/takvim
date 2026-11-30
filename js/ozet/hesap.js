@@ -61,18 +61,24 @@ export function aylikOzet(notlar, ay, bugunT) {
 // Gelir/gider: tutarı girilmemiş (her ay değişen) günler toplamlara girmez, sayılır.
 export function aylikPara(notlar, ay) {
   const [bas, son] = ayAraligi(ay);
-  // notlar: not başına toplam { gelir: { id: { baslik, kategori, tutar } }, gider: {...} }
+  // notlar: not başına toplam { gelir: { id: { baslik, kategori, tutar, eksik (girilmemiş gün), tahmin } }, gider: {...} }
   const p = { gelir: 0, gider: 0, net: 0, kategori: { gelir: {}, gider: {} }, notlar: { gelir: {}, gider: {} }, adet: { gelir: 0, gider: 0 }, eksik: 0 };
   for (const n of notlar) {
     if (n.tur !== 'gelir' && n.tur !== 'gider') continue;
     for (const t of olusumlar(n, bas, son)) {
       const m = n.degisken ? n.miktarlar?.[t] ?? null : n.miktar;
-      if (m == null) { p.eksik++; continue; }
       const k = n.kategori || 'diger';
+      const nt = (p.notlar[n.tur][n.id] ??= { baslik: n.baslik, kategori: k, tutar: 0, eksik: 0, tahmin: null });
+      if (m == null) {
+        p.eksik++;
+        nt.eksik++;
+        const tm = n.degisken ? sonTutar(n, t) : null;
+        if (tm != null) nt.tahmin = yuvarla((nt.tahmin || 0) + tm);
+        continue;
+      }
       p[n.tur] += m;
       p.adet[n.tur]++;
       p.kategori[n.tur][k] = yuvarla((p.kategori[n.tur][k] || 0) + m);
-      const nt = (p.notlar[n.tur][n.id] ??= { baslik: n.baslik, kategori: k, tutar: 0 });
       nt.tutar = yuvarla(nt.tutar + m);
     }
   }

@@ -83,16 +83,19 @@ function paraBolumu(notlar, ay) {
   }
   // Her not ayrı satır (ör. iki kredi ayrı ayrı); yanında kategorisi
   const dagilim = tur => {
-    const kalemler = Object.values(p.notlar[tur]).sort((x, y) => y.tutar - x.tutar);
+    // girilmiş tutarlar büyükten küçüğe; yalnız tahmini olanlar en altta, soluk
+    const kalemler = Object.values(p.notlar[tur]).sort((x, y) => (!x.tutar - !y.tutar) || (y.tutar || y.tahmin || 0) - (x.tutar || x.tahmin || 0));
     if (!kalemler.length) return null;
+    const enBuyuk = Math.max(p[tur], ...kalemler.map(x => x.tahmin || 0), 1);
     return el('div', { class: `ozet-dagilim tur-${tur}` },
       el('h5', {}, TURLER[tur].ad),
-      kalemler.map(({ baslik, kategori: k, tutar: m }) => el('div', { class: 'dagilim-satir' },
+      kalemler.map(({ baslik, kategori: k, tutar: m, tahmin }) => el('div', { class: `dagilim-satir${m ? '' : ' dagilim-tahmin'}` },
         el('span', { class: 'dagilim-ad', title: baslik }, baslik,
           sadelestir(baslik) === sadelestir(TURLER[tur].kategoriler[k] || k) ? null
             : el('span', { class: 'soluk' }, ` · ${TURLER[tur].kategoriler[k] || k}`)),
-        el('span', { class: 'dagilim-cubuk' }, el('span', { style: `width:${Math.round((m / p[tur]) * 100)}%` })),
-        el('span', { class: 'dagilim-tutar' }, PARA.format(m)))));
+        el('span', { class: 'dagilim-cubuk' }, el('span', { style: `width:${Math.round(((m || tahmin || 0) / enBuyuk) * 100)}%` })),
+        el('span', { class: 'dagilim-tutar', title: m ? null : 'Tutar girilmedi; önceki ayların ortalaması' },
+          m ? PARA.format(m) : tahmin != null ? `~${PARA.format(tahmin)}` : 'girilmedi'))));
   };
   return el('section', {}, baslik,
     el('div', { class: 'ozet-izgara' },
@@ -101,5 +104,5 @@ function paraBolumu(notlar, ay) {
       kutu(p.net >= 0 ? '✅' : '⚠️', `${p.net > 0 ? '+' : ''}${PARA.format(p.net)}`, p.net >= 0 ? 'Artan' : 'Açık',
         p.gelir ? `Harcanan: gelirin %${Math.round((p.gider / p.gelir) * 100)}` : null, p.net >= 0 ? 'tur-gelir' : 'tur-gider')),
     el('div', { class: 'ozet-dagilimlar' }, dagilim('gelir'), dagilim('gider')),
-    p.eksik ? el('p', { class: 'soluk' }, `${p.eksik} kalemin tutarı henüz girilmedi; toplamlara katılmadı.`) : null);
+    p.eksik ? el('p', { class: 'soluk' }, `${p.eksik} kalemin tutarı henüz girilmedi (~ önceki ayların ortalaması); toplamlara katılmadı.`) : null);
 }

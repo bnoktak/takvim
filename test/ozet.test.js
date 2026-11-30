@@ -81,3 +81,13 @@ test('kilo serisi: aralıktaki tartılar sıralı, bugünden sonrası yok', asyn
   ];
   assert.deepEqual(kiloSerisi(notlar, '2025-11-20', '2026-11-30', '2026-11-20').map(s => s.kilo), [84, 82]);
 });
+
+test('para özeti: girilmemiş kalem listede, tahmin önceki tutarların ortalaması', () => {
+  const notlar = [
+    not({ id: 'k', tur: 'gider', kategori: 'kart', degisken: true, miktarlar: { '2026-09-20': 6000, '2026-10-20': 9000 }, tarih: '2026-09-20', tekrar: { tip: 'ay' } }),
+  ];
+  const p = aylikPara(notlar, '2026-11');
+  assert.equal(p.gider, 0);
+  assert.equal(p.eksik, 1);
+  assert.deepEqual(p.notlar.gider.k, { baslik: undefined, kategori: 'kart', tutar: 0, eksik: 1, tahmin: 7500 });
+});
