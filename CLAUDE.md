@@ -28,7 +28,7 @@ Git: commit kimliği bk / noreply (depo ayarı); push kullanıcının girişiyle
 - Gecikenler yalnız tekrarsız "yapılacak"lar (tekrarlılar zaten yine gelir).
 - Bayram/kandil tarayıcının hicri takviminden; 2026-2027 Diyanet'le doğrulandı, sonrası "tahmini".
 - Bilinmeyen/kaldırılan tür yüklenirken "Diğer" olur (sürüm 1'de randevu/özel gün → Diğer, ödeme → Gider).
-- Gelir/Gider: kategori (gelir: maaş/kira/diğer; gider: ev kredisi (`kredi`)/araba kredisi/kredi kartı (`kart`)/diğer) + zorunlu miktar ₺; 2. aşama bütçe bunları kullanacak.
+- Gelir/Gider: kategori (gelir: maaş/kira/diğer; gider: ev kredisi (`kredi`)/araba kredisi/kredi kartı (`kart`)/yatırım/diğer) + zorunlu miktar ₺; 2. aşama bütçe bunları kullanacak.
 - Yalnız tekrarlı Gelir → Maaş ve Gider → Kart notunda "tutar her ay değişir" (degisken): miktar sorulmaz; her günün tutarı `miktarlar[tarih]`e listeden "Tutarı gir" ile girilir. Girilmemiş günde son girilen tutar soluk tahmin (~) olarak görünür. Tümünü düzenleyip tarihi değiştirince eski tutarlar eski günlerde kalır.
 - Doğum günü hep "Her yıl", bitişsiz; Gelir → Maaş ve Gider → Kart hep "Her ay"; ikisinde formda tekrar seçimi gösterilmez. Halısaha'da bitiş yok.
 - "Tutar her ay değişir" ile "Tüm tekrarlar aynı" birlikte seçilemez.
