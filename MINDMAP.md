@@ -36,7 +36,7 @@
 - ortam.js → YEREL_SUNUCU (bilgisayar/telefon sürümü), telefonHazirla (sw.js kaydı); main.js, yedek.js, ust.js kullanır
 - turler.js → türler (ad, simge, miktarli, kategoriler, sureli, aralik), FORM_TURLERI, OLCUMLER
 - tarih.js → 'YYYY-MM-DD' hesapları, Türkçe adlar, kalanYazi
-- durum.js → seçili gün, görünen ay, görünüm ('ay'|'yil'|'ozet')
+- durum.js → seçili gün, görünen ay, görünüm ('hafta'|'ay'|'yil'|'ozet'), ozetYil (Özet › Yıl)
 - etkinlikler.js → notlar + hazır günler → aralıktaki etkinlikler (doğum gününde yas); gecikenler; eksikTutarlar (günü geçmiş, tutarı girilmemiş) → depo, tekrar, ozelgunler
 - kalem.js → listede tek satır (kategori, süre, ölçüm, tatil aralığı; değişken tutarda tahmin + "Tutarı gir") → turler, tasi, depo, sor
 - tasi.js → sürükle-bırak (tekrarlıda sorar, tatil tümüyle kayar; bırakılan gün nabız atar) → tekrar, depo, sor
@@ -46,6 +46,7 @@
 
 ## Hesap
 - js/tekrar/tekrar.js → hepsiAyni (sabit/doğum günü: sormadan tümü); notun düştüğü günler (tekrar; aylıkta isteğe bağlı hafta sonu/resmî tatil → önceki iş günü; tatilde tarih–son arası), tekrariKaydir → tarih.js, ozelgunler.js
+- js/ozet/yilHesap.js → yillikSpor, yillikPara (ay ay aylikOzet/aylikPara toplamı) → hesap.js
 - js/ozet/hesap.js → aylikOzet (gym+halısaha saati, maç; Takip notlarından şınav/mekik/barfiks/ip/koşu dk, kilo ilk/son/geçen ay farkı; yalnız bugüne kadar → tekrar.js
 - js/arama/ara.js → not + hazır gün arama (Türkçe harf farkı yok; yaklaşan önce) → tekrar.js; kutu.js → üst çubuktaki kutu + sonuç listesi (ust.js .arama'yı korur) → ara, depo, durum, form, ozelgunler
 - js/ozelgunler/ozelgunler.js, hicri.js → hazır günler, bayram/kandil (tarayıcının hicri takvimi)
@@ -56,8 +57,11 @@
 - yil.js → 12 küçük ay
 - hafta.js → hafta görünümü: 7 sütun, kalem satırları, + Not, sürükle-bırak → kalem, tasi, form
 - kisayol.js → klavye kısayolları (main.js'de başlatılır; KISAYOLLAR menüde) → takvim, form, durum
-- ozet.js → özet görünümü: Spor + Para (gelir/gider/net, ay/yıl sonu tahmini, kategori dağılımı) → ozet/hesap.js (aylikPara, paraTahmini, kiloSerisi), kiloGrafik.js
-- ozetGym.js → Özet › Gym hareketleri (bölgeye göre, tıklayınca grafik) → ozet/gymHesap.js (hareketOzeti, hareketSerisi), kiloGrafik
+- ozet.js → özet görünümü: üstte Ay | Yıl ve Yazdır / PDF; ay özeti (Spor, Gym, Gelir/Gider) → ozet/hesap.js, ozetParca.js, ozetYil.js, kiloGrafik.js
+- ozetYil.js → yıl özeti (spor tablosu, kilo, Gym, gelir/gider grafik + tablo + kalemler) → ozet/yilHesap.js, paraGrafik.js, ozetGym.js, ozetParca.js
+- ozetParca.js → ay/yıl ortak: sayı biçimleri, kutu, spor kutuları, para kutuları (tahminli), kalem dağılımı
+- paraGrafik.js → 12 ay gelir/gider çubuk grafiği (tahmin soluk, üstüne gelince rakamlar)
+- ozetGym.js → Özet › Gym hareketleri, ay ve yıl (bölgeye göre, tıklayınca grafik) → ozet/gymHesap.js (hareketOzeti, hareketSerisi), kiloGrafik
 - kiloGrafik.js → son 12 ay çizgi grafiği (birim parametresi) (SVG, üstüne gelince değer)
 - gun.js → seçili günün notları → kalem, form
 - liste.js → Tutarı girilmedi / Bugün / Geciken / Yaklaşanlar (tatil bir kez) → kalem, form
