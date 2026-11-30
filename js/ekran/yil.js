@@ -2,10 +2,11 @@
 import { el } from '../ortak/dom.js';
 import * as durum from '../ortak/durum.js';
 import { etkinlikler, gunlereGore } from '../ortak/etkinlikler.js';
+import { gorunsun } from '../filtre/filtre.js';
 import { yap, gunEkle, haftaGunu, aydakiGun, bugun, okunur, AYLAR, GUNLER_KISA } from '../ortak/tarih.js';
 
 export function yilIzgara(y) {
-  const gunler = gunlereGore(etkinlikler(yap(y, 1, 1), yap(y, 12, 31)));
+  const gunler = gunlereGore(etkinlikler(yap(y, 1, 1), yap(y, 12, 31)).filter(gorunsun));
   const { secili } = durum.al();
   const bugunT = bugun();
   const ayaGit = (a, t) => durum.degistir({ gorunum: 'ay', ay: yap(y, a, 1).slice(0, 7), ...(t ? { secili: t } : {}) });

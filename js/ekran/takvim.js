@@ -3,6 +3,7 @@
 import { el } from '../ortak/dom.js';
 import * as durum from '../ortak/durum.js';
 import { etkinlikler, gunlereGore } from '../ortak/etkinlikler.js';
+import { gorunsun } from '../filtre/filtre.js';
 import { suruklenir, birakilir } from '../ortak/tasi.js';
 import { yap, parcala, gunEkle, haftaGunu, bugun, okunur, AYLAR, GUNLER_KISA } from '../ortak/tarih.js';
 import { TURLER } from '../ortak/turler.js';
@@ -108,7 +109,7 @@ function ciftTik(t, kaynak) {
   const cift = sonTik.t === t && simdi - sonTik.an < CIFT_TIK_MS;
   sonTik = cift ? { t: null, an: 0 } : { t, an: simdi };
   if (!cift) return false;
-  const liste = etkinlikler(t, t).filter(x => !x.hazir).map(x => x.notId);
+  const liste = etkinlikler(t, t).filter(x => !x.hazir && gorunsun(x)).map(x => x.notId);
   if (liste.length) formAc({ notId: liste[0], tarih: t, liste, kaynak });
   return true;
 }
@@ -116,7 +117,7 @@ function ciftTik(t, kaynak) {
 function ayIzgara(y, a, secili) {
   const ilk = yap(y, a, 1);
   const bas = gunEkle(ilk, -(haftaGunu(ilk) - 1));
-  const gunler = gunlereGore(etkinlikler(bas, gunEkle(bas, 41)));
+  const gunler = gunlereGore(etkinlikler(bas, gunEkle(bas, 41)).filter(gorunsun));
   const bugunT = bugun();
   const yeniSecim = oncekiSecili !== null && oncekiSecili !== secili;
 

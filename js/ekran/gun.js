@@ -2,6 +2,7 @@
 import { el } from '../ortak/dom.js';
 import * as durum from '../ortak/durum.js';
 import { etkinlikler } from '../ortak/etkinlikler.js';
+import { gorunsun } from '../filtre/filtre.js';
 import { kalem } from '../ortak/kalem.js';
 import { bugun, gunFarki, kalanYazi, okunur } from '../ortak/tarih.js';
 import { formAc } from './form.js';
@@ -13,7 +14,7 @@ export function kur(k) { kok = k; }
 
 export function ciz() {
   const { secili } = durum.al();
-  const liste = etkinlikler(secili, secili);
+  const liste = etkinlikler(secili, secili).filter(gorunsun);
   const fark = gunFarki(bugun(), secili);
   const akis = secili !== oncekiSecili;
   oncekiSecili = secili;

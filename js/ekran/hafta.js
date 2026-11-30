@@ -3,6 +3,7 @@
 import { el } from '../ortak/dom.js';
 import * as durum from '../ortak/durum.js';
 import { etkinlikler, gunlereGore } from '../ortak/etkinlikler.js';
+import { gorunsun } from '../filtre/filtre.js';
 import { kalem } from '../ortak/kalem.js';
 import { birakilir } from '../ortak/tasi.js';
 import { gunEkle, haftaGunu, bugun, parcala, okunur, AYLAR, GUNLER_KISA } from '../ortak/tarih.js';
@@ -18,7 +19,7 @@ export function haftaBasligi(t) {
 
 export function haftaIzgara(secili) {
   const bas = haftaBasi(secili);
-  const gunler = gunlereGore(etkinlikler(bas, gunEkle(bas, 6)));
+  const gunler = gunlereGore(etkinlikler(bas, gunEkle(bas, 6)).filter(gorunsun));
   const b = bugun();
   const yeni = (t, ev) => formAc({ tarih: t, kaynak: ev.currentTarget.getBoundingClientRect() });
 

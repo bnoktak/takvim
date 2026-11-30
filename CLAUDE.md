@@ -39,6 +39,7 @@ Git: commit kimliği bk / noreply (depo ayarı); push kullanıcının girişiyle
 - Renkler: gider kırmızı, gelir yeşil, tatil sarı, doğum günü pembe; hazır günler resmî (turuncu) / dinî (turkuaz) / diğer özel (lila).
 - Sürükle-bırak ve sütun daraltma yalnız bilgisayarda (geniş ekran).
 - Görünümler: Hafta (seçili günün haftası, 7 sütun, notlar tam satır) / Ay / Yıl / Özet. Klavye: N yeni not, ←/→ önceki/sonraki, T bugün, H/A/Y/Ö görünüm (yazarken ve pencere açıkken çalışmaz); liste menüde, üzerine gelince açılır (dokunmatikte gizli). Menüdeki ayar düğmeleri (hazır günler) menüyü kapatmaz; menü dışına tıklayınca kapanır. Görünüm sade: kutu içi örnek yazı yok (yalnız dar ekranda hareket kutularında), sil = 🗑️, sayı kutularında ok yok.
+- Tür filtresi: arama kutusunun yanında kutucuklar (Yapılacak, Doğum günü, Gelir/Gider, Spor=gym+takip+halısaha, Tatil, Diğer, Hazır günler); tiki kaldırılan takvimde (Ay/Hafta/Yıl), seçili günde ve sol listede gizlenir; Özet, arama, Google aktarma etkilenmez. Seçim cihazın localStorage'ında (`takvim-filtre`). Dar ekranda yalnız simge.
 - Doğum gününde isteğe bağlı doğum yılı (`dogumYili`) → "30 yaşında" (takvimde "Ad (30)").
 - Notu çoğalt: formda "Çoğalt" → aynı bilgilerle yeni not (yapıldı işaretleri ve aylık tutarlar alınmaz).
 - Sol listenin en üstünde "Tutarı girilmedi": günü geçmiş (son 60 gün, bugün hariç), tutarı girilmemiş değişken tutarlı notlar.

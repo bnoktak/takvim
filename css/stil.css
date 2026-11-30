@@ -642,3 +642,12 @@ input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer
 /* Not penceresi her türde geniş; set/tekrar/kg ortalı */
 #form { width: min(640px, calc(100vw - 2rem)); }
 .gym-satir input[type=number] { text-align: center; }
+/* Tür filtresi (üst çubuk) */
+.filtre { display: flex; flex-wrap: wrap; gap: .3rem; min-width: 0; }
+.filtre-kutu { display: inline-flex; align-items: center; gap: .3rem; padding: .28rem .55rem; border-radius: 999px; font-size: .8rem; cursor: pointer;
+  border: 1px solid var(--cizgi); background: var(--cam2); color: var(--yazi); transition: background .15s, opacity .15s; user-select: none; }
+.filtre-kutu:hover { background: var(--cam3); }
+.filtre-kutu input { position: absolute; opacity: 0; pointer-events: none; }
+.filtre-kutu:has(input:not(:checked)) { opacity: .4; background: transparent; text-decoration: line-through; }
+.filtre-kutu:has(input:focus-visible) { outline: 2px solid var(--vurgu); outline-offset: 2px; }
+@media (max-width: 1150px) { .filtre-ad { display: none; } }

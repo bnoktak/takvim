@@ -17,6 +17,7 @@ import * as uyari from './uyari/uyari.js';
 import * as kisayol from './ekran/kisayol.js';
 import * as esleme from './esleme/pencere.js';
 import * as google from './google/aktar.js';
+import * as filtre from './filtre/filtre.js';
 
 const EKRANLAR = [[ust, 'ust'], [arama, 'ust'], [liste, 'liste'], [takvim, 'takvim'], [gun, 'gun'], [daralt, 'ana']]; // daralt en sonda
 
@@ -40,6 +41,7 @@ async function basla() {
   for (const [ekran, id] of EKRANLAR) ekran.kur(document.getElementById(id));
   depo.abone(hepsiniCiz);
   durum.abone(hepsiniCiz);
+  filtre.abone(hepsiniCiz);
   kayitUyarisi();
   telefonHazirla();
   // Bilgisayarda notlar veri/takvim.json (ilk açılışta tarayıcıdakiler aktarılır); telefonda tarayıcının deposu (+ eşleme)

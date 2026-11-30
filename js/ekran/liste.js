@@ -2,6 +2,7 @@
 import { el } from '../ortak/dom.js';
 import { etkinlikler, gecikenler, gunlereGore, eksikTutarlar } from '../ortak/etkinlikler.js';
 import { kalem } from '../ortak/kalem.js';
+import { gorunsun } from '../filtre/filtre.js';
 import { bugun, gunEkle, gunFarki, kalanYazi, kisaOkunur } from '../ortak/tarih.js';
 import { formAc } from './form.js';
 
@@ -19,13 +20,13 @@ function katla() {
 
 export function ciz() {
   const b = bugun();
-  const bugunler = etkinlikler(b, b);
-  const gec = gecikenler(b);
-  const eksik = eksikTutarlar(b);
+  const bugunler = etkinlikler(b, b).filter(gorunsun);
+  const gec = gecikenler(b).filter(gorunsun);
+  const eksik = eksikTutarlar(b).filter(gorunsun);
   // Tatil gibi aralıklı notlar yaklaşanlarda yalnız bir kez (bugün sürüyorsa hiç) görünür
   const goruldu = new Set(bugunler.filter(e => e.son).map(e => e.notId));
   const yakin = gunlereGore(etkinlikler(gunEkle(b, 1), gunEkle(b, YAKIN_GUN))
-    .filter(e => !e.son || (!goruldu.has(e.notId) && goruldu.add(e.notId))));
+    .filter(e => gorunsun(e) && (!e.son || (!goruldu.has(e.notId) && goruldu.add(e.notId)))));
   const yarin = gunEkle(b, 1);
 
   const yakinBolum = [...yakin].map(([t, liste]) => {

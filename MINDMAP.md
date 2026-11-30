@@ -23,6 +23,9 @@
 - aktar.js → Google girişi (GIS, 1 saat), "Takvim (uygulama)" takvimi, fark aktarma (ekle/güncelle/sil); ISTEMCI sabiti → depo
 - pencere.js → Menü > Google Takvim; ust.js bağlar, main.js baslat
 
+## Filtre (js/filtre)
+- filtre.js → üst çubukta tür kutucukları (ust.js), gorunsun(e): takvim.js, hafta.js, yil.js, gun.js, liste.js süzer; değişince main.js yeniden çizer
+
 ## Gym programı (js/gym)
 - gym.js → program/hareket doğrulama, not.gym (program kopyası + ekstra), hareketYaz, benzerAdlar (Türkçe harf/büyük-küçük farkı); surum.js kullanır
 - satir.js → hareket satırı (⠿ sürükle, bölge, ad, set, tekrar, kg, 🗑️) + sütun başlığı, satırları okuma

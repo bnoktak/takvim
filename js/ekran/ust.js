@@ -10,6 +10,7 @@ import { YEREL_SUNUCU } from '../ortak/ortam.js';
 import * as esleme from '../esleme/pencere.js';
 import * as google from '../google/pencere.js';
 import * as gym from '../gym/pencere.js';
+import { kutucuklar } from '../filtre/filtre.js';
 
 let kok;
 let dosyaSecici;
@@ -62,6 +63,7 @@ export function ciz() {
   kok.replaceChildren(...[
     el('h1', {}, 'Takvim'),
     arama,
+    kutucuklar(),
     el('details', { class: acikti ? 'menu kal' : 'menu', open: acikti },
       el('summary', { 'aria-label': 'Menü' }, '☰ Menü'),
       el('div', { class: 'menu-icerik' },
