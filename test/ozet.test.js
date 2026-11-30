@@ -121,3 +121,11 @@ test('yıl özeti: aylar toplanır, tahmin ay ay, aylık ortalama için ay sayı
   assert.equal(s.toplam.sporGunu, 1);
   assert.equal(s.kilo.fark, -2.5);
 });
+
+test('yıl özeti: sonAy sonrası aylar sayılmaz', async () => {
+  const { yillikPara } = await import('../js/ozet/yilHesap.js');
+  const notlar = [not({ tur: 'gider', kategori: 'kredi', miktar: 10, tarih: '2027-01-05', tekrar: { tip: 'ay' } })];
+  const p = yillikPara(notlar, 2027, '2027-01');
+  assert.equal(p.gider, 10);
+  assert.equal(p.aylar.filter(a => a.gelecek).length, 11);
+});

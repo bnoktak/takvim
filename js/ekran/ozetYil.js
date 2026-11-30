@@ -17,9 +17,12 @@ export function yilOzeti(notlar, y, bugunT) {
   return [
     y > buYil ? el('section', {}, el('h4', { class: 'ozet-bolum' }, '🏋️ Spor'), el('p', { class: 'bos' }, 'Bu yıl henüz gelmedi.'))
       : [sporBolumu(notlar, y, bugunT, y === buYil), gymYilBolumu(notlar, y, bugunT)],
-    paraBolumu(notlar, y),
+    paraBolumu(notlar, y, sonrakiAy(bugunT)),
   ];
 }
+
+// Bugünden sonra yalnız bir sonraki ay gösterilir (tahminle); daha ilerisi yok
+const sonrakiAy = t => { const y = Number(t.slice(0, 4)), a = Number(t.slice(5, 7)); return a === 12 ? `${y + 1}-01` : `${y}-${String(a + 1).padStart(2, '0')}`; };
 
 const OLCUM_SUTUN = [['sinav', 'Şınav'], ['mekik', 'Mekik'], ['barfiks', 'Barfiks'], ['ip', 'İp'], ['kosu', 'Koşu dk']];
 
@@ -47,9 +50,10 @@ function sporBolumu(notlar, y, bugunT, buYil) {
       kiloGrafik(s.seri, `${y}-01-01`, buYil ? bugunT : `${y}-12-31`, 'kg', 'Bu yıl kayıt yok.')));
 }
 
-function paraBolumu(notlar, y) {
-  const p = yillikPara(notlar, y);
+function paraBolumu(notlar, y, sonAy) {
   const baslik = el('h4', { class: 'ozet-bolum' }, '🪙 Gelir/Gider');
+  if (`${y}-01` > sonAy) return el('section', {}, baslik, el('p', { class: 'bos' }, 'Bu yıl henüz gelmedi.'));
+  const p = yillikPara(notlar, y, sonAy);
   if (!p.adet.gelir && !p.adet.gider && !p.eksik) {
     return el('section', {}, baslik, el('p', { class: 'bos' }, 'Bu yıl gelir ya da gider notu yok.'));
   }
@@ -58,7 +62,7 @@ function paraBolumu(notlar, y) {
   return el('section', {}, baslik,
     paraKutulari(p, { gelir: `ayda ort. ${PARA.format(p.gelir / n)}`, gider: `ayda ort. ${PARA.format(p.gider / n)}` }),
     el('div', { class: 'ozet-kilo' }, el('h4', {}, '📊 Ay ay'), paraGrafik(p.aylar)),
-    tablo(['Ay', 'Gelir', 'Gider', 'Artan'], p.aylar.map((a, i) => {
+    tablo(['Ay', 'Gelir', 'Gider', 'Artan'], p.aylar.filter(a => !a.gelecek).map((a, i) => {
       const hic = !a.gelir && !a.gider && !a.tahminGelir && !a.tahminGider;
       return [AYLAR[i],
         hic ? '–' : [PARA.format(a.gelir), tah(a.tahminGelir)],

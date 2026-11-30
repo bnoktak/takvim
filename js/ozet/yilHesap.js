@@ -16,9 +16,11 @@ export function yillikSpor(notlar, y, bugunT) {
 
 // Para: aylikPara ile aynı biçim (yıl toplamı) + aylar: [{ ay, gelir, gider, net, tahminGelir, tahminGider }]
 // ve aySayisi (tutarı girilmiş en az bir kalemi olan ay sayısı; aylık ortalama için).
-export function yillikPara(notlar, y) {
+// sonAy ('YYYY-MM'): bundan sonraki aylar sayılmaz (gelecek: true, hepsi 0) — gelecek aylar gösterilmez.
+export function yillikPara(notlar, y, sonAy = '9999-12') {
   const p = { gelir: 0, gider: 0, net: 0, notlar: { gelir: {}, gider: {} }, adet: { gelir: 0, gider: 0 }, eksik: 0, aylar: [], aySayisi: 0 };
   for (const ay of aylar(y)) {
+    if (ay > sonAy) { p.aylar.push({ ay, gelir: 0, gider: 0, net: 0, tahminGelir: 0, tahminGider: 0, gelecek: true }); continue; }
     const a = aylikPara(notlar, ay);
     const tahmin = tur => yuvarla(Object.values(a.notlar[tur]).reduce((s, x) => s + (x.tahmin || 0), 0));
     p.aylar.push({ ay, gelir: a.gelir, gider: a.gider, net: a.net, tahminGelir: tahmin('gelir'), tahminGider: tahmin('gider') });
