@@ -67,7 +67,7 @@ export function gunlereGore(liste) {
 // Geçmiş tarihli, yapılmamış, tekrarsız "yapılacak"lar
 export function gecikenler(bugunT) {
   return depo.notlar()
-    .filter(n => n.tur === 'yapilacak' && !tekrarliMi(n) && n.tarih < bugunT && !n.yapilan.includes(n.tarih)
+    .filter(n => n.tur === 'is' && !tekrarliMi(n) && n.tarih < bugunT && !n.yapilan.includes(n.tarih)
       && !n.atlanan.includes(n.tarih))
     .map(n => nottan(n, n.tarih))
     .sort(sirala);

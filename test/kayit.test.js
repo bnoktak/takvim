@@ -29,7 +29,7 @@ test('not eklenir, kaydedilir ve yeniden açılınca geri gelir', async () => {
 
 test('sil ve ayar', async () => {
   await depo.baslat(yerelArka(sahteDepolama()));
-  const id = depo.notEkle({ baslik: 'x', tur: 'yapilacak', tarih: '2026-11-20' });
+  const id = depo.notEkle({ baslik: 'x', tur: 'is', tarih: '2026-11-20' });
   depo.notSil(id);
   assert.equal(depo.notAl(id), undefined);
   depo.ayarGuncelle({ gizliOzelGunler: ['sevgililer'] });
@@ -90,6 +90,12 @@ test('dönüştürücü 1→2: eski türler yeni türlere geçer, yeni alanlar t
   assert.equal(s.s.sure, 1.5);
   assert.equal(s.t.son, null); // bitiş başlangıçtan önce olamaz
   assert.equal(s.k.kategori, 'diger'); // giderde "maaş" yok
+});
+
+test('4 → 5: Yapılacak notları İş olur', () => {
+  const v = donustur({ surum: 4, notlar: { a: { baslik: 'a', tarih: '2026-01-01', tur: 'yapilacak' } } });
+  assert.equal(v.notlar.a.tur, 'is');
+  assert.equal(donustur({ surum: 5, notlar: { a: { baslik: 'a', tarih: '2026-01-01', tur: 'yapilacak' } } }).notlar.a.tur, 'diger');
 });
 
 test('3 → 4: Gym ölçümleri aynı günlere Takip notuna taşınır, iki cihazda aynı sonuç', () => {
@@ -169,7 +175,7 @@ test('sürüm 3: değişme zamanı ve silinenler (eşleme için)', async () => {
 
   await depo.baslat(yerelArka(sahteDepolama()));
   const once = Date.now();
-  const id = depo.notEkle({ baslik: 'x', tur: 'yapilacak', tarih: '2026-11-20' });
+  const id = depo.notEkle({ baslik: 'x', tur: 'is', tarih: '2026-11-20' });
   assert.ok(depo.notAl(id).degisti >= once);
   depo.notSil(id);
   assert.ok(depo.tumVeri().silinenler[id] >= once);
@@ -179,7 +185,7 @@ test('sürüm 3: değişme zamanı ve silinenler (eşleme için)', async () => {
 
 test('yedekten yükleme: yedekteki notlar yeni sayılır, yedekte olmayanlar silinmiş', async () => {
   await depo.baslat(yerelArka(sahteDepolama()));
-  const eski = depo.notEkle({ baslik: 'eski', tur: 'yapilacak', tarih: '2026-11-20' });
+  const eski = depo.notEkle({ baslik: 'eski', tur: 'is', tarih: '2026-11-20' });
   const once = Date.now();
   depo.veriDegistir({ surum: 2, notlar: { y: { baslik: 'yedek', tarih: '2026-01-01', degisti: 1 } }, silinenler: { y: 1 }, ayarlar: {} });
   const v = depo.tumVeri();

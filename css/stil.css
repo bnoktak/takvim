@@ -11,7 +11,7 @@
   --vurgu2: #c084fc;
   --tehlike: #ff7d93;
   --tatil: #ff9aa8;
-  --yapilacak: #6ea8ff;
+  --is: #d4935a;
   --gider: #ff5c5c;
   --gelir: #4ade80;
   --spor: #8b7cff;
@@ -330,7 +330,7 @@ main.gun-dar { --sag: 46px; }
 .noktalar { display: none; gap: 3px; flex-wrap: wrap; }
 .nokta { width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 6px currentColor; }
 
-.tur-yapilacak { color: var(--yapilacak); --renk: var(--yapilacak); }
+.tur-is { color: var(--is); --renk: var(--is); }
 .tur-gider { color: var(--gider); --renk: var(--gider); }
 .tur-gelir { color: var(--gelir); --renk: var(--gelir); }
 .tur-spor { color: var(--spor); --renk: var(--spor); }
@@ -384,7 +384,7 @@ main.gun-dar { --sag: 46px; }
 .kalem:hover { background: color-mix(in srgb, currentColor 15%, rgba(255, 255, 255, .04)); transform: translateX(2px); }
 .kalem.onemli { box-shadow: 0 0 0 1px color-mix(in srgb, var(--ozel) 55%, transparent), 0 0 20px -8px var(--ozel); }
 .onem-isaret { color: var(--ozel); text-shadow: 0 0 8px #ffd16688; }
-.kalem input[type=checkbox] { width: 1.15rem; height: 1.15rem; accent-color: var(--yapilacak); margin: 0; cursor: pointer; }
+.kalem input[type=checkbox] { width: 1.15rem; height: 1.15rem; accent-color: var(--is); margin: 0; cursor: pointer; }
 .kalem .simge { width: 1.15rem; text-align: center; }
 .kalem-govde {
   flex: 1; min-width: 0; display: flex; flex-direction: column; text-align: left;

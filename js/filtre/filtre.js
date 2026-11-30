@@ -4,7 +4,7 @@ import { el } from '../ortak/dom.js';
 
 const ANAHTAR = 'takvim-filtre';
 export const GRUPLAR = [
-  ['yapilacak', '📝', 'Yapılacak', ['yapilacak']],
+  ['is', '💼', 'İş', ['is']],
   ['dogum', '🎂', 'Doğum günü', ['dogum']],
   ['para', '🪙', 'Gelir/Gider', ['gelir', 'gider']],
   ['spor', '🏋️', 'Spor', ['spor', 'takip', 'halisaha']],

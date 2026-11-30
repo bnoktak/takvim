@@ -30,7 +30,7 @@ test('gelir 09:00, gider 19:00, diğer 09:00; kimlik yalnız 0-9 a-v; hazır gü
 test('tatil tek tüm gün olay; yapıldı günde uyarı yok; içerik değişince özet değişir', async () => {
   await kur([
     not('tatil', { tur: 'tatil', tarih: '2026-12-20', son: '2026-12-25' }),
-    not('is', { tur: 'yapilacak', yapilan: ['2026-12-01'] }),
+    not('is', { tur: 'is', yapilan: ['2026-12-01'] }),
   ]);
   const o = olaylar('2026-11-29');
   const t = o.filter(x => x.govde.summary === 'tatil');

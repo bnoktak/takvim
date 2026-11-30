@@ -30,7 +30,7 @@ test('notta o günün hareketleri (düzenlenmiş) saklanır; program silinse de 
 test('kayıt: gym yalnız Gym notunda kalır, programlar ayarlarda temizlenir', () => {
   const v = donustur({ surum: 4, notlar: {
     a: { baslik: 'Gym', tarih: '2026-01-01', tur: 'spor', gym: { program: 'u', programAd: 'Üst gün', hareketler: ust.hareketler, ekstra: [] } },
-    b: { baslik: 'x', tarih: '2026-01-01', tur: 'yapilacak', gym: { program: 'u' } },
+    b: { baslik: 'x', tarih: '2026-01-01', tur: 'is', gym: { program: 'u' } },
   }, ayarlar: { gymProgramlari: [ust, null] } });
   assert.equal(v.notlar.a.gym.programAd, 'Üst gün');
   assert.equal(v.notlar.b.gym, null);

@@ -11,7 +11,7 @@ import { gecerliTarih } from '../ortak/tarih.js';
 import { SECILEBILIR, TURLER, OLCUMLER } from '../ortak/turler.js';
 import { notGym, programlar } from '../gym/gym.js';
 
-export const SURUM = 4;
+export const SURUM = 5;
 
 export function bosVeri() {
   return { surum: SURUM, notlar: {}, silinenler: {}, ayarlar: { gizliOzelGunler: [], ozelGunlerGizli: false, gymProgramlari: [], degisti: 0 } };
@@ -46,6 +46,11 @@ function v3den4e(notlar) {
   }
 }
 
+// 4 → 5: Yapılacak türü kaldırıldı, yerine İş ('is')
+function v4den5e(notlar) {
+  for (const n of Object.values(notlar)) if (n?.tur === 'yapilacak') n.tur = 'is';
+}
+
 // Eski ya da eksik veriyi güncel biçime getirir; bozuksa hata verir. Gelen veriyi değiştirmez.
 export function donustur(veri) {
   if (veri == null) return bosVeri();
@@ -58,6 +63,7 @@ export function donustur(veri) {
   if (typeof notlar !== 'object' || Array.isArray(notlar)) throw new Error('Veri bozuk: notlar okunamadı.');
   if (veri.surum === 1) v1den2ye(notlar);
   if (veri.surum < 4) v3den4e(notlar);
+  if (veri.surum < 5) v4den5e(notlar);
 
   for (const [id, n] of Object.entries(notlar)) {
     if (!n || typeof n.baslik !== 'string' || !gecerliTarih(n.tarih)) throw new Error('Veri bozuk: hatalı not var.');

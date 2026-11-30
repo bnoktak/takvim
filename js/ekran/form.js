@@ -37,7 +37,7 @@ let sonGezinme = 0;
 
 function goster(mod, not, tarih, gezinme = null, { kaynak = null, yon = 0 } = {}) {
   const d = document.getElementById('form');
-  let v = not || { baslik: '', tur: 'yapilacak', saat: '', uyari: 0, aciklama: '', tekrar: { tip: 'yok' } };
+  let v = not || { baslik: '', tur: 'is', saat: '', uyari: 0, aciklama: '', tekrar: { tip: 'yok' } };
   // Yalnız bir gün düzenlenirken tutarı değişen notta o günün tutarı gelir
   if (mod === 'yalniz' && v.degisken) v = { ...v, miktar: v.miktarlar?.[tarih] ?? null };
   const tekrar = mod === 'yalniz' ? { tip: 'yok' } : { gunler: [], bitis: '', ...v.tekrar };
@@ -198,7 +198,7 @@ function buyut(d, r) {
 function kaydet(mod, not, tarih, fd, form) {
   const saat = not?.saat || null; // saat formdan kalktı; eski notlarda korunur
   const tip = fd.get('tip') || 'yok';
-  const ft = fd.get('tur') || 'yapilacak';
+  const ft = fd.get('tur') || 'is';
   const tur = ft === 'para' ? fd.get('yon') : ft;
   const t = TURLER[tur];
   const maas = tur === 'gelir' && fd.get('kat-gelir') === 'maas';

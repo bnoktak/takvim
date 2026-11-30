@@ -18,7 +18,7 @@ export function kalem(e, ac, { tarihGoster = false, sira = 0 } = {}) {
     class: `kalem tur-${e.tur} ${e.renk || ''}${e.yapildi ? ' yapildi' : ''}${e.onemli ? ' onemli' : ''}`, style: `--i:${sira}`,
     ...suruklenir(e),
   },
-    e.tur === 'yapilacak'
+    e.tur === 'is'
       ? el('input', { type: 'checkbox', checked: e.yapildi, 'aria-label': 'Yapıldı', onchange: ev => isaretle(ev, e) })
       : el('span', { class: 'simge', 'aria-hidden': 'true' }, TURLER[e.tur].simge),
     e.hazir

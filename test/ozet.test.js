@@ -23,7 +23,7 @@ test('özet: gym + halısaha saatleri, Takip ölçümleri, kilo farkı; gelecek 
     not({ tur: 'halisaha', tarih: '2026-11-05', sure: 1, tekrar: { tip: 'hafta', gunler: [4] } }), // her perşembe
     not({ tur: 'spor', tarih: '2026-11-25', sure: 2 }), // bugünden sonra
     not({ tur: 'takip', tarih: '2026-11-25', olcum: { kilo: 70 } }),
-    not({ tur: 'yapilacak', tarih: '2026-11-04', sure: 9 }),
+    not({ tur: 'is', tarih: '2026-11-04', sure: 9 }),
   ];
   const o = aylikOzet(notlar, '2026-11', '2026-11-20');
   assert.equal(o.mac, 3); // 5, 12, 19 Kasım

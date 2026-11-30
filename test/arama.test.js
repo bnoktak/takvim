@@ -7,8 +7,8 @@ const not = (o) => ({ atlanan: [], yapilan: [], tekrar: { tip: 'yok' }, aciklama
 test('arama: Türkçe harf farkı gözetmez; yaklaşan önce, geçmiş sonra; hazır gün ilk günüyle', () => {
   const notlar = [
     not({ id: 'a', baslik: 'Ahmet doğum günü', tur: 'dogum', tarih: '1990-03-10', tekrar: { tip: 'yil' } }),
-    not({ id: 'b', baslik: 'Dişçi', tur: 'yapilacak', tarih: '2026-05-01', aciklama: 'Doğum izni sonrası' }),
-    not({ id: 'c', baslik: 'Market', tur: 'yapilacak', tarih: '2026-12-01' }),
+    not({ id: 'b', baslik: 'Dişçi', tur: 'is', tarih: '2026-05-01', aciklama: 'Doğum izni sonrası' }),
+    not({ id: 'c', baslik: 'Market', tur: 'is', tarih: '2026-12-01' }),
   ];
   const hazirlar = [
     { id: 'ramazan', ad: 'Ramazan Bayramı 1. gün', tarih: '2027-03-20' },
