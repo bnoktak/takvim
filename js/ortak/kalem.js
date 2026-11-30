@@ -44,7 +44,7 @@ function miktarAlani(e) {
   }
   return el('button', {
     type: 'button', class: 'kalem-miktar tutar-gir', onclick: gir,
-    title: e.tahmin != null ? 'Tahmin (önceki tutarların ortalaması). Tıkla, bu ayın tutarını gir.' : 'Bu ayın tutarını gir',
+    title: e.tahmin != null ? 'Tahmin (bu yıl girilenlerin ortalaması). Tıkla, bu ayın tutarını gir.' : 'Bu ayın tutarını gir',
   }, e.tahmin != null ? `~${PARA.format(e.tahmin)}` : 'Tutarı gir');
 }
 

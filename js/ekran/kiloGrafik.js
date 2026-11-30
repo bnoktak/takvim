@@ -7,9 +7,9 @@ const G = 640, Y = 190, SOL = 44, SAG = 14, UST = 14, ALT = 26; // çizim alanı
 const kisa = t => { const { g, a } = parcala(t); return `${g} ${AYLAR[a - 1].slice(0, 3)}`; };
 
 // seri: [{ tarih, kilo }] sıralı; bas/son: grafiğin tarih aralığı
-export function kiloGrafik(seri, bas, son, birim = 'kg') {
+export function kiloGrafik(seri, bas, son, birim = 'kg', bos = 'Son 12 ayda kayıt yok.') {
   if (seri.length < 2) {
-    return el('p', { class: 'soluk' }, seri.length ? 'Grafik için en az iki kayıt gerekiyor.' : 'Son 12 ayda kayıt yok.');
+    return el('p', { class: 'soluk' }, seri.length ? 'Grafik için en az iki kayıt gerekiyor.' : bos);
   }
   const gunSay = Math.max(1, gunFarki(bas, son));
   const kilolar = seri.map(s => s.kilo);

@@ -1,7 +1,7 @@
 // Ekran durumu: seçili gün, görünen ay ('YYYY-MM') ve görünüm ('hafta' | 'ay' | 'yil' | 'ozet').
 import { bugun } from './tarih.js';
 
-const durum = { secili: bugun(), ay: bugun().slice(0, 7), gorunum: 'ay' };
+const durum = { secili: bugun(), ay: bugun().slice(0, 7), gorunum: 'ay', ozetYil: false }; // ozetYil: Özet'te yıl özeti
 const aboneler = new Set();
 
 export function al() { return durum; }

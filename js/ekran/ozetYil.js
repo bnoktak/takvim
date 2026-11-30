@@ -1,0 +1,70 @@
+// Özet › Yıl: yılın spor (ay ay tablo, kilo), Gym hareketleri ve gelir/gider (12 ay grafik + tablo, kalem dağılımı) özeti.
+import { el } from '../ortak/dom.js';
+import { kisaOkunur, AYLAR } from '../ortak/tarih.js';
+import { yillikSpor, yillikPara } from '../ozet/yilHesap.js';
+import { kiloGrafik } from './kiloGrafik.js';
+import { gymYilBolumu } from './ozetGym.js';
+import { paraGrafik } from './paraGrafik.js';
+import { SAYI, PARA, sureYaz, farkEtiket, sporKutulari, paraKutulari, paraDagilimlari } from './ozetParca.js';
+
+const tablo = (basliklar, satirlar) => el('div', { class: 'ozet-tablo-kap' },
+  el('table', { class: 'ozet-tablo' },
+    el('thead', {}, el('tr', {}, basliklar.map(b => el('th', {}, b)))),
+    el('tbody', {}, satirlar.map(s => el('tr', {}, s.map(h => el('td', {}, h)))))));
+
+export function yilOzeti(notlar, y, bugunT) {
+  const buYil = Number(bugunT.slice(0, 4));
+  return [
+    y > buYil ? el('section', {}, el('h4', { class: 'ozet-bolum' }, '🏋️ Spor'), el('p', { class: 'bos' }, 'Bu yıl henüz gelmedi.'))
+      : [sporBolumu(notlar, y, bugunT, y === buYil), gymYilBolumu(notlar, y, bugunT)],
+    paraBolumu(notlar, y),
+  ];
+}
+
+const OLCUM_SUTUN = [['sinav', 'Şınav'], ['mekik', 'Mekik'], ['barfiks', 'Barfiks'], ['ip', 'İp'], ['kosu', 'Koşu dk']];
+
+function sporBolumu(notlar, y, bugunT, buYil) {
+  const s = yillikSpor(notlar, y, bugunT);
+  const t = s.toplam, k = s.kilo;
+  const baslik = el('h4', { class: 'ozet-bolum' }, '🏋️ Spor', buYil ? el('span', { class: 'soluk' }, ' (bugüne kadar)') : null);
+  const sonAy = buYil ? Number(bugunT.slice(5, 7)) : 12;
+  const olcumler = OLCUM_SUTUN.filter(([a]) => t[a]);
+  const bos = v => (v ? v : '–');
+  const kiloSon = o => (o.kilo ? SAYI.format(o.kilo.son.kilo) : '–');
+  return el('section', {}, baslik,
+    sporKutulari(t),
+    t.saat || t.mac || t.sporGunu || olcumler.length || k ? tablo(
+      ['Ay', 'Gym günü', 'Halısaha', 'Toplam', ...olcumler.map(([, ad]) => ad), 'Kilo (son)'],
+      s.aylar.slice(0, sonAy).map((o, i) => [AYLAR[i], bos(o.sporGunu), bos(o.mac), o.saat ? sureYaz(o.saat) : '–',
+        ...olcumler.map(([a]) => bos(o[a] ? SAYI.format(o[a]) : 0)), kiloSon(o)]),
+    ) : el('p', { class: 'bos' }, 'Bu yıl Gym, Halısaha ya da Takip notu yok.'),
+    el('div', { class: 'ozet-kilo' },
+      el('h4', {}, '⚖️ Kilo'),
+      k ? [
+        el('p', {}, `İlk tartı: ${SAYI.format(k.ilk.kilo)} kg (${kisaOkunur(k.ilk.tarih)}) · Son tartı: ${SAYI.format(k.son.kilo)} kg (${kisaOkunur(k.son.tarih)})`),
+        k.ilk.tarih !== k.son.tarih ? el('p', {}, farkEtiket(k.fark, 'bu yıl içinde')) : null,
+      ] : el('p', { class: 'soluk' }, 'Bu yıl tartı girilmedi.'),
+      kiloGrafik(s.seri, `${y}-01-01`, buYil ? bugunT : `${y}-12-31`, 'kg', 'Bu yıl kayıt yok.')));
+}
+
+function paraBolumu(notlar, y) {
+  const p = yillikPara(notlar, y);
+  const baslik = el('h4', { class: 'ozet-bolum' }, '🪙 Gelir/Gider');
+  if (!p.adet.gelir && !p.adet.gider && !p.eksik) {
+    return el('section', {}, baslik, el('p', { class: 'bos' }, 'Bu yıl gelir ya da gider notu yok.'));
+  }
+  const n = Math.max(1, p.aySayisi);
+  const tah = v => (v ? el('span', { class: 'soluk' }, ` +~${PARA.format(v)}`) : null);
+  return el('section', {}, baslik,
+    paraKutulari(p, { gelir: `ayda ort. ${PARA.format(p.gelir / n)}`, gider: `ayda ort. ${PARA.format(p.gider / n)}` }),
+    el('div', { class: 'ozet-kilo' }, el('h4', {}, '📊 Ay ay'), paraGrafik(p.aylar)),
+    tablo(['Ay', 'Gelir', 'Gider', 'Artan'], p.aylar.map((a, i) => {
+      const hic = !a.gelir && !a.gider && !a.tahminGelir && !a.tahminGider;
+      return [AYLAR[i],
+        hic ? '–' : [PARA.format(a.gelir), tah(a.tahminGelir)],
+        hic ? '–' : [PARA.format(a.gider), tah(a.tahminGider)],
+        hic ? '–' : el('span', { class: a.net >= 0 ? 'artan' : 'acik' }, `${a.net > 0 ? '+' : ''}${PARA.format(a.net)}`)];
+    })),
+    el('h5', { class: 'ozet-ara' }, 'Kalemler (yıl toplamı)'),
+    paraDagilimlari(p));
+}

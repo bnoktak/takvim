@@ -27,12 +27,14 @@ export const paraKutusu = (ad, deger, ek = {}) => ({
   pattern: '[0-9.]+(,[0-9]{1,2})?', oninput: paraBicimle, ...ek,
 });
 
-// Her ay değişen tutarda girilmemiş gün için tahmin: o günden önce girilen tutarların ortalaması
-// (son 12 giriş; yoksa null). Zamanla girdi çoğaldıkça ortalamaya döner.
-export const TAHMIN_GIRIS = 12;
+// Her ay değişen tutarda girilmemiş gün için tahmin: o yıl o günden önce girilen tutarların ortalaması;
+// o yıl henüz hiç girilmemişse geçen yılın ortalaması (yoksa null).
 export function sonTutar(n, t) {
-  if (n.miktarlar?.[t] != null) return null;
-  const once = Object.keys(n.miktarlar || {}).filter(g => g < t && n.miktarlar[g] != null).sort().slice(-TAHMIN_GIRIS);
-  if (!once.length) return null;
-  return Math.round(once.reduce((s, g) => s + n.miktarlar[g], 0) / once.length);
+  const m = n.miktarlar || {};
+  if (m[t] != null) return null;
+  const y = Number(t.slice(0, 4));
+  const ort = gunler => gunler.length ? Math.round(gunler.reduce((s, g) => s + m[g], 0) / gunler.length) : null;
+  const girilen = Object.keys(m).filter(g => m[g] != null);
+  return ort(girilen.filter(g => g < t && Number(g.slice(0, 4)) === y))
+    ?? ort(girilen.filter(g => Number(g.slice(0, 4)) === y - 1));
 }

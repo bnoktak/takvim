@@ -1,4 +1,5 @@
-// Özet › Gym hareketleri: görünen ayda yapılan hareketler bölgeye göre; tıklayınca son 12 ay grafiği.
+// Özet › Gym hareketleri: görünen ayda (ya da yılda) yapılan hareketler bölgeye göre; tıklayınca grafik
+// (ayda son 12 ay, yılda o yıl). Fark: önceki aya / önceki yıla göre en yüksek kg.
 import { el } from '../ortak/dom.js';
 import { aydakiGun, gunEkle } from '../ortak/tarih.js';
 import { hareketOzeti, hareketSerisi } from '../ozet/gymHesap.js';
@@ -16,12 +17,20 @@ export function gymBolumu(notlar, ay, bugunT) {
   const [y, a] = ay.split('-').map(Number);
   const [bas, son] = ayAraligi(y, a);
   const [ob, os] = a === 1 ? ayAraligi(y - 1, 12) : ayAraligi(y, a - 1);
+  const grafikSon = son < bugunT ? son : bugunT;
+  return bolum(notlar, bugunT, bas, son, ob, os, gunEkle(grafikSon, -365), grafikSon, 'Bu ay');
+}
+
+export function gymYilBolumu(notlar, y, bugunT) {
+  const son = `${y}-12-31`;
+  return bolum(notlar, bugunT, `${y}-01-01`, son, `${y - 1}-01-01`, `${y - 1}-12-31`, `${y}-01-01`, son < bugunT ? son : bugunT, 'Bu yıl');
+}
+
+function bolum(notlar, bugunT, bas, son, ob, os, grafikBas, grafikSon, donem) {
   const liste = hareketOzeti(notlar, bas, son, ob, os, bugunT);
   const baslik = el('h4', { class: 'ozet-bolum' }, '🏋️ Gym hareketleri');
-  if (!liste.length) return el('section', {}, baslik, el('p', { class: 'bos' }, 'Bu ay programlı ya da hareketli Gym notu yok.'));
+  if (!liste.length) return el('section', {}, baslik, el('p', { class: 'bos' }, `${donem} programlı ya da hareketli Gym notu yok.`));
 
-  const grafikSon = son < bugunT ? son : bugunT;
-  const grafikBas = gunEkle(grafikSon, -365);
   const gruplar = new Map();
   for (const o of liste) { const b = o.bolge ?? 'Bölgesiz'; if (!gruplar.has(b)) gruplar.set(b, []); gruplar.get(b).push(o); }
   return el('section', {}, baslik,

@@ -668,3 +668,44 @@ input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer
 .filtre-kutu:has(input:not(:checked)) { opacity: .4; background: transparent; text-decoration: line-through; }
 .filtre-kutu:has(input:focus-visible) { outline: 2px solid var(--vurgu); outline-offset: 2px; }
 @media (max-width: 1150px) { .filtre-ad { display: none; } }
+
+/* Özet üst satırı: başlık, Ay | Yıl, Yazdır */
+.ozet-ust { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; margin-bottom: .8rem; }
+.ozet-ust h3 { margin: 0 auto 0 0; }
+/* Yıl özeti tabloları */
+.ozet-tablo-kap { overflow-x: auto; margin-top: .6rem; border-radius: 14px; border: 1px solid var(--cizgi); background: var(--cam); }
+.ozet-tablo { width: 100%; border-collapse: collapse; font-size: .82rem; font-variant-numeric: tabular-nums; }
+.ozet-tablo th, .ozet-tablo td { padding: .35rem .7rem; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--cizgi); }
+.ozet-tablo th { color: var(--soluk); font-weight: 500; }
+.ozet-tablo th:first-child, .ozet-tablo td:first-child { text-align: left; }
+.ozet-tablo tbody tr:last-child td { border-bottom: 0; }
+.ozet-tablo .artan { color: var(--gelir); }
+.ozet-tablo .acik { color: var(--gider); }
+/* Aylık gelir/gider grafiği (paraGrafik.js) */
+.para-grafik { max-width: 1000px; }
+.pg-gelir { fill: var(--gelir); }
+.pg-gider { fill: var(--gider); }
+.pg-tahmin { opacity: .3; }
+.pg-alan { fill: transparent; }
+.pg-alan:hover { fill: var(--cam2); }
+.pg-lejant { display: flex; gap: .9rem; font-size: .75rem; color: var(--soluk); margin-bottom: .3rem; }
+.pg-lejant span::before { content: ''; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; background: currentColor; }
+.pg-l-gelir::before { background: var(--gelir) !important; }
+.pg-l-gider::before { background: var(--gider) !important; }
+.pg-l-tahmin::before { background: var(--soluk) !important; opacity: .4; }
+
+/* Yazdır / PDF: yalnız Özet, açık zemin */
+@media print {
+  :root { --yazi: #14162a; --soluk: #5b6280; --cam: #f5f6fa; --cam2: #eceef5; --cizgi: #d5d8e3; --zemin: #fff; --gelir: #15803d; --gider: #dc2626; }
+  @page { margin: 12mm; }
+  html, body { background: #fff !important; }
+  body::before, body::after { display: none !important; }
+  #ust, #liste, #gun, #bildirimler, dialog, #takvim > .alan-ust { display: none !important; }
+  #ana { display: block !important; padding: 0 !important; margin: 0 !important; }
+  #takvim { display: block !important; position: static !important; width: auto !important; height: auto !important; overflow: visible !important;
+    padding: 0 !important; margin: 0 !important; border: 0 !important; background: none !important; backdrop-filter: none !important; box-shadow: none !important; }
+  .ozet-ust .gorunum-sec, .ozet-yazdir { display: none; }
+  .ozet * { animation: none !important; box-shadow: none !important; backdrop-filter: none !important; }
+  .ozet-kutu, .ozet-kilo, .ozet-dagilim, .ozet-tablo-kap, .gym-ozet-grup { break-inside: avoid; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

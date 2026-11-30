@@ -91,3 +91,33 @@ test('para özeti: girilmemiş kalem listede, tahmin önceki tutarların ortalam
   assert.equal(p.eksik, 1);
   assert.deepEqual(p.notlar.gider.k, { baslik: undefined, kategori: 'kart', tutar: 0, eksik: 1, tahmin: 7500 });
 });
+
+test('tahmin o yılı baz alır; yılın ilk ayında geçen yılın ortalaması', async () => {
+  const { sonTutar } = await import('../js/ortak/para.js');
+  const n = { miktarlar: { '2025-11-20': 1000, '2025-12-20': 3000, '2026-01-20': 9000, '2026-02-20': 11000 } };
+  assert.equal(sonTutar(n, '2026-01-10'), 2000); // 2026'da önce yok → 2025 ortalaması
+  assert.equal(sonTutar(n, '2026-03-20'), 10000); // yalnız 2026
+  assert.equal(sonTutar(n, '2026-02-20'), null); // girilmiş
+  assert.equal(sonTutar({ miktarlar: {} }, '2026-03-20'), null);
+});
+
+test('yıl özeti: aylar toplanır, tahmin ay ay, aylık ortalama için ay sayısı', async () => {
+  const { yillikPara, yillikSpor } = await import('../js/ozet/yilHesap.js');
+  const notlar = [
+    not({ id: 'm', tur: 'gelir', kategori: 'maas', degisken: true, miktarlar: { '2026-01-15': 100, '2026-02-15': 300 }, tarih: '2026-01-15', tekrar: { tip: 'ay', bitis: '2026-03-31' } }),
+    not({ id: 'k', tur: 'gider', kategori: 'kredi', miktar: 50, tarih: '2026-01-05', tekrar: { tip: 'ay', bitis: '2026-02-28' } }),
+    not({ tur: 'spor', tarih: '2026-03-03', sure: 1 }),
+    not({ tur: 'takip', tarih: '2026-01-10', olcum: { kilo: 80 } }),
+    not({ tur: 'takip', tarih: '2026-06-10', olcum: { kilo: 77.5 } }),
+  ];
+  const p = yillikPara(notlar, 2026);
+  assert.equal(p.gelir, 400);
+  assert.equal(p.gider, 100);
+  assert.equal(p.aySayisi, 2);
+  assert.equal(p.aylar[2].tahminGelir, 200); // Mart: (100 + 300) / 2
+  assert.equal(p.notlar.gelir.m.tutar, 400);
+  assert.equal(p.notlar.gelir.m.tahmin, 200);
+  const s = yillikSpor(notlar, 2026, '2026-12-01');
+  assert.equal(s.toplam.sporGunu, 1);
+  assert.equal(s.kilo.fark, -2.5);
+});

@@ -40,7 +40,8 @@ export function kur(k) {
 
 }
 
-const yilMi = () => durum.al().gorunum === 'yil';
+// Yıl adımı: Yıl görünümü ya da Özet › Yıl
+const yilMi = () => durum.al().gorunum === 'yil' || (durum.al().gorunum === 'ozet' && durum.al().ozetYil);
 const haftaMi = () => durum.al().gorunum === 'hafta';
 
 // Bir adım ileri/geri: haftada bir hafta, yılda bir yıl, diğerlerinde bir ay
@@ -89,9 +90,9 @@ export function ciz() {
     : gorunum === 'hafta' ? haftaIzgara(secili) : ayIzgara(y, a, secili);
 
   // Geçiş hareketi yalnız görünen ay/yıl değişince
-  const gorunus = gorunum === 'yil' ? `yil|${y}` : gorunum === 'hafta' ? `hafta|${haftaBasi(secili)}` : `${gorunum}|${ay}`;
+  const gorunus = gorunum === 'yil' ? `yil|${y}` : yilMi() ? `ozet-yil|${y}` : gorunum === 'hafta' ? `hafta|${haftaBasi(secili)}` : `${gorunum}|${ay}`;
   if (oncekiGorunus && gorunus !== oncekiGorunus) {
-    const ayniTur = oncekiGorunus.split('|')[0] === gorunum;
+    const ayniTur = oncekiGorunus.split('|')[0] === gorunus.split('|')[0];
     icerik.classList.add(ayniTur && yon ? (yon > 0 ? 'kay-ileri' : 'kay-geri') : 'solarak');
   }
   oncekiGorunus = gorunus;
