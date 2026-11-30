@@ -254,6 +254,7 @@ main.gun-dar { --sag: 46px; }
 .tur-gider .dagilim-cubuk > span { background: var(--gider); }
 .dagilim-tutar { font-variant-numeric: tabular-nums; }
 .dagilim-tahmin { color: var(--soluk); }
+.ozet-tahmin { border-style: dashed; opacity: .8; }
 .dagilim-tahmin .dagilim-cubuk > span { opacity: .35; }
 .ozet-fark.artti { color: var(--gider); background: color-mix(in srgb, var(--gider) 14%, transparent); }
 

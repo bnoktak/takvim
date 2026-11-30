@@ -97,12 +97,21 @@ function paraBolumu(notlar, ay) {
         el('span', { class: 'dagilim-tutar', title: m ? null : 'Tutar girilmedi; önceki ayların ortalaması' },
           m ? PARA.format(m) : tahmin != null ? `~${PARA.format(tahmin)}` : 'girilmedi'))));
   };
+  // Tahmini toplam: girilenler + girilmeyenlerin ortalama tahmini (yalnız tahmin varsa)
+  const ek = tur => Object.values(p.notlar[tur]).reduce((s, x) => s + (x.tahmin || 0), 0);
+  const tg = p.gelir + ek('gelir'), tc = p.gider + ek('gider'), tn = tg - tc;
+  const tahminVar = tg !== p.gelir || tc !== p.gider;
   return el('section', {}, baslik,
     el('div', { class: 'ozet-izgara' },
       kutu('⬆️', PARA.format(p.gelir), 'Toplam gelir', `${p.adet.gelir} kalem`, 'tur-gelir'),
       kutu('⬇️', PARA.format(p.gider), 'Toplam gider', `${p.adet.gider} kalem`, 'tur-gider'),
       kutu(p.net >= 0 ? '✅' : '⚠️', `${p.net > 0 ? '+' : ''}${PARA.format(p.net)}`, p.net >= 0 ? 'Artan' : 'Açık',
-        p.gelir ? `Harcanan: gelirin %${Math.round((p.gider / p.gelir) * 100)}` : null, p.net >= 0 ? 'tur-gelir' : 'tur-gider')),
-    el('div', { class: 'ozet-dagilimlar' }, dagilim('gelir'), dagilim('gider')),
-    p.eksik ? el('p', { class: 'soluk' }, `${p.eksik} kalemin tutarı henüz girilmedi (~ önceki ayların ortalaması); toplamlara katılmadı.`) : null);
+        p.gelir ? `Harcanan: gelirin %${Math.round((p.gider / p.gelir) * 100)}` : null, p.net >= 0 ? 'tur-gelir' : 'tur-gider'),
+      tahminVar ? [
+        kutu('⬆️', `~${PARA.format(tg)}`, 'Tahmini gelir', 'girilmeyen: ortalama', 'tur-gelir ozet-tahmin'),
+        kutu('⬇️', `~${PARA.format(tc)}`, 'Tahmini gider', 'girilmeyen: ortalama', 'tur-gider ozet-tahmin'),
+        kutu(tn >= 0 ? '✅' : '⚠️', `~${PARA.format(tn)}`, tn >= 0 ? 'Tahmini artan' : 'Tahmini açık',
+          tg ? `Harcanan: gelirin %${Math.round((tc / tg) * 100)}` : null, `${tn >= 0 ? 'tur-gelir' : 'tur-gider'} ozet-tahmin`),
+      ] : null),
+    el('div', { class: 'ozet-dagilimlar' }, dagilim('gelir'), dagilim('gider')));
 }
