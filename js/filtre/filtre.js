@@ -6,7 +6,7 @@ const ANAHTAR = 'takvim-filtre';
 export const GRUPLAR = [
   ['yapilacak', '📝', 'Yapılacak', ['yapilacak']],
   ['dogum', '🎂', 'Doğum günü', ['dogum']],
-  ['para', '💰', 'Gelir/Gider', ['gelir', 'gider']],
+  ['para', '🪙', 'Gelir/Gider', ['gelir', 'gider']],
   ['spor', '🏋️', 'Spor', ['spor', 'takip', 'halisaha']],
   ['tatil', '🏖️', 'Tatil', ['tatil']],
   ['diger', '📌', 'Diğer', ['diger']],

@@ -124,7 +124,7 @@ header {
 /* Yerleşim: geniş ekranda 3 sütun */
 main {
   display: grid; gap: 1.1rem; padding: 1.1rem;
-  --sol: 290px; --sag: 330px;
+  --sol: 260px; --sag: 300px;
   grid-template-columns: var(--sol) minmax(0, 1fr) var(--sag);
   grid-template-areas: "liste takvim gun";
   align-items: start;
@@ -278,9 +278,9 @@ main.gun-dar { --sag: 46px; }
 .hucre.tatil, .hafta-gun.tatil { background: var(--resmi-zemin); border-color: rgba(255, 159, 67, .55); }
 .hucre.tatil:hover { background: rgba(255, 159, 67, .28); }
 .hucre.tatil .sayi, .hafta-gun.tatil .hafta-sayi { color: var(--hazir-resmi); }
-.hucre.yarim-tatil:not(.tatil), .hafta-gun.yarim-tatil:not(.tatil) { background: linear-gradient(135deg, transparent 50%, var(--resmi-zemin) 50%), var(--hucre); border-color: rgba(255, 159, 67, .35); }
+.hucre.yarim-tatil:not(.tatil), .hafta-gun.yarim-tatil:not(.tatil) { background: linear-gradient(to bottom right, transparent calc(50% - .5px), var(--resmi-zemin) calc(50% + .5px)), var(--hucre); border-color: rgba(255, 159, 67, .35); }
 .mini-gun.tatil { background: var(--resmi-zemin); border-radius: 6px; color: var(--hazir-resmi); }
-.mini-gun.yarim-tatil:not(.tatil) { background: linear-gradient(135deg, transparent 50%, var(--resmi-zemin) 50%); border-radius: 6px; }
+.mini-gun.yarim-tatil:not(.tatil) { background: linear-gradient(to bottom right, transparent calc(50% - .5px), var(--resmi-zemin) calc(50% + .5px)); border-radius: 6px; }
 
 /* Başka ayın günleri: soluk */
 .hucre.disari { background: transparent; border-color: transparent; opacity: .28; }
@@ -317,30 +317,31 @@ main.gun-dar { --sag: 46px; }
 
 .basliklar { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .kisa {
-  font-size: .72rem; padding: 1px 6px; border-radius: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  border-left: 3px solid currentColor; background: color-mix(in srgb, currentColor 22%, transparent);
+  font-size: .74rem; padding: 2px 6px; border-radius: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  border-left: 3px solid var(--renk, currentColor); background: color-mix(in srgb, var(--renk, currentColor) 32%, transparent);
 }
-.kisa-simge { margin-right: 3px; }
-.kisa.onemli { font-weight: 700; background: color-mix(in srgb, currentColor 34%, transparent); }
+.basliklar .kisa[class] { color: var(--yazi); } /* yazı düz, tür rengi zeminde */
+.kisa-simge { margin-right: 4px; font-size: .95rem; line-height: 1; vertical-align: -1px; }
+.kisa.onemli { font-weight: 700; background: color-mix(in srgb, var(--renk, currentColor) 44%, transparent); }
 .kisa.onemli::before { content: "★ "; color: var(--ozel); }
 .kisa.yapildi { text-decoration: line-through; opacity: .5; }
 .fazla { font-size: .7rem; color: var(--soluk); }
 .noktalar { display: none; gap: 3px; flex-wrap: wrap; }
 .nokta { width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 6px currentColor; }
 
-.tur-yapilacak { color: var(--yapilacak); }
-.tur-gider { color: var(--gider); }
-.tur-gelir { color: var(--gelir); }
-.tur-spor { color: var(--spor); }
-.tur-takip { color: var(--takip); }
-.tur-halisaha { color: var(--halisaha); }
-.tur-tatil { color: var(--tatil-not); }
-.tur-dogum { color: var(--dogum); }
-.tur-diger { color: var(--diger); }
-.tur-hazir { color: var(--hazir); }
-.tur-hazir.hazir-resmi { color: var(--hazir-resmi); }
-.tur-hazir.hazir-dini { color: var(--hazir-dini); }
-.tur-hazir.hazir-ozel { color: var(--hazir-ozel); }
+.tur-yapilacak { color: var(--yapilacak); --renk: var(--yapilacak); }
+.tur-gider { color: var(--gider); --renk: var(--gider); }
+.tur-gelir { color: var(--gelir); --renk: var(--gelir); }
+.tur-spor { color: var(--spor); --renk: var(--spor); }
+.tur-takip { color: var(--takip); --renk: var(--takip); }
+.tur-halisaha { color: var(--halisaha); --renk: var(--halisaha); }
+.tur-tatil { color: var(--tatil-not); --renk: var(--tatil-not); }
+.tur-dogum { color: var(--dogum); --renk: var(--dogum); }
+.tur-diger { color: var(--diger); --renk: var(--diger); }
+.tur-hazir { color: var(--hazir); --renk: var(--hazir); }
+.tur-hazir.hazir-resmi { color: var(--hazir-resmi); --renk: var(--hazir-resmi); }
+.tur-hazir.hazir-dini { color: var(--hazir-dini); --renk: var(--hazir-dini); }
+.tur-hazir.hazir-ozel { color: var(--hazir-ozel); --renk: var(--hazir-ozel); }
 .kalem-miktar { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
 
 /* Yıl görünümü */
@@ -654,6 +655,7 @@ input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer
 .filtre-kutu { display: inline-flex; align-items: center; gap: .3rem; padding: .28rem .55rem; border-radius: 999px; font-size: .8rem; cursor: pointer;
   border: 1px solid var(--cizgi); background: var(--cam2); color: var(--yazi); transition: background .15s, opacity .15s; user-select: none; }
 .filtre-kutu:hover { background: var(--cam3); }
+.filtre-kutu > span:not(.filtre-ad) { font-size: 1.1rem; line-height: 1; }
 .filtre-kutu input { position: absolute; opacity: 0; pointer-events: none; }
 .filtre-kutu:has(input:not(:checked)) { opacity: .4; background: transparent; text-decoration: line-through; }
 .filtre-kutu:has(input:focus-visible) { outline: 2px solid var(--vurgu); outline-offset: 2px; }

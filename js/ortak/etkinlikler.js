@@ -28,6 +28,7 @@ export function etkinlikler(bas, son) {
 // Hazır günün renk grubu: dinî (bayram, arife, kandil), resmî tatil, diğer özel günler
 const DINI = ['ramazan', 'kurban', 'arife-ramazan', 'arife-kurban', 'regaip', 'mirac', 'berat', 'kadir', 'mevlid'];
 function hazirRenk(o) {
+  if (o.yarim) return 'hazir-resmi'; // yarım gün tatil: turuncu
   return DINI.includes(o.id) ? 'hazir-dini' : o.resmi ? 'hazir-resmi' : 'hazir-ozel';
 }
 
