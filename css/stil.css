@@ -255,6 +255,10 @@ main.gun-dar { --sag: 46px; }
 .dagilim-tutar { font-variant-numeric: tabular-nums; }
 .dagilim-tahmin { color: var(--soluk); }
 .ozet-tahmin { border-style: dashed; opacity: .8; }
+/* Para kutuları: gerçek toplamlar solda, tahminler sağa dayalı */
+.para-izgara { display: flex; flex-wrap: wrap; }
+.para-izgara > .ozet-kutu { flex: 1 1 130px; max-width: 165px; }
+.para-izgara > .tahmin-ilk { margin-left: auto; }
 .dagilim-tahmin .dagilim-cubuk > span { opacity: .35; }
 .ozet-fark.artti { color: var(--gider); background: color-mix(in srgb, var(--gider) 14%, transparent); }
 

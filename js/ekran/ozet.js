@@ -51,7 +51,7 @@ function sporBolumu(notlar, ay, bugunT) {
   const o = aylikOzet(notlar, ay, bugunT);
   const k = o.kilo;
   if (!o.saat && !o.mac && !o.sporGunu && !k && !o.sinav && !o.mekik && !o.barfiks && !o.ip && !o.kosu) {
-    return el('section', {}, baslik, el('p', { class: 'bos' }, 'Bu ay gym, halısaha ya da takip notu yok.'),
+    return el('section', {}, baslik, el('p', { class: 'bos' }, 'Bu ay Gym, Halısaha ya da Takip notu yok.'),
       el('div', { class: 'ozet-kilo' }, el('h4', {}, '⚖️ Kilo'), kiloBolumu(notlar, ay, bugunT)));
   }
   return el('section', {}, baslik,
@@ -77,7 +77,7 @@ function sporBolumu(notlar, ay, bugunT) {
 
 function paraBolumu(notlar, ay) {
   const p = aylikPara(notlar, ay);
-  const baslik = el('h4', { class: 'ozet-bolum' }, '💰 Para');
+  const baslik = el('h4', { class: 'ozet-bolum' }, '🪙 Gelir/Gider');
   if (!p.adet.gelir && !p.adet.gider && !p.eksik) {
     return el('section', {}, baslik, el('p', { class: 'bos' }, 'Bu ay gelir ya da gider notu yok.'));
   }
@@ -102,14 +102,14 @@ function paraBolumu(notlar, ay) {
   const tg = p.gelir + ek('gelir'), tc = p.gider + ek('gider'), tn = tg - tc;
   const tahminVar = tg !== p.gelir || tc !== p.gider;
   return el('section', {}, baslik,
-    el('div', { class: 'ozet-izgara' },
-      kutu('⬆️', PARA.format(p.gelir), 'Toplam gelir', `${p.adet.gelir} kalem`, 'tur-gelir'),
-      kutu('⬇️', PARA.format(p.gider), 'Toplam gider', `${p.adet.gider} kalem`, 'tur-gider'),
+    el('div', { class: 'ozet-izgara para-izgara' },
+      kutu(TURLER.gelir.simge, PARA.format(p.gelir), 'Toplam gelir', `${p.adet.gelir} kalem`, 'tur-gelir'),
+      kutu(TURLER.gider.simge, PARA.format(p.gider), 'Toplam gider', `${p.adet.gider} kalem`, 'tur-gider'),
       kutu(p.net >= 0 ? '✅' : '⚠️', `${p.net > 0 ? '+' : ''}${PARA.format(p.net)}`, p.net >= 0 ? 'Artan' : 'Açık',
         p.gelir ? `Harcanan: gelirin %${Math.round((p.gider / p.gelir) * 100)}` : null, p.net >= 0 ? 'tur-gelir' : 'tur-gider'),
       tahminVar ? [
-        kutu('⬆️', `~${PARA.format(tg)}`, 'Tahmini gelir', 'girilmeyen: ortalama', 'tur-gelir ozet-tahmin'),
-        kutu('⬇️', `~${PARA.format(tc)}`, 'Tahmini gider', 'girilmeyen: ortalama', 'tur-gider ozet-tahmin'),
+        kutu(TURLER.gelir.simge, `~${PARA.format(tg)}`, 'Tahmini gelir', 'girilmeyen: ortalama', 'tur-gelir ozet-tahmin tahmin-ilk'),
+        kutu(TURLER.gider.simge, `~${PARA.format(tc)}`, 'Tahmini gider', 'girilmeyen: ortalama', 'tur-gider ozet-tahmin'),
         kutu(tn >= 0 ? '✅' : '⚠️', `~${PARA.format(tn)}`, tn >= 0 ? 'Tahmini artan' : 'Tahmini açık',
           tg ? `Harcanan: gelirin %${Math.round((tc / tg) * 100)}` : null, `${tn >= 0 ? 'tur-gelir' : 'tur-gider'} ozet-tahmin`),
       ] : null),
