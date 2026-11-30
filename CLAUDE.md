@@ -6,7 +6,7 @@ Harita: MINDMAP.md. Bekleyen işler: TODOLIST.md.
 
 ## Teknoloji
 Düz HTML/CSS/JS (ES modülleri), derleme yok, bağımlılık yok (kurulum yok, taşınabilir). Node yalnız test ve yerel sunucu için.
-Git: commit kimliği bk / noreply (depo ayarı); commit sonrası push'u Claude yapar (kullanıcı isteği; bilgisayardaki kayıtlı GitHub girişiyle). Kişisel veri (veri/, yedek/) .gitignore'da.
+Git: commit kimliği bk / noreply (depo ayarı); push'u Claude yapar (bilgisayardaki kayıtlı GitHub girişiyle), ama her küçük değişiklikte değil: birkaç değişiklik birikince ya da kullanıcı isteyince. Kişisel veri (veri/, yedek/) .gitignore'da.
 Çalıştır: masaüstü kısayolu → `baslat.vbs` (sunucuyu penceresiz başlatır, açıksa yalnız tarayıcıyı açar) → http://localhost:8080. Menü > "Uygulamayı kapat" sunucuyu kapatır. Telefon sürümü (GitHub Pages, PWA): sw.js + manifest.webmanifest; yeni js/css dosyası sw.js listesine eklenir (test/pwa.test.js). Siyah pencereli: `baslat.bat` (hata ayıklama).
 
 ## Kayıt kararı
