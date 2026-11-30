@@ -275,7 +275,7 @@ main.gun-dar { --sag: 46px; }
 .hucre .sayi { font-size: .9rem; font-weight: 600; font-variant-numeric: tabular-nums; }
 .hucre.tatil .sayi { color: var(--tatil); }
 /* İş gününe denk gelen resmî tatil: turuncu zemin + çerçeve; yarım gün (arife): yarısı turuncu */
-.hucre.tatil, .hafta-gun.tatil { background: var(--resmi-zemin); border-color: rgba(255, 159, 67, .55); }
+.hucre.tatil, .hafta-gun.tatil { background: linear-gradient(var(--resmi-zemin), var(--resmi-zemin)), var(--hucre); /* yarım günle aynı ton */ border-color: rgba(255, 159, 67, .55); }
 .hucre.tatil:hover { background: rgba(255, 159, 67, .28); }
 .hucre.tatil .sayi, .hafta-gun.tatil .hafta-sayi { color: var(--hazir-resmi); }
 .hucre.yarim-tatil:not(.tatil), .hafta-gun.yarim-tatil:not(.tatil) { background: linear-gradient(to bottom right, transparent calc(50% - .5px), var(--resmi-zemin) calc(50% + .5px)), var(--hucre); border-color: rgba(255, 159, 67, .55); }
