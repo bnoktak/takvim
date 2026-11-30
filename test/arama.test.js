@@ -18,4 +18,7 @@ test('arama: Türkçe harf farkı gözetmez; yaklaşan önce, geçmiş sonra; ha
   assert.deepEqual(s.map(x => [x.notId, x.tarih, x.gecmis]), [['a', '2027-03-10', false], ['b', '2026-05-01', true]]);
   assert.deepEqual(ara(notlar, hazirlar, 'bayram', '2026-11-28').map(x => x.tarih), ['2027-03-20']);
   assert.deepEqual(ara(notlar, hazirlar, 'm', '2026-11-28'), []); // tek harf aranmaz
+  const isimli = [not({ id: 'z', baslik: 'Zeynep', tur: 'dogum', tarih: '1995-01-05', tekrar: { tip: 'yil' } }), not({ id: 'k', baslik: 'Ev', tur: 'gider', kategori: 'kredi', tarih: '2026-12-10' })];
+  assert.deepEqual(ara(isimli, [], 'doğum günü', '2026-11-28').map(x => x.notId), ['z']); // tür adıyla
+  assert.deepEqual(ara(isimli, [], 'ev kredisi', '2026-11-28').map(x => x.notId), ['k']); // kategori adıyla
 });

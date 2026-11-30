@@ -75,9 +75,7 @@ export function ciz() {
         islem('Yedekten yükle', () => dosyaSecici.click()),
         islem('Eşleme (telefon)', esleme.ac),
         islem('Google Takvim', google.ac),
-        el('hr'),
-        ayar(ay.ozelGunlerGizli ? 'Hazır günleri göster' : 'Hazır günlerin hepsini gizle',
-          () => depo.ayarGuncelle({ ozelGunlerGizli: !ay.ozelGunlerGizli })),
+        gizliAdlar.length ? el('hr') : null,
         gizliAdlar.length
           ? ayar(`Gizlenenleri geri getir (${gizliAdlar.length})`, () => {
             depo.ayarGuncelle({ gizliOzelGunler: [] });

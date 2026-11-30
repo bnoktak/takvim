@@ -1,10 +1,11 @@
 // Not ve hazır gün arama (ekrandan bağımsız, test edilebilir).
-// Büyük/küçük harf ve Türkçe harf farkı gözetmez: "dogum" → "Doğum günü".
+// Büyük/küçük harf ve Türkçe harf farkı gözetmez: "dogum" → "Doğum günü". Tür ve kategori adıyla da bulur ("doğum günü" → tüm doğum günleri).
 import { olusumlar } from '../tekrar/tekrar.js';
 import { gunEkle } from '../ortak/tarih.js';
+import { TURLER } from '../ortak/turler.js';
 
 const ILERI_GUN = 400; // sonraki tarih bu kadar gün içinde aranır (yıllık notlar dahil)
-const EN_COK = 20;
+const EN_COK = 60;
 const HARF = { ç: 'c', ğ: 'g', ı: 'i', ö: 'o', ş: 's', ü: 'u', â: 'a', î: 'i', û: 'u' };
 export const sadelestir = s => String(s ?? '').toLocaleLowerCase('tr').replace(/[çğıöşüâîû]/g, h => HARF[h]);
 
@@ -15,7 +16,8 @@ export function ara(notlar, hazirlar, sorgu, bugunT) {
   if (q.length < 2) return [];
   const ileri = [], gecmis = [];
   for (const n of notlar) {
-    if (!sadelestir(`${n.baslik} ${n.aciklama || ''}`).includes(q)) continue;
+    const tur = TURLER[n.tur];
+    if (!sadelestir(`${n.baslik} ${n.aciklama || ''} ${tur?.ad ?? ''} ${tur?.kategoriler?.[n.kategori] ?? ''}`).includes(q)) continue;
     const sonraki = olusumlar(n, bugunT, gunEkle(bugunT, ILERI_GUN))[0];
     if (sonraki) { ileri.push({ notId: n.id, baslik: n.baslik, tur: n.tur, tarih: sonraki, gecmis: false }); continue; }
     const onceki = n.tarih < bugunT ? olusumlar(n, n.tarih, gunEkle(bugunT, -1)).at(-1) : null;

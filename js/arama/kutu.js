@@ -17,7 +17,7 @@ let hazirOnbellek = { gun: null, liste: [] };
 function hazirlar(b) {
   if (hazirOnbellek.gun !== b) hazirOnbellek = { gun: b, liste: ozelGunler(b, gunEkle(b, 366)) };
   const ay = depo.ayarlar();
-  return ay.ozelGunlerGizli ? [] : hazirOnbellek.liste.filter(o => !ay.gizliOzelGunler.includes(o.id));
+  return hazirOnbellek.liste.filter(o => !ay.gizliOzelGunler.includes(o.id));
 }
 
 // ust: üst çubuk; kutu orada kalır (ust.js yeniden çizerken .arama'yı korur)

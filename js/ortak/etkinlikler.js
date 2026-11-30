@@ -12,7 +12,7 @@ export function etkinlikler(bas, son) {
     for (const t of olusumlar(n, bas, son)) liste.push(nottan(n, t));
   }
   const ay = depo.ayarlar();
-  if (!ay.ozelGunlerGizli) {
+  { // hepsini gizleme artık üstteki tür filtresinde (filtre.js)
     for (const o of ozelGunler(bas, son)) {
       if (ay.gizliOzelGunler.includes(o.id)) continue;
       const aciklama = [o.resmi ? 'Resmî tatil' : null, o.aciklama || null, o.tahmini ? 'tarih tahmini' : null].filter(Boolean).join(' · ');
