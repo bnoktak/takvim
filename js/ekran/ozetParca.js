@@ -21,16 +21,20 @@ export const kutu = (simge, deger, ad, alt, sinif = '') => el('div', { class: `o
   el('span', { class: 'ozet-ad' }, ad),
   alt ? el('span', { class: 'ozet-alt' }, alt) : null);
 
-// Spor toplamları (aylikOzet ya da yıl toplamı biçiminde)
-export const sporKutulari = o => el('div', { class: 'ozet-izgara' },
-  kutu('⏱️', sureYaz(o.saat), 'Toplam spor', o.macSaat ? `${sureYaz(o.macSaat)} halısaha dahil` : null),
-  kutu(TURLER.spor.simge, o.sporGunu, 'Gym günü'),
-  kutu(TURLER.halisaha.simge, o.mac, 'Halısaha maçı'),
+// Spor toplamları (aylikOzet ya da yıl toplamı biçiminde); parca: 'hepsi' | 'gym' | 'halisaha' | 'kilo'
+const takip = o => [
   kutu('💪', o.sinav, 'Şınav'),
   kutu('🔥', o.mekik, 'Mekik'),
   kutu('🧗', o.barfiks, 'Barfiks'),
   kutu('🪢', o.ip, 'İp atlama'),
-  kutu('🏃', `${SAYI.format(o.kosu)} dk`, 'Koşu / yürüyüş'));
+  kutu('🏃', `${SAYI.format(o.kosu)} dk`, 'Koşu / yürüyüş')];
+export const sporKutulari = (o, parca = 'hepsi') => el('div', { class: 'ozet-izgara' },
+  parca === 'gym' ? [kutu(TURLER.spor.simge, o.sporGunu, 'Gym günü'), kutu('⏱️', sureYaz(o.saat - o.macSaat), 'Gym süresi')]
+    : parca === 'halisaha' ? [kutu(TURLER.halisaha.simge, o.mac, 'Halısaha maçı'), kutu('⏱️', sureYaz(o.macSaat), 'Halısaha süresi')]
+      : parca === 'kilo' ? takip(o)
+        : [kutu('⏱️', sureYaz(o.saat), 'Toplam spor', o.macSaat ? `${sureYaz(o.macSaat)} halısaha dahil` : null),
+          kutu(TURLER.spor.simge, o.sporGunu, 'Gym günü'),
+          kutu(TURLER.halisaha.simge, o.mac, 'Halısaha maçı'), takip(o)]);
 
 const tahminToplam = (p, tur) => Object.values(p.notlar[tur]).reduce((s, x) => s + (x.tahmin || 0), 0);
 

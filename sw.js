@@ -35,6 +35,7 @@ const DOSYALAR = [
   'js/filtre/filtre.js',
   'js/ozet/gymHesap.js',
   'js/ekran/ozetGym.js',
+  'js/ekran/ozetListe.js',
   'js/ekran/ozetParca.js',
   'js/ekran/ozetYil.js',
   'js/ekran/paraGrafik.js',
