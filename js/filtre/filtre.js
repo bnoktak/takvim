@@ -22,15 +22,26 @@ export const abone = f => dinleyiciler.add(f);
 // Etkinlik görünsün mü
 export const gorunsun = e => !gizli.has(e.hazir ? 'hazir' : TURDEN[e.tur] ?? 'diger');
 
-function degistir(grup, acik) {
-  if (acik) gizli.delete(grup); else gizli.add(grup);
+function kaydet() {
   localStorage.setItem(ANAHTAR, JSON.stringify([...gizli]));
   dinleyiciler.forEach(f => f());
 }
 
+// "Hepsi": hepsi açıkken tıklanınca hepsi kapanır, değilse hepsi açılır
 export function kutucuklar() {
-  return el('div', { class: 'filtre', role: 'group', 'aria-label': 'Gösterilen türler' },
-    GRUPLAR.map(([g, simge, ad]) => el('label', { class: 'filtre-kutu', title: ad },
-      el('input', { type: 'checkbox', checked: !gizli.has(g), onchange: e => degistir(g, e.target.checked) }),
-      el('span', { 'aria-hidden': 'true' }, simge), el('span', { class: 'filtre-ad' }, ad))));
+  const kutular = new Map();
+  const guncelle = () => {
+    for (const [g, i] of kutular) i.checked = g === '*' ? gizli.size === 0 : !gizli.has(g);
+  };
+  const kutu = (g, simge, ad, onchange) => {
+    const i = el('input', { type: 'checkbox', onchange: e => { onchange(e.target.checked); guncelle(); kaydet(); } });
+    kutular.set(g, i);
+    return el('label', { class: `filtre-kutu${g === '*' ? ' filtre-hepsi' : ''}`, title: ad }, i,
+      simge ? el('span', { 'aria-hidden': 'true' }, simge) : null, el('span', { class: g === '*' ? null : 'filtre-ad' }, ad));
+  };
+  const alan = el('div', { class: 'filtre', role: 'group', 'aria-label': 'Gösterilen türler' },
+    kutu('*', null, 'Hepsi', acik => { gizli = acik ? new Set() : new Set(GRUPLAR.map(([g]) => g)); }),
+    GRUPLAR.map(([g, simge, ad]) => kutu(g, simge, ad, acik => { if (acik) gizli.delete(g); else gizli.add(g); })));
+  guncelle();
+  return alan;
 }
