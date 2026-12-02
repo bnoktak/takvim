@@ -10,7 +10,7 @@ const PARA = new Intl.NumberFormat('tr-TR', { style: 'currency', currency: 'TRY'
 const ISARET_MS = 450; // "yapıldı" hareketi bitince kaydedilir
 
 export function kalem(e, ac, { tarihGoster = false, sira = 0 } = {}) {
-  const alt = [tarihGoster ? kisaOkunur(e.tarih) : null, e.saat || null, ...ayrinti(e), e.tekrarli ? '↻ tekrarlı' : null, e.aciklama || null]
+  const alt = [tarihGoster && !e.son ? kisaOkunur(e.tarih) : null, e.saat || null, ...ayrinti(e), e.tekrarli ? '↻ tekrarlı' : null, e.aciklama || null]
     .filter(Boolean).join(' · ');
   const govde = [el('span', { class: 'kalem-baslik' }, e.baslik), alt ? el('span', { class: 'kalem-alt' }, alt) : null];
 

@@ -57,9 +57,9 @@
 - yil.js → 12 küçük ay
 - hafta.js → hafta görünümü: 7 sütun, kalem satırları, + Not, sürükle-bırak → kalem, tasi, form
 - kisayol.js → klavye kısayolları (main.js'de başlatılır; KISAYOLLAR menüde) → takvim, form, durum
-- ozet.js → özet görünümü: üstte Ay | Yıl, Yazdır / PDF ve sekmeler; ay özeti (Spor, Gym, Gelir/Gider) → ozet/hesap.js, ozetParca.js, ozetYil.js, kiloGrafik.js
+- ozet.js → özet görünümü: üstte Ay | Yıl, Yazdır / PDF; bölümler üstteki tür filtresine göre (filtre.grupAcik); ay özeti (Spor, Gym, Gelir/Gider) → ozet/hesap.js, ozetParca.js, ozetYil.js, kiloGrafik.js
 - ozetYil.js → yıl özeti (spor tablosu, kilo, Gym, gelir/gider grafik + tablo + kalemler) → ozet/yilHesap.js, paraGrafik.js, ozetGym.js, ozetParca.js
-- ozetListe.js → Özet sekmeleri (SEKMELER) ve liste sekmeleri (İş, Doğum günü, Tatil, Diğer, Hazır günler, maçlar) → etkinlikler, kalem, form
+- ozetListe.js → Özet liste bölümleri (İş, Doğum günü, Tatil, Diğer, Hazır günler, maçlar) → etkinlikler, kalem, form
 - ozetParca.js → ay/yıl ortak: sayı biçimleri, kutu, spor kutuları, para kutuları (tahminli), kalem dağılımı
 - paraGrafik.js → 12 ay gelir/gider çubuk grafiği (tahmin soluk, üstüne gelince rakamlar)
 - ozetGym.js → Özet › Gym hareketleri, ay ve yıl (bölgeye göre, tıklayınca grafik) → ozet/gymHesap.js (hareketOzeti, hareketSerisi), kiloGrafik

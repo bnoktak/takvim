@@ -21,10 +21,11 @@ export function yilOzeti(notlar, y, bugunT, sekme = 'hepsi') {
   if (liste) return liste;
   if (sekme === 'para') return paraBolumu(notlar, y, sonrakiAy(bugunT));
   const buYil = Number(bugunT.slice(0, 4));
-  const spor = y > buYil ? el('section', {}, el('h4', { class: 'ozet-bolum' }, SPOR_BASLIK[sekme]), el('p', { class: 'bos' }, 'Bu yıl henüz gelmedi.'))
-    : sporBolumu(notlar, y, bugunT, y === buYil, sekme);
+  const parca = SPOR_BASLIK[sekme] ? sekme : 'hepsi'; // 'spor' = hepsi
+  const spor = y > buYil ? el('section', {}, el('h4', { class: 'ozet-bolum' }, SPOR_BASLIK[parca]), el('p', { class: 'bos' }, 'Bu yıl henüz gelmedi.'))
+    : sporBolumu(notlar, y, bugunT, y === buYil, parca);
   const gym = y > buYil ? null : gymYilBolumu(notlar, y, bugunT);
-  if (sekme === 'gym') return [spor, gym];
+  if (sekme === 'gym' || sekme === 'spor') return [spor, gym];
   if (sekme === 'halisaha' || sekme === 'kilo') return spor;
   return [spor, gym, paraBolumu(notlar, y, sonrakiAy(bugunT))];
 }

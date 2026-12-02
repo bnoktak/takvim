@@ -1,5 +1,5 @@
-// Tür filtresi: üst çubuktaki kutucuklar. Tiki kaldırılan türler takvimde ve listelerde gizlenir
-// (Özet, arama ve Google aktarma etkilenmez). Seçim bu cihazda (localStorage) hatırlanır, veriye yazılmaz.
+// Tür filtresi: üst çubuktaki kutucuklar. Tiki kaldırılan türler takvimde ve listelerde gizlenir;
+// Özet'te o türün bölümü gösterilmez (arama ve Google aktarma etkilenmez). Seçim bu cihazda (localStorage) hatırlanır, veriye yazılmaz.
 import { el } from '../ortak/dom.js';
 
 const ANAHTAR = 'takvim-filtre';
@@ -18,6 +18,9 @@ let gizli = new Set();
 try { gizli = new Set(JSON.parse(localStorage.getItem(ANAHTAR) || '[]')); } catch { /* bozuksa hepsi açık */ }
 const dinleyiciler = new Set();
 export const abone = f => dinleyiciler.add(f);
+
+// Grup açık mı (Özet bölümleri için)
+export const grupAcik = g => !gizli.has(g);
 
 // Etkinlik görünsün mü
 export const gorunsun = e => !gizli.has(e.hazir ? 'hazir' : TURDEN[e.tur] ?? 'diger');

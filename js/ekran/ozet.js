@@ -9,19 +9,14 @@ import { yilOzeti } from './ozetYil.js';
 import { SAYI, farkEtiket, sporKutulari, paraKutulari, paraDagilimlari } from './ozetParca.js';
 import * as depo from '../kayit/depo.js';
 import * as durum from '../ortak/durum.js';
-import { SEKMELER, listeSekmesi, listeBolumu } from './ozetListe.js';
+import { listeSekmesi, listeBolumu } from './ozetListe.js';
+import { grupAcik } from '../filtre/filtre.js';
 
-// Seçili sekme bu cihazda hatırlanır
-const SEKME_ANAHTAR = 'ozet-sekme';
-let sekme = localStorage.getItem(SEKME_ANAHTAR) || 'hepsi';
-if (!SEKMELER.some(([k]) => k === sekme)) sekme = 'hepsi';
-
-function sekmeCubugu() {
-  return el('div', { class: 'gorunum-sec ozet-sekmeler', role: 'tablist', 'aria-label': 'Özet bölümü' },
-    SEKMELER.map(([k, ad, simge]) => el('button', {
-      type: 'button', role: 'tab', 'aria-selected': String(k === sekme), class: k === sekme ? 'etkin' : null,
-      onclick: () => { sekme = k; localStorage.setItem(SEKME_ANAHTAR, k); durum.degistir({}); },
-    }, simge ? `${simge} ${ad}` : ad)));
+// Özet bölümleri üstteki tür filtresine göre: açık her grup için bir bölüm (filtre sırasıyla)
+const BOLUMLER = ['is', 'dogum', 'para', 'spor', 'tatil', 'diger', 'hazir'];
+function bolumler(ciz) {
+  const acik = BOLUMLER.filter(grupAcik);
+  return acik.length ? acik.map(ciz) : el('p', { class: 'bos' }, 'Üstten en az bir tür seç.');
 }
 
 function ozetUst(baslik) {
@@ -36,12 +31,12 @@ function ozetUst(baslik) {
 export function ozetGorunum(y, a) {
   const bugunT = bugun();
   const notlar = depo.notlar();
-  if (durum.al().ozetYil) return el('div', { class: 'ozet' }, ozetUst(`${y} yılı özeti`), sekmeCubugu(), yilOzeti(notlar, y, bugunT, sekme));
+  if (durum.al().ozetYil) return el('div', { class: 'ozet' }, ozetUst(`${y} yılı özeti`), bolumler(b => yilOzeti(notlar, y, bugunT, b)));
   const ay = `${y}-${String(a).padStart(2, '0')}`;
-  return el('div', { class: 'ozet' }, ozetUst(`${AYLAR[a - 1]} ${y} özeti`), sekmeCubugu(), ayIcerik(notlar, ay, bugunT));
+  return el('div', { class: 'ozet' }, ozetUst(`${AYLAR[a - 1]} ${y} özeti`), bolumler(b => ayIcerik(notlar, ay, bugunT, b)));
 }
 
-function ayIcerik(notlar, ay, bugunT) {
+function ayIcerik(notlar, ay, bugunT, sekme) {
   const bas = `${ay}-01`, son = `${ay}-${String(aydakiGun(...ay.split('-').map(Number))).padStart(2, '0')}`;
   const liste = listeSekmesi(sekme, bas, son, false);
   if (liste) return liste;
@@ -49,6 +44,7 @@ function ayIcerik(notlar, ay, bugunT) {
   const gym = gelecek ? null : gymBolumu(notlar, ay, bugunT);
   switch (sekme) {
     case 'para': return paraBolumu(notlar, ay);
+    case 'spor': return [sporBolumu(notlar, ay, bugunT), gym];
     case 'gym': return [sporBolumu(notlar, ay, bugunT, 'gym'), gym];
     case 'halisaha': return [sporBolumu(notlar, ay, bugunT, 'halisaha'), listeBolumu('⚽ Maçlar', ['halisaha'], bas, son, false)];
     case 'kilo': return sporBolumu(notlar, ay, bugunT, 'kilo');
