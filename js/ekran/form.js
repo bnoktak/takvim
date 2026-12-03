@@ -178,7 +178,8 @@ function goster(mod, not, tarih, gezinme = null, { kaynak = null, yon = 0 } = {}
     d.showModal();
     if (d.classList.contains('buyu')) buyut(d, kaynak);
   }
-  alan('baslik').focus();
+  // Dokunmatikte başlığa odaklanma: klavye kendiliğinden açılmasın
+  if (matchMedia('(hover: none)').matches) { d.tabIndex = -1; d.focus(); } else alan('baslik').focus();
 }
 
 const hareketVar = () => !matchMedia('(prefers-reduced-motion: reduce)').matches;

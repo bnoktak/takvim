@@ -555,7 +555,12 @@ button.kalem-miktar.duzelt:hover { background: var(--cam2); }
   .yaklasan-baslik { font-size: .9rem; color: var(--bugun); border-top: 1px solid var(--cizgi); padding-top: .8rem; }
   /* Yazı kutularında telefon yakınlaştırmasın (16px altı yazı kutusu iPhone'u yakınlaştırır) */
   input, select, textarea { font-size: 16px; }
-  body { touch-action: pan-x pan-y; }
+  /* Parmakla kaydırılan takvim: yan aylar dışarıda, görünmez */
+  #takvim { overflow-x: clip; }
+  .surukle { position: relative; will-change: transform; }
+  .komsu { position: absolute; top: 0; left: 0; width: 100%; pointer-events: none; }
+  .komsu-once { transform: translateX(calc(-100% - 16px)); }
+  .komsu-sonra { transform: translateX(calc(100% + 16px)); }
 }
 @media (min-width: 761px) and (max-width: 1150px) {
   .yil-izgara { grid-template-columns: repeat(3, minmax(0, 1fr)); }

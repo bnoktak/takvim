@@ -33,24 +33,70 @@ function teker(e) {
   kaydir(e.deltaY > 0 ? 1 : -1);
 }
 
-// Telefonda sağa/sola kaydırma: önceki/sonraki ay (yılda yıl). Yana kayan tablo ve grafiklerde çalışmaz.
-let dokunus = null;
+// Telefonda sağa/sola kaydırma: takvim parmağı izler (Ay'da yandaki ay da görünür); yeterince kaydırılınca
+// önceki/sonraki ay (yılda yıl) gelir, az kaydırılınca yerine döner. Yana kayan tablo ve grafiklerde çalışmaz.
+let dokunus = null, suruklendi = false;
+const ESIK = 0.22; // genişliğin bu oranı kadar kaydırınca geçer
 function dokunBasla(e) {
   const t = e.touches[0];
-  dokunus = e.touches.length === 1 && !e.target.closest('.ozet-tablo-kap, .para-grafik, input, textarea') ? { x: t.clientX, y: t.clientY } : null;
+  const icerik = kok.lastElementChild;
+  dokunus = e.touches.length === 1 && icerik && !e.target.closest('.ozet-tablo-kap, .para-grafik, input, textarea, .alan-ust')
+    ? { x: t.clientX, y: t.clientY, icerik, yatay: null, dx: 0 } : null;
 }
-function dokunBitir(e) {
-  if (!dokunus) return;
-  const t = e.changedTouches[0], dx = t.clientX - dokunus.x, dy = t.clientY - dokunus.y;
+function komsuEkle(d) {
+  if (durum.al().gorunum !== 'ay') return;
+  const [y, a] = durum.al().ay.split('-').map(Number);
+  for (const n of [-1, 1]) {
+    const toplam = y * 12 + (a - 1) + n;
+    const k = ayIzgara(Math.floor(toplam / 12), (toplam % 12) + 1, durum.al().secili);
+    k.classList.add('komsu', n < 0 ? 'komsu-once' : 'komsu-sonra');
+    k.setAttribute('aria-hidden', 'true');
+    d.icerik.append(k);
+  }
+}
+function dokunHareket(e) {
+  const d = dokunus;
+  if (!d) return;
+  if (e.touches.length > 1) { birak(d, 0); dokunus = null; return; } // iki parmak: yakınlaştırma
+  const t = e.touches[0], dx = t.clientX - d.x, dy = t.clientY - d.y;
+  if (d.yatay === null) {
+    if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+    d.yatay = Math.abs(dx) > Math.abs(dy);
+    if (!d.yatay) { dokunus = null; return; }
+    d.icerik.classList.remove('kay-ileri', 'kay-geri', 'solarak');
+    d.icerik.classList.add('surukle');
+    komsuEkle(d);
+  }
+  e.preventDefault();
+  d.dx = dx;
+  d.icerik.style.transform = `translateX(${dx}px)`;
+}
+// n: 0 = yerine dön, ±1 = önceki/sonraki
+function birak(d, n) {
+  const g = d.icerik.offsetWidth + 16;
+  d.icerik.style.transition = 'transform .22s ease-out';
+  d.icerik.style.transform = `translateX(${-n * g}px)`;
+  setTimeout(() => {
+    if (n) { suruklendi = true; kaydir(n); return; }
+    d.icerik.style.transition = d.icerik.style.transform = '';
+    d.icerik.classList.remove('surukle');
+    d.icerik.querySelectorAll(':scope > .komsu').forEach(k => k.remove());
+  }, 220);
+}
+function dokunBitir() {
+  const d = dokunus;
   dokunus = null;
-  if (Math.abs(dx) > 60 && Math.abs(dx) > 1.5 * Math.abs(dy)) kaydir(dx < 0 ? 1 : -1);
+  if (!d?.yatay) return;
+  birak(d, Math.abs(d.dx) > d.icerik.offsetWidth * ESIK ? (d.dx < 0 ? 1 : -1) : 0);
 }
 
 export function kur(k) {
   kok = k;
   kok.addEventListener('wheel', teker, { passive: false });
   kok.addEventListener('touchstart', dokunBasla, { passive: true });
+  kok.addEventListener('touchmove', dokunHareket, { passive: false });
   kok.addEventListener('touchend', dokunBitir, { passive: true });
+  kok.addEventListener('touchcancel', dokunBitir, { passive: true });
 
 }
 
@@ -96,13 +142,13 @@ export function ciz() {
 
   // Geçiş hareketi yalnız görünen ay/yıl değişince
   const gorunus = gorunum === 'yil' ? `yil|${y}` : yilMi() ? `ozet-yil|${y}` : `${gorunum}|${ay}`;
-  if (oncekiGorunus && gorunus !== oncekiGorunus) {
+  if (oncekiGorunus && gorunus !== oncekiGorunus && !suruklendi) {
     const ayniTur = oncekiGorunus.split('|')[0] === gorunus.split('|')[0];
     icerik.classList.add(ayniTur && yon ? (yon > 0 ? 'kay-ileri' : 'kay-geri') : 'solarak');
   }
   oncekiGorunus = gorunus;
   oncekiSecili = secili;
-  yon = 0;
+  yon = 0; suruklendi = false;
   kok.replaceChildren(ustCubuk(y, a), icerik);
 }
 

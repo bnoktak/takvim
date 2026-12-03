@@ -49,7 +49,15 @@ async function basla() {
   uyari.baslat();
   kisayol.baslat();
   esleme.baslat(); // GitHub eşlemesi (anahtar girildiyse)
-  document.addEventListener('gesturestart', e => e.preventDefault()); // iPhone: iki parmakla yakınlaştırma yok
+  // Telefonda iki parmakla yakınlaştırılabilir; parmaklar kalkınca eski boyuta döner
+  // (görünüm ayarını kısa süre "en çok 1x" yapmak yakınlaştırmayı sıfırlar)
+  const vp = document.querySelector('meta[name=viewport]');
+  document.addEventListener('touchend', e => {
+    if (e.touches.length || !(globalThis.visualViewport?.scale > 1.01)) return;
+    const eski = vp.content;
+    vp.content = `${eski}, maximum-scale=1`;
+    setTimeout(() => { vp.content = eski; }, 300);
+  }, { passive: true });
   google.baslat(); // Google Takvim'e aktarma (girişliyken değişiklikte)
 
   // Gece yarısı "bugün" değişince yeniden çiz
