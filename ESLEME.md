@@ -27,3 +27,9 @@
 - Telefon sürümü (localhost dışı): veri tarayıcıda (localStorage) + eşleme, "Yedek al" dosya indirir, "Uygulamayı kapat" yok (js/ortak/ortam.js). sw.js yalnız https'te.
 - Eşleme gerçek anahtarla doğrulandı (telefon ↔ bilgisayar çalışıyor, 2026-11-29).
 - Plan tamamlandı. Kalan: uyarının o saatte iPhone'da gerçekten geldiği kullanıcıdan teyit edilecek.
+
+## Ortak Gelir/Gider (2026-12-03)
+- Baba da telefonda kullanır; yalnız Gelir/Gider ortak. Ortak depo `takvim-ortak` → `gelir-gider.json` (ayar yok). Anahtarlar: kullanıcının ve babanın ayrı, ikisi de yalnız takvim-ortak'a izinli (Contents: Read and write).
+- Babanın telefonunda kişisel eşleme yok: kendi notları yalnız telefonunda (ara sıra Yedek al).
+- Tür değişip ortaktan çıkan not ortak dosyada silindi işaretlenir; kişiselden çıkan işaretsiz çıkarılır (eski sürümlü cihaz silmesin).
+- Bildirim için baba kendi Google hesabıyla Aktar yapar (Google Cloud'da test kullanıcısı eklemek gerekebilir).

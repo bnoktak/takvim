@@ -603,6 +603,9 @@ button.kalem-miktar.duzelt:hover { background: var(--cam2); }
 .esleme a { color: var(--vurgu); }
 .esleme-hata { color: var(--gider, #ff7a8a); }
 .esleme-hata:empty { display: none; }
+.esleme-pencere { max-width: 34rem; }
+.esleme-bolum { border-top: 1px solid var(--cizgi); padding-top: .8rem; margin-top: .8rem; }
+.esleme summary { cursor: pointer; margin-bottom: .4rem; }
 
 /* Gym programı ve Gym notundaki hareketler */
 #sor:has(.gym-pencere) { width: min(640px, calc(100vw - 2rem)); }

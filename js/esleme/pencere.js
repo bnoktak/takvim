@@ -1,20 +1,37 @@
-// Menü > Eşleme penceresi (anahtar gir/kaldır, durum) ve eşleme sorununda uyarı.
+// Menü > Eşleme penceresi: iki bölüm (kişisel notlar, ortak Gelir/Gider), her birinde anahtar gir/kaldır ve durum;
+// eşleme sorununda uyarı.
 import { el } from '../ortak/dom.js';
 import { bildirimGoster } from '../ortak/bildirim.js';
 import * as esleme from './esleme.js';
-import { DEPO } from './github.js';
 
 const zamanYaz = z => new Date(z).toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short' });
 
+const BILGI = {
+  kisisel: {
+    baslik: 'Kişisel notlar', ad: 'takvim-veri',
+    aciklama: 'Gelir/Gider dışındaki notların ve ayarların. Yalnız kendi cihazlarına gir.',
+  },
+  ortak: {
+    baslik: 'Ortak Gelir/Gider', ad: 'takvim-ortak',
+    aciklama: 'Yalnız Gelir/Gider notları; bu anahtarı giren herkes (ör. ailen) aynı gelir/giderleri görür ve düzenler.',
+  },
+};
+const bilgi = k => BILGI[k.ortak ? 'ortak' : 'kisisel'];
+
 // Yetki/depo sorunu ya da bozuk veri: kalıcı uyarı (internet yokluğu sessiz; düzelince kendisi eşler)
 export function baslat() {
-  let kutu = null, sonHata = null;
-  esleme.durumDinle(d => {
-    const sorun = d.acik && d.hata && !d.internetYok ? d.hata : null;
-    if (sorun && sorun !== sonHata) { kutu?.remove(); kutu = bildirimGoster('Eşleme yapılamadı', `${sorun} (Menü › Eşleme)`, 0); }
-    if (!sorun && kutu) { kutu.remove(); kutu = null; }
-    sonHata = sorun;
-  });
+  for (const k of esleme.KANALLAR) {
+    let kutu = null, sonHata = null;
+    k.durumDinle(d => {
+      const sorun = d.acik && d.hata && !d.internetYok ? d.hata : null;
+      if (sorun && sorun !== sonHata) {
+        kutu?.remove();
+        kutu = bildirimGoster(`Eşleme yapılamadı (${bilgi(k).baslik})`, `${sorun} (Menü › Eşleme)`, 0);
+      }
+      if (!sorun && kutu) { kutu.remove(); kutu = null; }
+      sonHata = sorun;
+    });
+  }
   esleme.baslat();
 }
 
@@ -25,59 +42,66 @@ function durumMetni(d) {
   return d.son ? `Son eşleme: ${zamanYaz(d.son)}` : 'Henüz eşlenmedi.';
 }
 
-function acikGorunum(d, kapat) {
+function acikGorunum(k, d) {
+  const b = bilgi(k);
   return el('div', { class: 'esleme' },
-    el('p', { class: 'sor-baslik' }, 'Eşleme açık'),
-    el('p', { class: 'soluk' }, `Notlar GitHub'daki özel ${DEPO} deposuyla eşleniyor. Diğer cihazda da aynı anahtarı gir.`),
+    el('p', { class: 'sor-baslik' }, `${b.baslik}: eşleme açık`),
+    el('p', { class: 'soluk' }, `${b.aciklama} Depo: ${k.depoAdi}.`),
     el('p', { class: d.hata && !d.internetYok ? 'esleme-hata' : '' }, durumMetni(d)),
     el('div', { class: 'dugmeler yan' },
-      el('button', { type: 'button', class: 'tehlike', onclick: () => esleme.kaldir() }, 'Bağlantıyı kaldır'),
+      el('button', { type: 'button', class: 'tehlike', onclick: () => k.kaldir() }, 'Bağlantıyı kaldır'),
       el('span', { class: 'bosluk' }),
-      el('button', { type: 'button', disabled: d.calisiyor, onclick: () => esleme.esle() }, 'Şimdi eşle'),
-      el('button', { type: 'button', class: 'ana', onclick: kapat }, 'Kapat')));
+      el('button', { type: 'button', disabled: d.calisiyor, onclick: () => k.esle() }, 'Şimdi eşle')));
 }
 
-function kurulum(hata, kapat) {
+function kurulum(k, hata) {
+  const b = bilgi(k);
   const giris = el('input', { type: 'password', autocomplete: 'off', spellcheck: 'false' });
-  const mesaj = el('p', { class: 'esleme-hata' }, hata);
   const dugme = el('button', { type: 'submit', class: 'ana' }, 'Bağlan');
   const form = el('form', { class: 'not-form esleme' },
-    el('p', { class: 'sor-baslik' }, 'Eşleme: telefon ve bilgisayar'),
-    el('p', { class: 'soluk' }, `Notlar GitHub'daki özel ${DEPO} deposunda tutulur. Anahtar yalnız bu cihazda saklanır.`),
-    el('ol', { class: 'soluk' },
-      el('li', {}, 'GitHub\'da özel (Private) "takvim-veri" deposu aç.'),
-      el('li', {}, el('a', { href: 'https://github.com/settings/personal-access-tokens/new', target: '_blank', rel: 'noopener' }, 'Yeni anahtar (fine-grained token)'),
-        ': Repository access → Only select → takvim-veri; Permissions → Contents → Read and write.'),
-      el('li', {}, 'Anahtarı aşağıya yapıştır.')),
+    el('p', { class: 'sor-baslik' }, `${b.baslik}: eşleme kapalı`),
+    el('p', { class: 'soluk' }, `${b.aciklama} Anahtar yalnız bu cihazda saklanır.`),
+    el('details', {},
+      el('summary', { class: 'soluk' }, 'Anahtar nasıl alınır?'),
+      el('ol', { class: 'soluk' },
+        el('li', {}, `GitHub'da özel (Private) "${b.ad}" deposu aç.`),
+        el('li', {}, el('a', { href: 'https://github.com/settings/personal-access-tokens/new', target: '_blank', rel: 'noopener' }, 'Yeni anahtar (fine-grained token)'),
+          `: Repository access → Only select → ${b.ad}; Permissions → Contents → Read and write.`),
+        el('li', {}, 'Anahtarı aşağıya yapıştır.'))),
     el('label', {}, 'Anahtar', giris),
-    mesaj,
-    el('div', { class: 'dugmeler yan' },
-      el('span', { class: 'bosluk' }),
-      el('button', { type: 'button', onclick: kapat }, 'Vazgeç'),
-      dugme));
+    el('p', { class: 'esleme-hata' }, hata),
+    el('div', { class: 'dugmeler yan' }, el('span', { class: 'bosluk' }), dugme));
   form.addEventListener('submit', async e => {
     e.preventDefault();
     const token = giris.value.trim();
     if (!token) return giris.focus();
     dugme.disabled = true; dugme.textContent = 'Bağlanıyor…';
-    await esleme.baglan(token); // pencere duruma göre yeniden çizilir; anahtar yanlışsa hata kurulumda görünür
+    await k.baglan(token); // bölüm duruma göre yeniden çizilir; anahtar yanlışsa hata kurulumda görünür
   });
-  setTimeout(() => giris.focus());
   return form;
+}
+
+// Bir kanalın bölümü: durum değişince yeniden çizilir (kurulumda yazılan anahtar silinmesin diye kurulum kalırsa çizilmez)
+function bolum(k) {
+  const kap = el('div', { class: 'esleme-bolum' });
+  let bicim = null;
+  const ciz = d => {
+    if (!d.acik && bicim === 'kurulum' && !d.hata) return;
+    bicim = d.acik ? 'acik' : 'kurulum';
+    kap.replaceChildren(d.acik ? acikGorunum(k, d) : kurulum(k, d.hata));
+  };
+  ciz(k.durumAl());
+  return { kap, birak: k.durumDinle(ciz) };
 }
 
 export function ac() {
   const d = document.getElementById('sor');
   const kapat = () => d.close();
-  let bicim = null;
-  const ciz = () => {
-    const durum = esleme.durumAl();
-    if (!durum.acik && bicim === 'kurulum') return; // yazılan anahtar silinmesin
-    bicim = durum.acik ? 'acik' : 'kurulum';
-    d.replaceChildren(durum.acik ? acikGorunum(durum, kapat) : kurulum(durum.hata, kapat));
-  };
-  const birak = esleme.durumDinle(ciz);
-  d.addEventListener('close', birak, { once: true });
-  ciz();
+  const bolumler = esleme.KANALLAR.map(bolum);
+  d.addEventListener('close', () => bolumler.forEach(b => b.birak()), { once: true });
+  d.replaceChildren(el('div', { class: 'esleme-pencere' },
+    el('p', { class: 'sor-baslik' }, 'Eşleme: telefon ve bilgisayar'),
+    bolumler.map(b => b.kap),
+    el('div', { class: 'dugmeler yan' }, el('span', { class: 'bosluk' }), el('button', { type: 'button', class: 'ana', onclick: kapat }, 'Kapat'))));
   d.showModal();
 }

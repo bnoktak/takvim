@@ -28,6 +28,7 @@ const DOSYALAR = [
   'js/esleme/birlestir.js',
   'js/esleme/esleme.js',
   'js/esleme/github.js',
+  'js/esleme/kanal.js',
   'js/esleme/pencere.js',
   'js/google/aktar.js',
   'js/google/olaylar.js',

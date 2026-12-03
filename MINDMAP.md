@@ -13,10 +13,11 @@
 - yedek.js → Yedek al: /api/yedek ile yedek/ klasörüne yazar; yedekten yükle → depo, surum
 
 ## Eşleme (js/esleme) — telefon/bilgisayar, özel GitHub deposu (ESLEME.md)
-- esleme.js → anahtar (yalnız localStorage `takvim-esleme`), ne zaman eşleneceği, oku → birleştir → uygula/yaz (çakışınca yeniden) → depo (eslemeden), github.js, birlestir.js
+- esleme.js → iki kanal: kisisel (takvim-veri, localStorage `takvim-esleme`) ve ortak (takvim-ortak/gelir-gider.json, `takvim-esleme-ortak`); ne zaman eşleneceği, oku → kanal payını birleştir → uygula/yaz (çakışınca yeniden) → depo (eslemeden), github.js, kanal.js
+- kanal.js → notları kanala ayırır (Gelir/Gider ortak, gerisi + ayarlar kişisel), tür değişen notun eski kanaldan çıkışı → birlestir.js
 - birlestir.js → not bazında yeni olan kazanır, silme yeniyse silinir; kanonik (karşılaştırma)
 - github.js → bnoktak/takvim-veri/takvim.json okuma/yazma (sha), hata türleri
-- pencere.js → Menü > Eşleme penceresi, sorun uyarısı; main.js ve ust.js bağlar
+- pencere.js → Menü > Eşleme penceresi (iki bölüm, ayrı anahtar), sorun uyarısı; main.js ve ust.js bağlar
 
 ## Google Takvim (js/google) — tek yön aktarma (ESLEME.md)
 - olaylar.js → 12 aylık olay listesi (saatler: gelir 09, gider 19, diğer 09; kimlik notId+tarih; içerik özeti) → etkinlikler.js
@@ -76,5 +77,5 @@
 - sunucu/kayit.js → veri/takvim.json güvenli yazma (geçici dosya → yerine), yedek/otomatik/ günlük yedek (30 gün) + sürüm yedeği; yedekYaz: elle yedek
 - simge/ → takvim.ico (masaüstü kısayolu), takvim.png (sekme simgesi), takvim-180/192/512.png (telefon, tam kare)
 - sw.js → telefonda dosyaları saklar (önce internet, yoksa saklanan); manifest.webmanifest → ana ekrana ekleme
-- test/ → etkinlikler (yaş, eksik tutar), kayit (dönüştürücü, yedek), dosya (dosyaya kayıt, aktarma), tekrar, ozet (tatil günleri, özet hesabı, tahmin, kilo serisi), arama, esleme (birleştirme, GitHub, eşleme turu), pwa (sw.js listesi), gym (program verisi), google (olay listesi)
+- test/ → etkinlikler (yaş, eksik tutar), kayit (dönüştürücü, yedek), dosya (dosyaya kayıt, aktarma), tekrar, ozet (tatil günleri, özet hesabı, tahmin, kilo serisi), arama, esleme (birleştirme, GitHub, kanallar, eşleme turu), pwa (sw.js listesi), gym (program verisi), google (olay listesi)
 - BUYUK-RESIM.md → uzun vadeli plan (yeni parça/özellikte oku); TODOLIST.md → bekleyen işler

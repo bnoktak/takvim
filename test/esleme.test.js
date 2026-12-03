@@ -6,6 +6,7 @@ import { githubDosya } from '../js/esleme/github.js';
 import { donustur } from '../js/kayit/surum.js';
 import * as depo from '../js/kayit/depo.js';
 import * as esleme from '../js/esleme/esleme.js';
+import { kanalBirlestir } from '../js/esleme/kanal.js';
 
 const not = (id, degisti, baslik = id) => ({ id, baslik, tarih: '2026-01-15', degisti });
 const v = (notlar, silinenler = {}, ayarlar = {}) => donustur({ surum: 3, notlar: Object.fromEntries(notlar.map(n => [n.id, n])), silinenler, ayarlar });
@@ -74,15 +75,95 @@ test('eşleme turu: uzaktaki ve buradaki notlar birleşir, çakışmada yeniden 
   const yer = { getItem: k => m.get(k) ?? null, setItem: (k, d) => m.set(k, d), removeItem: k => m.delete(k) };
   g.araya = () => { g.metin = JSON.stringify(v([not('telefon', 5), not('ucuncu', 6)])); g.sha++; };
   await esleme.baslat({ yer, fetch: g.fetch });
-  await esleme.baglan('anahtar');
-  assert.equal(esleme.durumAl().hata, null);
+  await esleme.kisisel.baglan('anahtar');
+  assert.equal(esleme.kisisel.durumAl().hata, null);
   assert.deepEqual(depo.notlar().map(n => n.id).sort(), ['pc', 'telefon', 'ucuncu']);
   assert.deepEqual(Object.keys(JSON.parse(g.metin).notlar).sort(), ['pc', 'telefon', 'ucuncu']);
   assert.ok(JSON.parse(m.get('takvim-esleme')).token);
   const yazim = g.yazim;
-  await esleme.esle(); // değişiklik yoksa yazmaz
+  await esleme.kisisel.esle(); // değişiklik yoksa yazmaz
   assert.equal(g.yazim, yazim);
-  esleme.kaldir();
+  esleme.kisisel.kaldir();
   assert.equal(m.get('takvim-esleme'), undefined);
   assert.equal(depo.notlar().length, 3); // notlar yerinde
+});
+
+const para = (id, degisti, tur = 'gelir') => ({ id, baslik: id, tarih: '2026-01-15', tur, miktar: 100, degisti });
+
+test('kanallar: Gelir/Gider ortak dosyaya, diğerleri kişisel dosyaya; ayarlar yalnız kişiselde', () => {
+  const yerel = v([not('kisi', 5), para('maas', 5), para('kart', 6, 'gider')], {}, { gizliOzelGunler: ['x'], degisti: 3 });
+  const o = kanalBirlestir(yerel, null, true);
+  assert.deepEqual(Object.keys(o.uzak.notlar).sort(), ['kart', 'maas']);
+  assert.deepEqual(o.uzak.ayarlar.gizliOzelGunler, []);
+  const k = kanalBirlestir(yerel, null, false);
+  assert.deepEqual(Object.keys(k.uzak.notlar), ['kisi']);
+  assert.deepEqual(k.uzak.ayarlar.gizliOzelGunler, ['x']);
+  assert.equal(kanonik(o.yerel), kanonik(yerel)); // buradaki veri bozulmaz
+  assert.equal(kanonik(k.yerel), kanonik(yerel));
+});
+
+test('kanallar: babanın telefonu yalnız ortak; kişisel notlar birbirine geçmez, gelir/gider iki yöne', () => {
+  const ben = v([not('benim', 5), para('maas', 5)]);
+  const baba = v([not('babanin', 5), para('kira', 7)]);
+  let dosya = kanalBirlestir(ben, null, true).uzak;
+  const b = kanalBirlestir(baba, dosya, true);
+  assert.deepEqual(Object.keys(b.yerel.notlar).sort(), ['babanin', 'kira', 'maas']);
+  dosya = b.uzak;
+  assert.deepEqual(Object.keys(dosya.notlar).sort(), ['kira', 'maas']);
+  const s = kanalBirlestir(ben, dosya, true);
+  assert.deepEqual(Object.keys(s.yerel.notlar).sort(), ['benim', 'kira', 'maas']);
+});
+
+test('kanallar: ortakta silinen gelir burada da silinir; kişisel not ortak silmeyle silinmez', () => {
+  const ben = v([not('benim', 5), para('maas', 5)]);
+  const dosya = v([], { maas: 9, benim: 9 });
+  const s = kanalBirlestir(ben, dosya, true);
+  assert.equal(s.yerel.notlar.maas, undefined);
+  assert.equal(s.yerel.silinenler.maas, 9);
+  assert.ok(s.yerel.notlar.benim);
+});
+
+test('kanallar: türü değişen not eski kanaldan kalkar, geri gelmez', () => {
+  // Gelir → Diğer: ortak dosyada eski hâli var; burada daha yeni
+  const ben = v([{ ...not('x', 20), tur: 'diger' }]);
+  const o = kanalBirlestir(ben, v([para('x', 10)]), true);
+  assert.equal(o.yerel.notlar.x.tur, 'diger');
+  assert.equal(o.uzak.notlar.x, undefined);
+  assert.equal(o.uzak.silinenler.x, 20); // öbür telefondan da kalksın
+  assert.equal(o.yerel.silinenler.x, undefined);
+  const tekrar = kanalBirlestir(ben, o.uzak, true); // sonraki eşleme de notu silmez
+  assert.equal(tekrar.yerel.notlar.x.tur, 'diger');
+  // Diğer → Gelir: kişisel dosyada eski hâli var; işaretsiz çıkarılır
+  const ben2 = v([para('y', 20)]);
+  const k = kanalBirlestir(ben2, v([{ ...not('y', 10), tur: 'diger' }]), false);
+  assert.equal(k.yerel.notlar.y.tur, 'gelir');
+  assert.equal(k.uzak.notlar.y, undefined);
+  assert.equal(k.uzak.silinenler.y, undefined);
+  // Öbür cihaz sonradan yine Gelir'e çevirdiyse o kazanır
+  const k2 = kanalBirlestir(v([{ ...not('z', 10), tur: 'diger' }]), v([para('z', 30)]), true);
+  assert.equal(k2.yerel.notlar.z.tur, 'gelir');
+});
+
+test('kanallar: eski kişisel dosyadaki gelir/gider notları oradan çıkar, burada kalır', () => {
+  const ben = v([not('benim', 5), para('maas', 5)]);
+  const k = kanalBirlestir(ben, ben, false);
+  assert.deepEqual(Object.keys(k.uzak.notlar), ['benim']);
+  assert.equal(k.uzak.silinenler.maas, undefined);
+  assert.ok(k.yerel.notlar.maas);
+});
+
+test('eşleme turu: iki depo ayrı anahtarla; gelir/gider ortak dosyaya gider', async () => {
+  const ki = sahteGithub(), or = sahteGithub();
+  const fetch = (a, o) => (a.includes('takvim-ortak') ? or : ki).fetch(a, o);
+  await depo.baslat({ oku: () => v([not('pc', 5), para('maas', 5)]), yaz() {} });
+  const m = new Map();
+  const yer = { getItem: k => m.get(k) ?? null, setItem: (k, d) => m.set(k, d), removeItem: k => m.delete(k) };
+  await esleme.baslat({ yer, fetch });
+  await esleme.ortak.baglan('ortak-anahtar');
+  assert.equal(esleme.ortak.durumAl().hata, null);
+  assert.equal(ki.metin, null); // kişisel bağlı değil: hiç yazılmadı
+  assert.deepEqual(Object.keys(JSON.parse(or.metin).notlar), ['maas']);
+  assert.ok(JSON.parse(m.get('takvim-esleme-ortak')).token);
+  assert.equal(m.get('takvim-esleme'), undefined);
+  esleme.ortak.kaldir();
 });
