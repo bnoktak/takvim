@@ -535,6 +535,22 @@ button.kalem-miktar.duzelt:hover { background: var(--cam2); }
   .satir { flex-direction: column; }
   .alan-ust .ay-adi { min-width: 0; font-size: 1.15rem; }
   .yil-izgara { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  /* Üst çubuk: 1. satır Takvim + arama + Menü, 2. satır tür kutucukları (tek satır, sığmazsa yana kayar); sabit değil */
+  header { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .5rem .6rem; }
+  header > * { grid-column: 1 / -1; }
+  header > h1 { grid-column: 1; grid-row: 1; }
+  header > .arama { grid-column: 2; grid-row: 1; position: static; }
+  header > .menu { grid-column: 3; grid-row: 1; }
+  .arama-sonuc { left: .6rem; right: .6rem; min-width: 0; top: calc(100% - .2rem); }
+  header .filtre { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: .2rem; }
+  header .filtre::-webkit-scrollbar { display: none; }
+  header .filtre-kutu { flex: none; padding: .28rem .4rem; }
+  /* Takvim başlığı: 1. satır ‹ ay/yıl ›, 2. satır görünüm seçimi + Bugün (her görünümde aynı) */
+  #takvim > .alan-ust::after { content: ''; flex-basis: 100%; order: 1; }
+  #takvim > .alan-ust > .gorunum-sec { order: 2; margin-left: auto; }
+  #takvim > .alan-ust > button:last-child { order: 2; }
+  #takvim > .alan-ust > h2 { flex: 1; }
+  .ozet-yazdir { display: none; }
 }
 @media (min-width: 761px) and (max-width: 1150px) {
   .yil-izgara { grid-template-columns: repeat(3, minmax(0, 1fr)); }
