@@ -49,6 +49,7 @@ async function basla() {
   uyari.baslat();
   kisayol.baslat();
   esleme.baslat(); // GitHub eşlemesi (anahtar girildiyse)
+  document.addEventListener('gesturestart', e => e.preventDefault()); // iPhone: iki parmakla yakınlaştırma yok
   google.baslat(); // Google Takvim'e aktarma (girişliyken değişiklikte)
 
   // Gece yarısı "bugün" değişince yeniden çiz

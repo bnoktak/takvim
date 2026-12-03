@@ -19,7 +19,7 @@ export const SECILEBILIR = ['is', 'dogum', 'gelir', 'gider', 'spor', 'takip', 'h
 
 // Formdaki tür seçenekleri: 'para' seçilince Gelir | Gider sorulur
 export const FORM_TURLERI = [
-  ['is'], ['dogum'], ['para', 'Gelir/Gider', '🪙'], ['spor'], ['takip'], ['halisaha'], ['tatil'], ['diger'],
+  ['is'], ['dogum'], ['para', 'Gelir/Gider', '₺'], ['spor'], ['takip'], ['halisaha'], ['tatil'], ['diger'],
 ].map(([k, ad, simge]) => ({ deger: k, ad: ad ?? TURLER[k].ad, simge: simge ?? TURLER[k].simge }));
 
 // Takip notunda ölçümler. (Eski 'km' alanı kayıtta korunur, gösterilmez.)

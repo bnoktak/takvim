@@ -56,7 +56,7 @@ export function ciz() {
         el('h3', { class: 'geciken' }, 'Geciken'),
         el('ul', { class: 'kalemler' }, gec.map(e => kalem(e, formAc, { tarihGoster: true }))),
       ] : null,
-      el('h3', {}, 'Yaklaşanlar'),
+      el('h3', { class: 'yaklasan-baslik' }, 'Yaklaşanlar'),
       yakinBolum.length ? yakinBolum : el('p', { class: 'bos' }, `Önümüzdeki ${YAKIN_GUN} günde not yok.`),
     ),
   );

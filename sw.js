@@ -17,7 +17,6 @@ const DOSYALAR = [
   'js/ekran/daralt.js',
   'js/ekran/form.js',
   'js/ekran/gun.js',
-  'js/ekran/hafta.js',
   'js/ekran/kiloGrafik.js',
   'js/ekran/kisayol.js',
   'js/ekran/liste.js',

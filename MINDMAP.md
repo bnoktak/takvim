@@ -25,7 +25,7 @@
 - pencere.js → Menü > Google Takvim; ust.js bağlar, main.js baslat
 
 ## Filtre (js/filtre)
-- filtre.js → üst çubukta tür kutucukları (ust.js), gorunsun(e): takvim.js, hafta.js, yil.js, gun.js, liste.js süzer; değişince main.js yeniden çizer
+- filtre.js → üst çubukta tür kutucukları (ust.js), gorunsun(e): takvim.js, yil.js, gun.js, liste.js süzer; değişince main.js yeniden çizer
 
 ## Gym programı (js/gym)
 - gym.js → program/hareket doğrulama, not.gym (program kopyası + ekstra), hareketYaz, benzerAdlar (Türkçe harf/büyük-küçük farkı); surum.js kullanır
@@ -56,7 +56,6 @@
 - ust.js → başlık, menü (yedek, hazır günler, uygulamayı kapat)
 - takvim.js → üst çubuk (‹ › Hafta/Ay/Yıl/Özet Bugün; kaydir/bugunGit dışa açık), ay ızgarası (simgeli başlıklar), sağ tık → yeni not, çift tık → o günün notları (formda tekerle gezinme) → yil.js, ozet.js, form.js, tasi.js
 - yil.js → 12 küçük ay
-- hafta.js → hafta görünümü: 7 sütun, kalem satırları, + Not, sürükle-bırak → kalem, tasi, form
 - kisayol.js → klavye kısayolları (main.js'de başlatılır; KISAYOLLAR menüde) → takvim, form, durum
 - ozet.js → özet görünümü: üstte Ay | Yıl, Yazdır / PDF; bölümler üstteki tür filtresine göre (filtre.grupAcik); ay özeti (Spor, Gym, Gelir/Gider) → ozet/hesap.js, ozetParca.js, ozetYil.js, kiloGrafik.js
 - ozetYil.js → yıl özeti (spor tablosu, kilo, Gym, gelir/gider grafik + tablo + kalemler) → ozet/yilHesap.js, paraGrafik.js, ozetGym.js, ozetParca.js

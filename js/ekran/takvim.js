@@ -1,5 +1,5 @@
-// Takvim alanı: üst çubuk (gezinme, Hafta/Ay/Yıl/Özet) + ay görünümü (6 hafta x 7 gün, Pazartesi başlar).
-// Hafta görünümü hafta.js'de, yıl yil.js'de, özet ozet.js'de. kaydir/bugunGit klavye kısayollarında da kullanılır. Güne sağ tık → o güne yeni not.
+// Takvim alanı: üst çubuk (gezinme, Ay/Yıl/Özet) + ay görünümü (6 hafta x 7 gün, Pazartesi başlar).
+// Yıl yil.js'de, özet ozet.js'de. kaydir/bugunGit klavye kısayollarında da kullanılır. Güne sağ tık → o güne yeni not.
 import { el } from '../ortak/dom.js';
 import * as durum from '../ortak/durum.js';
 import { etkinlikler, gunlereGore } from '../ortak/etkinlikler.js';
@@ -9,7 +9,6 @@ import { yap, parcala, gunEkle, haftaGunu, bugun, okunur, AYLAR, GUNLER_KISA } f
 import { TURLER } from '../ortak/turler.js';
 import { yilIzgara } from './yil.js';
 import { ozetGorunum } from './ozet.js';
-import { haftaIzgara, haftaBasligi, haftaBasi } from './hafta.js';
 import { formAc } from './form.js';
 
 let kok;
@@ -34,25 +33,33 @@ function teker(e) {
   kaydir(e.deltaY > 0 ? 1 : -1);
 }
 
+// Telefonda sağa/sola kaydırma: önceki/sonraki ay (yılda yıl). Yana kayan tablo ve grafiklerde çalışmaz.
+let dokunus = null;
+function dokunBasla(e) {
+  const t = e.touches[0];
+  dokunus = e.touches.length === 1 && !e.target.closest('.ozet-tablo-kap, .para-grafik, input, textarea') ? { x: t.clientX, y: t.clientY } : null;
+}
+function dokunBitir(e) {
+  if (!dokunus) return;
+  const t = e.changedTouches[0], dx = t.clientX - dokunus.x, dy = t.clientY - dokunus.y;
+  dokunus = null;
+  if (Math.abs(dx) > 60 && Math.abs(dx) > 1.5 * Math.abs(dy)) kaydir(dx < 0 ? 1 : -1);
+}
+
 export function kur(k) {
   kok = k;
   kok.addEventListener('wheel', teker, { passive: false });
+  kok.addEventListener('touchstart', dokunBasla, { passive: true });
+  kok.addEventListener('touchend', dokunBitir, { passive: true });
 
 }
 
 // Yıl adımı: Yıl görünümü ya da Özet › Yıl
 const yilMi = () => durum.al().gorunum === 'yil' || (durum.al().gorunum === 'ozet' && durum.al().ozetYil);
-const haftaMi = () => durum.al().gorunum === 'hafta';
 
-// Bir adım ileri/geri: haftada bir hafta, yılda bir yıl, diğerlerinde bir ay
+// Bir adım ileri/geri: yılda bir yıl, diğerlerinde bir ay
 export function kaydir(n) {
-  if (!haftaMi()) return ayKaydir(yilMi() ? n * 12 : n);
-  yon = Math.sign(n);
-  const secili = gunEkle(durum.al().secili, 7 * n);
-  durum.degistir({ secili, ay: secili.slice(0, 7) });
-}
-
-function ayKaydir(n) {
+  n = yilMi() ? n * 12 : n;
   yon = Math.sign(n);
   const [y, a] = durum.al().ay.split('-').map(Number);
   const toplam = y * 12 + (a - 1) + n;
@@ -62,35 +69,33 @@ function ayKaydir(n) {
 export function bugunGit() {
   const b = bugun();
   const ay = b.slice(0, 7);
-  const simdiki = haftaMi() ? durum.al().secili : durum.al().ay;
-  const hedef = haftaMi() ? b : ay;
-  yon = hedef > simdiki ? 1 : hedef < simdiki ? -1 : 0;
+  const simdiki = durum.al().ay;
+  yon = ay > simdiki ? 1 : ay < simdiki ? -1 : 0;
   durum.degistir({ secili: b, ay });
 }
 
 function ustCubuk(y, a) {
-  const yil = yilMi(), hafta = haftaMi();
-  const adim = yil ? 'yıl' : hafta ? 'hafta' : 'ay';
+  const yil = yilMi();
+  const adim = yil ? 'yıl' : 'ay';
   const gorunumDugme = (deger, ad) => el('button', {
     type: 'button', class: durum.al().gorunum === deger ? 'etkin' : null,
     onclick: () => durum.degistir({ gorunum: deger }),
   }, ad);
   return el('div', { class: 'alan-ust' },
     el('button', { type: 'button', class: 'kucuk', 'aria-label': `Önceki ${adim}`, onclick: () => kaydir(-1) }, '‹'),
-    el('h2', { class: 'ay-adi' }, yil ? String(y) : hafta ? haftaBasligi(durum.al().secili) : `${AYLAR[a - 1]} ${y}`),
+    el('h2', { class: 'ay-adi' }, yil ? String(y) : `${AYLAR[a - 1]} ${y}`),
     el('button', { type: 'button', class: 'kucuk', 'aria-label': `Sonraki ${adim}`, onclick: () => kaydir(1) }, '›'),
-    el('div', { class: 'gorunum-sec bugun-dugme' }, gorunumDugme('hafta', 'Hafta'), gorunumDugme('ay', 'Ay'), gorunumDugme('yil', 'Yıl'), gorunumDugme('ozet', 'Özet')),
+    el('div', { class: 'gorunum-sec bugun-dugme' }, gorunumDugme('ay', 'Ay'), gorunumDugme('yil', 'Yıl'), gorunumDugme('ozet', 'Özet')),
     el('button', { type: 'button', class: 'kucuk', onclick: bugunGit }, 'Bugün'));
 }
 
 export function ciz() {
   const { ay, secili, gorunum } = durum.al();
   const [y, a] = ay.split('-').map(Number);
-  const icerik = gorunum === 'yil' ? yilIzgara(y) : gorunum === 'ozet' ? ozetGorunum(y, a)
-    : gorunum === 'hafta' ? haftaIzgara(secili) : ayIzgara(y, a, secili);
+  const icerik = gorunum === 'yil' ? yilIzgara(y) : gorunum === 'ozet' ? ozetGorunum(y, a) : ayIzgara(y, a, secili);
 
   // Geçiş hareketi yalnız görünen ay/yıl değişince
-  const gorunus = gorunum === 'yil' ? `yil|${y}` : yilMi() ? `ozet-yil|${y}` : gorunum === 'hafta' ? `hafta|${haftaBasi(secili)}` : `${gorunum}|${ay}`;
+  const gorunus = gorunum === 'yil' ? `yil|${y}` : yilMi() ? `ozet-yil|${y}` : `${gorunum}|${ay}`;
   if (oncekiGorunus && gorunus !== oncekiGorunus) {
     const ayniTur = oncekiGorunus.split('|')[0] === gorunus.split('|')[0];
     icerik.classList.add(ayniTur && yon ? (yon > 0 ? 'kay-ileri' : 'kay-geri') : 'solarak');

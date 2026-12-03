@@ -6,12 +6,12 @@ import { formAc } from './form.js';
 // Menüde gösterilen liste
 export const KISAYOLLAR = [
   ['N', 'Seçili güne yeni not'],
-  ['← →', 'Önceki / sonraki (ay, hafta ya da yıl)'],
+  ['← →', 'Önceki / sonraki (ay ya da yıl)'],
   ['T', 'Bugüne dön'],
-  ['H A Y Ö', 'Hafta / Ay / Yıl / Özet'],
+  ['A Y Ö', 'Ay / Yıl / Özet'],
 ];
 
-const GORUNUM = { h: 'hafta', a: 'ay', y: 'yil', 'ö': 'ozet' };
+const GORUNUM = { a: 'ay', y: 'yil', 'ö': 'ozet' };
 
 function yaziyor(e) {
   const h = e.target;

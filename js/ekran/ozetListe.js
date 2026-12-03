@@ -9,7 +9,7 @@ import { TURLER } from '../ortak/turler.js';
 
 // Özet sekmeleri: [anahtar, ad, simge]
 export const SEKMELER = [['hepsi', 'Hepsi', ''], ['is', TURLER.is.ad, TURLER.is.simge], ['dogum', TURLER.dogum.ad, TURLER.dogum.simge],
-  ['para', 'Gelir/Gider', '🪙'], ['gym', 'Gym', TURLER.spor.simge], ['halisaha', TURLER.halisaha.ad, TURLER.halisaha.simge],
+  ['para', 'Gelir/Gider', '₺'], ['gym', 'Gym', TURLER.spor.simge], ['halisaha', TURLER.halisaha.ad, TURLER.halisaha.simge],
   ['kilo', 'Kilo/Takip', TURLER.takip.simge], ['tatil', TURLER.tatil.ad, TURLER.tatil.simge], ['diger', TURLER.diger.ad, TURLER.diger.simge],
   ['hazir', 'Hazır günler', TURLER.hazir.simge]];
 const LISTE = { is: ['is'], dogum: ['dogum'], tatil: ['tatil'], diger: ['diger'], hazir: ['hazir'] };

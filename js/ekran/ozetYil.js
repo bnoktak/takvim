@@ -70,7 +70,7 @@ function sporBolumu(notlar, y, bugunT, buYil, parca = 'hepsi') {
 }
 
 function paraBolumu(notlar, y, sonAy) {
-  const baslik = el('h4', { class: 'ozet-bolum' }, '🪙 Gelir/Gider');
+  const baslik = el('h4', { class: 'ozet-bolum' }, '₺ Gelir/Gider');
   if (`${y}-01` > sonAy) return el('section', {}, baslik, el('p', { class: 'bos' }, 'Bu yıl henüz gelmedi.'));
   const p = yillikPara(notlar, y, sonAy);
   if (!p.adet.gelir && !p.adet.gider && !p.eksik) {

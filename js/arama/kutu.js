@@ -23,7 +23,7 @@ function hazirlar(b) {
 // ust: üst çubuk; kutu orada kalır (ust.js yeniden çizerken .arama'yı korur)
 export function kur(ust) {
   giris = el('input', {
-    type: 'search', class: 'arama-giris', placeholder: 'Ara… (not, doğum günü, bayram)', autocomplete: 'off',
+    type: 'search', class: 'arama-giris', placeholder: '…', autocomplete: 'off',
     'aria-label': 'Notlarda ara', oninput: () => { secili = 0; goster(); }, onkeydown: tus, onfocus: goster,
   });
   panel = el('ul', { class: 'arama-sonuc', hidden: true, role: 'listbox' });
