@@ -204,7 +204,7 @@ function ayIzgara(y, a, secili) {
           class: `kisa tur-${e.tur} ${e.renk || ''}${e.yapildi ? ' yapildi' : ''}${e.onemli ? ' onemli' : ''}`, title: e.baslik, ...suruklenir(e),
         }, e.hazir ? null : el('span', { class: 'kisa-simge', 'aria-hidden': 'true' }, TURLER[e.tur].simge), katOnek(e), e.yas != null ? `${e.baslik} (${e.yas})` : e.gym?.programAd ? `${e.baslik} · ${e.gym.programAd}` : e.baslik)),
         liste.length > 3 ? el('span', { class: 'fazla' }, `+${liste.length - 3}`) : null),
-      el('span', { class: 'noktalar' }, liste.slice(0, 4).map(e => el('span', { class: `nokta tur-${e.tur} ${e.renk || ''}` }))),
+      el('span', { class: 'noktalar' }, liste.slice(0, 4).map(e => el('span', { class: `nokta tur-${e.tur} ${e.renk || ''}${e.yapildi ? ' yapildi' : ''}` }))),
     ));
   }
   return izgara;
