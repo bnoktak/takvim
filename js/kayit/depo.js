@@ -70,6 +70,18 @@ export function notGuncelle(id, degisiklik) {
   kaydet();
 }
 
+// Gün içindeki sıra: idler bu sırayla 0, 1, 2… alır (tek kayıt)
+export function siraYaz(idler) {
+  let degisen = false;
+  idler.forEach((id, i) => {
+    const n = veri.notlar[id];
+    if (!n || n.sira === i) return;
+    veri.notlar[id] = { ...n, sira: i, degisti: Date.now() };
+    degisen = true;
+  });
+  if (degisen) kaydet();
+}
+
 export function notSil(id) {
   if (!veri.notlar[id]) return;
   delete veri.notlar[id];

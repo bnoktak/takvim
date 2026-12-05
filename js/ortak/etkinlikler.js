@@ -37,7 +37,7 @@ function nottan(n, t) {
     anahtar: `${n.id}|${t}`, tarih: t, baslik: n.baslik, tur: n.tur, saat: n.saat || '',
     uyari: n.uyari ?? 0, miktar: n.degisken ? n.miktarlar?.[t] ?? null : n.miktar ?? null,
     degisken: !!n.degisken, tahmin: n.degisken ? sonTutar(n, t) : null, aciklama: n.aciklama || '', notId: n.id, hazir: false, resmi: false,
-    onemli: !!n.onemli, kategori: n.kategori ?? null, sure: n.sure ?? null, olcum: n.olcum ?? null, gym: n.gym ?? null, son: n.son ?? null, tarihBas: n.tarih,
+    onemli: !!n.onemli, sira: n.sira ?? null, kategori: n.kategori ?? null, sure: n.sure ?? null, olcum: n.olcum ?? null, gym: n.gym ?? null, son: n.son ?? null, tarihBas: n.tarih,
     tekrarli: tekrarliMi(n), yapildi: n.yapilan.includes(t), yas: yas(n, t),
   };
 }
@@ -47,11 +47,13 @@ export function yas(n, t) {
   return n.tur === 'dogum' && n.dogumYili ? Number(t.slice(0, 4)) - n.dogumYili : null;
 }
 
-// Tarih → önemliler → hazır günler → saatsizler → saate göre
+// Tarih → hazır günler → elle verilen sıra (gun.js) → önemliler → saatsizler → saate göre
 function sirala(a, b) {
   if (a.tarih !== b.tarih) return a.tarih < b.tarih ? -1 : 1;
-  if (!!a.onemli !== !!b.onemli) return a.onemli ? -1 : 1;
   if (a.hazir !== b.hazir) return a.hazir ? -1 : 1;
+  const sa = a.sira ?? Infinity, sb = b.sira ?? Infinity;
+  if (sa !== sb) return sa < sb ? -1 : 1;
+  if (!!a.onemli !== !!b.onemli) return a.onemli ? -1 : 1;
   return a.saat.localeCompare(b.saat);
 }
 

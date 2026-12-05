@@ -44,6 +44,32 @@ export function birakilir(hedefTarih) {
   };
 }
 
+// Gün listesinde sıralama hedefi: aynı güne ait not üstüne bırakılınca birak(notId, alta) çağrılır.
+export function siralanir(tarih, birak) {
+  const uygun = ev => ev.dataTransfer.types.includes(TIP);
+  const alta = ev => { const r = ev.currentTarget.getBoundingClientRect(); return ev.clientY > r.top + r.height / 2; };
+  const temizle = ev => ev.currentTarget.classList.remove('sira-ust', 'sira-alt');
+  return {
+    ondragover: ev => {
+      if (!uygun(ev)) return;
+      ev.preventDefault();
+      ev.dataTransfer.dropEffect = 'move';
+      ev.currentTarget.classList.toggle('sira-alt', alta(ev));
+      ev.currentTarget.classList.toggle('sira-ust', !alta(ev));
+    },
+    ondragleave: temizle,
+    ondrop: ev => {
+      temizle(ev);
+      if (!uygun(ev)) return;
+      ev.preventDefault();
+      try {
+        const v = JSON.parse(ev.dataTransfer.getData(TIP));
+        if (v.tarih === tarih) birak(v.notId, alta(ev));
+      } catch { /* bozuk veri: yok say */ }
+    },
+  };
+}
+
 // Taşıma bitince (takvim yeniden çizildikten sonra) bırakılan gün kısaca nabız atar.
 function nabiz(tarih) {
   const h = document.querySelector(`.hucre[data-tarih="${tarih}"], .hafta-gun[data-tarih="${tarih}"]`);

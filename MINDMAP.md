@@ -64,7 +64,7 @@
 - paraGrafik.js → 12 ay gelir/gider çubuk grafiği (tahmin soluk, üstüne gelince rakamlar)
 - ozetGym.js → Özet › Gym hareketleri, ay ve yıl (bölgeye göre, tıklayınca grafik) → ozet/gymHesap.js (hareketOzeti, hareketSerisi), kiloGrafik
 - kiloGrafik.js → son 12 ay çizgi grafiği (birim parametresi) (SVG, üstüne gelince değer)
-- gun.js → seçili günün notları → kalem, form
+- gun.js → seçili günün notları; sıralama (sürükle: tasi.siralanir, dokunmatikte ▲▼) → kalem, form, depo.siraYaz
 - liste.js → Tutarı girilmedi / Bugün / Geciken / Yaklaşanlar (tatil bir kez) → kalem, form
 - form.js → not penceresi (Çoğalt düğmesi; doğum gününde doğum yılı); türün altında yalnız o türün alanları (Gelir/Gider → kategori → miktar; gym süre; takip ölçümler; halısaha süre; tatil bitiş); tıklanan yerden büyüyerek açılır, tekerle notlar arası kayarak geçer → turler, depo
 - daralt.js → geniş ekranda sol/sağ sütunu ince şeride daraltır (bu cihazda hatırlanır; main.js'de en son çizilir)

@@ -44,4 +44,5 @@ Git: commit kimliği bk / noreply (depo ayarı); push'u Claude yapar (bilgisayar
 - Doğum gününde isteğe bağlı doğum yılı (`dogumYili`) → "30 yaşında" (takvimde "Ad (30)").
 - Notu çoğalt: formda "Çoğalt" → aynı bilgilerle yeni not (yapıldı işaretleri ve aylık tutarlar alınmaz).
 - Sol listenin en üstünde "Tutarı girilmedi": günü geçmiş (son 60 gün, bugün hariç), tutarı girilmemiş değişken tutarlı notlar.
+- Gün içi sıra: sağdaki gün listesinde bilgisayarda not başka notun üstüne/altına sürüklenir, dokunmatikte ▲▼; notta `sira` (yoksa alan yok), takvim hücresinde de bu sıra. Hazır günler hep üstte. Tekrarlı notun sırası her gününde aynı.
 - Güne çift tık: o günün notları üstteki ilkten açılır; teker aşağı = sonraki, yukarı = önceki, sondan başa dönmez. Tekrarlı notta yine "yalnız bu gün / tümü" sorulur.

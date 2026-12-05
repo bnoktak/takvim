@@ -705,3 +705,11 @@ input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer
   .ozet-kutu, .ozet-kilo, .ozet-dagilim, .ozet-tablo-kap, .gym-ozet-grup { break-inside: avoid; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+
+/* Gün listesinde sıralama: bilgisayarda sürükle (bırakılacak yer çizgiyle), dokunmatikte ▲▼ */
+.kalem.sira-ust { box-shadow: inset 0 3px 0 var(--vurgu); }
+.kalem.sira-alt { box-shadow: inset 0 -3px 0 var(--vurgu); }
+.sira-ok { display: flex; flex-direction: column; gap: 2px; margin-left: auto; }
+.sira-ok button { padding: 0 .45rem; line-height: 1.2; font-size: .7rem; }
+.sira-ok button:disabled { opacity: .25; }
+@media (hover: hover) and (pointer: fine) { .sira-ok { display: none; } }
