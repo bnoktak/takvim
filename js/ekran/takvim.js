@@ -166,9 +166,10 @@ function ciftTik(t, kaynak) {
   return true;
 }
 
-// Gelir/Gider etiketinin başında silik kategori (Diğer ve başlıkla aynıysa yazılmaz): "Kredi TEB"
+// Gelir/Gider etiketinin başında silik kategori (Diğer ve başlıkla aynıysa yazılmaz): "Kredi TEB"; dar hücre için kısaltmalar
+const KAT_KISA = { kart: 'KK' };
 function katOnek(e) {
-  const k = e.kategori && e.kategori !== 'diger' ? TURLER[e.tur].kategoriler?.[e.kategori] : null;
+  const k = e.kategori && e.kategori !== 'diger' ? KAT_KISA[e.kategori] ?? TURLER[e.tur].kategoriler?.[e.kategori] : null;
   return k && k.toLocaleLowerCase('tr') !== e.baslik.toLocaleLowerCase('tr') ? el('span', { class: 'kisa-kat' }, `${k} `) : null;
 }
 
