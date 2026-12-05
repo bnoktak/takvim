@@ -171,13 +171,17 @@ function goster(mod, not, tarih, gezinme = null, { kaynak = null, yon = 0 } = {}
   }
   d.replaceChildren(form);
   guncelle();
+  // Dokunmatikte başlığa odaklanma: klavye kendiliğinden açılmasın. showModal ilk kutuya odaklanmasın diye
+  // odak açılırken pencerenin kendisine verilir (autofocus); sonradan odak taşımak iPhone'da klavyeyi açabiliyor.
+  const dokunmatik = matchMedia('(hover: none), (pointer: coarse)').matches;
+  d.tabIndex = -1;
+  d.toggleAttribute('autofocus', dokunmatik);
   if (!d.open) {
     d.classList.toggle('buyu', hareketVar() && !!kaynak?.width);
     d.showModal();
     if (d.classList.contains('buyu')) buyut(d, kaynak);
   }
-  // Dokunmatikte başlığa odaklanma: klavye kendiliğinden açılmasın
-  if (matchMedia('(hover: none)').matches) { d.tabIndex = -1; d.focus(); } else alan('baslik').focus();
+  if (dokunmatik) { if (document.activeElement !== d) d.focus(); } else alan('baslik').focus();
 }
 
 const hareketVar = () => !matchMedia('(prefers-reduced-motion: reduce)').matches;
