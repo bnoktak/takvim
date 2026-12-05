@@ -3,7 +3,7 @@
 import { el } from '../ortak/dom.js';
 import { sor } from '../ortak/sor.js';
 import { TURLER, FORM_TURLERI, OLCUMLER } from '../ortak/turler.js';
-import { GUNLER_KISA, haftaGunu, okunur, ayEkle, aySayisi } from '../ortak/tarih.js';
+import { GUNLER_KISA, haftaGunu, okunur, ayEkle, aySayisi, gunEkle } from '../ortak/tarih.js';
 import { tekrarliMi, hepsiAyni } from '../tekrar/tekrar.js';
 import * as depo from '../kayit/depo.js';
 import { paraKutusu, paraOku } from '../ortak/para.js';
@@ -318,9 +318,22 @@ function ayrintiAlani(v, odendi) {
   );
 }
 
+// Tekrarlı notta: yalnız bu gün / bu gün ve sonrası (bitiş bir gün öncesine çekilir) / tümü
 async function sil(mod, not, tarih, d) {
-  if (mod === 'yalniz') {
-    depo.gunuAtla(not.id, tarih);
+  if (mod !== 'tek' && tekrarliMi(not)) {
+    const secim = await sor(`"${not.baslik}" tekrarlanan bir not. Ne silinsin?`, [
+      { ad: `Yalnız bu günü (${okunur(tarih)})`, deger: 'yalniz' },
+      { ad: 'Bu günü ve sonrasını', deger: 'sonrasi' },
+      { ad: 'Tüm tekrarları', deger: 'tum', tehlike: true },
+      { ad: 'Vazgeç', deger: null },
+    ]);
+    if (!secim) return;
+    if (secim === 'yalniz') depo.gunuAtla(not.id, tarih);
+    else if (secim === 'tum' || tarih <= not.tarih) depo.notSil(not.id); // ilk günden itibaren = tümü
+    else {
+      const bitis = gunEkle(tarih, -1);
+      depo.notGuncelle(not.id, { tekrar: { ...not.tekrar, bitis: not.tekrar.bitis && not.tekrar.bitis < bitis ? not.tekrar.bitis : bitis } });
+    }
     return d.close();
   }
   const evet = await sor(mod === 'tum' ? 'Bu not tüm tekrarlarıyla silinsin mi?' : 'Bu not silinsin mi?', [
