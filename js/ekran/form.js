@@ -11,6 +11,7 @@ import { gymAlani, gymOku } from '../gym/formAlani.js';
 
 const TEKRARLAR = [['yok', 'Tekrar yok'], ['hafta', 'Haftanın günleri'], ['gun', 'Her gün'], ['ay', 'Her ay'], ['yil', 'Her yıl']];
 const PARA_TUR = ['gelir', 'gider'];
+const KREDILER = ['kredi', 'araba', 'genelKredi']; // taksit/faiz sorulan gider kategorileri
 const sayiOku = d => (d == null || d === '' || !isFinite(Number(d)) || Number(d) < 0 ? null : Number(d));
 
 // liste: o günün not kimlikleri (çift tıkla açılınca); tekerle aralarında gezilir.
@@ -70,6 +71,10 @@ function goster(mod, not, tarih, gezinme = null, { kaynak = null, yon = 0 } = {}
       el('label', { class: 'onemli-sec isgunu-alan' }, el('input', { type: 'checkbox', name: 'isGunu', checked: !!tekrar.isGunu }),
         'Tatilse önceki iş günü'),
     ],
+    // Kredi giderlerinde (ev/araba/kredi) açıklamanın üstünde taksit sayısı ve faiz oranı
+    el('div', { class: 'kredi-alan' },
+      el('label', {}, 'Taksit', el('input', { type: 'number', name: 'taksit', min: 0, step: 1, inputmode: 'numeric', value: v.taksit ?? '' })),
+      el('label', {}, 'Faiz oranı (%)', el('input', { type: 'number', name: 'faiz', min: 0, step: 'any', inputmode: 'decimal', value: v.faiz ?? '' }))),
     // en altta açıklama
     el('label', {}, 'Açıklama', el('textarea', { name: 'aciklama', rows: 2, maxlength: 500 }, v.aciklama || '')),
     el('div', { class: 'dugmeler' },
@@ -108,6 +113,7 @@ function goster(mod, not, tarih, gezinme = null, { kaynak = null, yon = 0 } = {}
     const degisken = (maas || kart) && tekrarli && alan('degisken').checked;
     ac('.miktar-alan', ft === 'para' && kat && !degisken);
     ac('.odendi-alan', ft === 'para' && yon === 'gider');
+    ac('.kredi-alan', ft === 'para' && yon === 'gider' && KREDILER.includes(form.querySelector('input[name=kat-gider]:checked')?.value));
     ac('.miktar-satir', ft === 'para' && (yon === 'gider' || (kat && !degisken)));
     form.querySelectorAll('input[name=yon]').forEach(i => { i.required = ft === 'para'; });
     alan('miktar').required = ft === 'para' && kat && !degisken;
@@ -223,6 +229,7 @@ function kaydet(mod, not, tarih, fd, form) {
     gym: tur === 'spor' ? gymOku(form, not?.gym) : null,
     son: t.aralik ? fd.get('son') || null : null,
     dogumYili: tur === 'dogum' && Number.isInteger(sayiOku(fd.get('dogumYili'))) ? sayiOku(fd.get('dogumYili')) : null,
+    ...(tur === 'gider' && KREDILER.includes(fd.get('kat-gider')) ? { taksit: sayiOku(fd.get('taksit')) ?? undefined, faiz: sayiOku(fd.get('faiz')) ?? undefined } : { taksit: undefined, faiz: undefined }),
     tarih: fd.get('tarih'),
     saat,
     uyari: saat ? not.uyari ?? 0 : null,

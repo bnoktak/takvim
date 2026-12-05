@@ -45,5 +45,6 @@ Git: commit kimliği bk / noreply (depo ayarı); push'u Claude yapar (bilgisayar
 - Notu çoğalt: formda "Çoğalt" → aynı bilgilerle yeni not (yapıldı işaretleri ve aylık tutarlar alınmaz).
 - Sol listenin en üstünde "Tutarı girilmedi": günü geçmiş (son 60 gün, bugün hariç), tutarı girilmemiş değişken tutarlı notlar.
 - Gider notunda formda Miktar kutusunun sağında aynı satırda "Ödendi" (o günün `yapilan` işareti; tekrarlıda her gün ayrı, "tüm tekrarlar"da da yalnız açılan gün): ödenen gider kırmızı yerine gri-mavi (`--odendi`), üstü çizilmez; telefondaki noktası beyaz.
+- Kredi giderlerinde (ev/araba kredisi, kredi) açıklamanın üstünde yan yana Taksit (sayı) ve Faiz oranı (%) (`taksit`, `faiz`; boşsa alan yok); listede "36 taksit · %2,5 faiz".
 - Gün içi sıra: sağdaki gün listesinde bilgisayarda not başka notun üstüne/altına sürüklenir, dokunmatikte ▲▼; notta `sira` (yoksa alan yok), takvim hücresinde de bu sıra. Hazır günler hep üstte. Tekrarlı notun sırası her gününde aynı.
 - Güne çift tık: o günün notları üstteki ilkten açılır; teker aşağı = sonraki, yukarı = önceki, sondan başa dönmez. Tekrarlı notta yine "yalnız bu gün / tümü" sorulur.

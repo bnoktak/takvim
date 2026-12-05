@@ -37,7 +37,7 @@ function nottan(n, t) {
     anahtar: `${n.id}|${t}`, tarih: t, baslik: n.baslik, tur: n.tur, saat: n.saat || '',
     uyari: n.uyari ?? 0, miktar: n.degisken ? n.miktarlar?.[t] ?? null : n.miktar ?? null,
     degisken: !!n.degisken, tahmin: n.degisken ? sonTutar(n, t) : null, aciklama: n.aciklama || '', notId: n.id, hazir: false, resmi: false,
-    onemli: !!n.onemli, sira: n.sira ?? null, kategori: n.kategori ?? null, sure: n.sure ?? null, olcum: n.olcum ?? null, gym: n.gym ?? null, son: n.son ?? null, tarihBas: n.tarih,
+    onemli: !!n.onemli, taksit: n.taksit ?? null, faiz: n.faiz ?? null, sira: n.sira ?? null, kategori: n.kategori ?? null, sure: n.sure ?? null, olcum: n.olcum ?? null, gym: n.gym ?? null, son: n.son ?? null, tarihBas: n.tarih,
     tekrarli: tekrarliMi(n), yapildi: n.yapilan.includes(t), yas: yas(n, t),
   };
 }

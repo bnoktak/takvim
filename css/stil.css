@@ -723,3 +723,6 @@ input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer
 .miktar-satir { display: flex; align-items: flex-end; gap: .8rem; }
 .miktar-satir .miktar-alan { flex: 1; min-width: 0; }
 .not-form .miktar-satir label.odendi-alan { flex: none; white-space: nowrap; align-self: flex-end; margin-bottom: 3px; }
+/* Kredi giderinde Taksit + Faiz oranı yan yana (telefonda da) */
+.kredi-alan { display: flex; gap: .6rem; }
+.kredi-alan > label { flex: 1; min-width: 0; }

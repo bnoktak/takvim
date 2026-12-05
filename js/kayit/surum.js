@@ -76,6 +76,7 @@ export function donustur(veri) {
     n.miktar = sayi(n.miktar);
     n.onemli = n.onemli === true;
     n.sabit = n.sabit === true;
+    for (const k of ['taksit', 'faiz']) if (n.tur !== 'gider' || sayi(n[k]) == null) delete n[k]; // kredi giderinde taksit sayısı, faiz %
     if (!Number.isFinite(n.sira)) delete n.sira; // gün içindeki elle sıra (yoksa alan hiç yok)
     n.kategori = tur.kategoriler ? (n.kategori in tur.kategoriler ? n.kategori : 'diger') : null;
     n.sure = tur.sureli ? sayi(n.sure) : null;
