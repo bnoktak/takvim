@@ -34,6 +34,13 @@ export function ayEkle(t, n) {
   return yap(d.getUTCFullYear(), d.getUTCMonth() + 1, Math.min(g, aydakiGun(d.getUTCFullYear(), d.getUTCMonth() + 1)));
 }
 
+// bas'tan son'a (dahil) her ay bas'ın gününde kaç tarih var (taksit sayısı)
+export function aySayisi(bas, son) {
+  let n = 0;
+  while (n < 1200 && ayEkle(bas, n) <= son) n++;
+  return n;
+}
+
 export function gunFarki(a, b) { return Math.round((ms(b) - ms(a)) / GUN_MS); }
 
 // 1 = Pazartesi ... 7 = Pazar

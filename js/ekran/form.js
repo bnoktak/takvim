@@ -3,7 +3,7 @@
 import { el } from '../ortak/dom.js';
 import { sor } from '../ortak/sor.js';
 import { TURLER, FORM_TURLERI, OLCUMLER } from '../ortak/turler.js';
-import { GUNLER_KISA, haftaGunu, okunur, ayEkle } from '../ortak/tarih.js';
+import { GUNLER_KISA, haftaGunu, okunur, ayEkle, aySayisi } from '../ortak/tarih.js';
 import { tekrarliMi, hepsiAyni } from '../tekrar/tekrar.js';
 import * as depo from '../kayit/depo.js';
 import { paraKutusu, paraOku } from '../ortak/para.js';
@@ -86,6 +86,7 @@ function goster(mod, not, tarih, gezinme = null, { kaynak = null, yon = 0 } = {}
   );
 
   const alan = ad => form.elements[ad];
+  let oncekiTur = formTur(v.tur); // Gelir/Gider'e geçilince tekrar kendiliğinden "Her ay"
   let sonKilit = null; // guncelle: en son kendiliğinden konan tekrar ('yil' | 'ay')
   const ac = (sec, acik) => { form.querySelectorAll(sec).forEach(x => { x.hidden = !acik; }); };
   const guncelle = () => {
@@ -104,16 +105,20 @@ function goster(mod, not, tarih, gezinme = null, { kaynak = null, yon = 0 } = {}
     const kilit = yillik ? 'yil' : maas || kart ? 'ay' : null;
     if (alan('tip')) {
       if (kilit) alan('tip').value = kilit;
-      else if (sonKilit && alan('tip').value === sonKilit) alan('tip').value = 'yok';
+      else if (sonKilit && alan('tip').value === sonKilit && ft !== 'para') alan('tip').value = 'yok'; // Gelir/Gider içinde "Her ay" kalır
     }
     sonKilit = kilit;
+    if (alan('tip') && ft === 'para' && oncekiTur !== 'para' && alan('tip').value === 'yok') alan('tip').value = 'ay';
+    oncekiTur = ft;
     const tekrarli = (alan('tip')?.value || 'yok') !== 'yok';
     ac('.degisken-alan', (maas || kart) && tekrarli);
     const degisken = (maas || kart) && tekrarli && alan('degisken').checked;
-    ac('.miktar-alan', ft === 'para' && kat && !degisken);
+    // Tutar her ay değişirse miktar sorulmaz; kutu yerini korur (satır kaymasın)
+    ac('.miktar-alan', ft === 'para' && kat);
+    form.querySelector('.miktar-alan').style.visibility = degisken ? 'hidden' : '';
     ac('.odendi-alan', ft === 'para' && yon === 'gider');
     ac('.kredi-alan', ft === 'para' && yon === 'gider' && KREDILER.includes(form.querySelector('input[name=kat-gider]:checked')?.value));
-    ac('.miktar-satir', ft === 'para' && (yon === 'gider' || (kat && !degisken)));
+    ac('.miktar-satir', ft === 'para' && (yon === 'gider' || kat));
     form.querySelectorAll('input[name=yon]').forEach(i => { i.required = ft === 'para'; });
     alan('miktar').required = ft === 'para' && kat && !degisken;
     ac('.sure-alan', !!TURLER[ft]?.sureli);
@@ -126,7 +131,7 @@ function goster(mod, not, tarih, gezinme = null, { kaynak = null, yon = 0 } = {}
     ac('.son-alan', tatil);
     alan('son').required = tatil;
     alan('son').min = alan('tarih').value;
-    form.querySelector('.tarih-ad').textContent = tatil || mod === 'tum' ? 'Başlangıç' : 'Tarih';
+    form.querySelector('.tarih-ad').textContent = tatil || mod === 'tum' || (alan('tip')?.value || 'yok') !== 'yok' ? 'Başlangıç' : 'Tarih';
     const tekrarAlan = form.querySelector('.tekrar-alan');
     if (tekrarAlan) tekrarAlan.hidden = tatil || !!kilit;
     if (tatil && alan('tip')) alan('tip').value = 'yok';
@@ -139,13 +144,18 @@ function goster(mod, not, tarih, gezinme = null, { kaynak = null, yon = 0 } = {}
     if (bitis) bitis.hidden = tip === 'yok' || yillik || ft === 'halisaha'; // halısaha: tek tarih
   };
   form.addEventListener('input', guncelle);
-  // Taksit sayısı yazılınca bitiş = son taksidin tarihi (36 taksit → başlangıçtan 35 ay sonra; takvimde tam 36 taksit)
+  // Kredi + "Her ay": taksit yazılınca bitiş = son taksidin tarihi (36 → başlangıç + 35 ay); bitiş elle seçilince
+  // taksit = başlangıçtan bitişe kadarki ay sayısı. Başlangıç değişince taksit korunur, bitiş yeniden hesaplanır.
+  const aylik = () => alan('tip')?.value === 'ay' && !form.querySelector('.kredi-alan').hidden && alan('tarih').value;
   const taksitBitis = () => {
     const n = Number(alan('taksit').value);
-    if (alan('bitis') && Number.isInteger(n) && n > 0 && alan('tarih').value) alan('bitis').value = ayEkle(alan('tarih').value, n - 1);
+    if (aylik() && Number.isInteger(n) && n > 0) alan('bitis').value = ayEkle(alan('tarih').value, n - 1);
   };
   alan('taksit').addEventListener('input', taksitBitis);
-  alan('tarih').addEventListener('change', () => { if (alan('taksit').value && !form.querySelector('.kredi-alan').hidden) taksitBitis(); });
+  alan('tarih').addEventListener('change', () => { if (alan('taksit').value) taksitBitis(); });
+  alan('bitis')?.addEventListener('change', () => {
+    if (aylik() && alan('bitis').value) { const n = aySayisi(alan('tarih').value, alan('bitis').value); alan('taksit').value = n || ''; }
+  });
   form.addEventListener('submit', e => {
     e.preventDefault();
     kaydet(mod, not, tarih, new FormData(form), form);
@@ -281,12 +291,12 @@ function ayrintiAlani(v, odendi) {
       PARA_TUR.map(p => el('fieldset', { class: `secim kat-${p}` }, el('legend', {}, 'Kategori'),
         Object.entries(TURLER[p].kategoriler).map(([k, ad]) => el('label', {},
           el('input', { type: 'radio', name: `kat-${p}`, value: k, checked: v.tur === p && v.kategori === k }), ad)))),
-      el('label', { class: 'onemli-sec degisken-alan' }, el('input', { type: 'checkbox', name: 'degisken', checked: !!v.degisken }),
-        'Tutar her ay değişir'),
-      // Miktar ve sağında "Ödendi" aynı satırda
+      // Solda Miktar, sağında "Tutar her ay değişir" (Maaş/Kart) ve "Ödendi" (gider) aynı satırda
       el('div', { class: 'miktar-satir' },
         el('label', { class: 'miktar-alan' }, 'Miktar (₺)',
           el('input', paraKutusu('miktar', v.miktar))),
+        el('label', { class: 'onemli-sec degisken-alan' }, el('input', { type: 'checkbox', name: 'degisken', checked: !!v.degisken }),
+          'Tutar her ay değişir'),
         el('label', { class: 'onemli-sec odendi-alan' }, el('input', { type: 'checkbox', name: 'odendi', checked: odendi }), 'Ödendi'))),
     el('label', { class: 'dogum-alan' }, 'Doğum yılı',
       el('input', { type: 'number', name: 'dogumYili', min: 1900, max: new Date().getFullYear(), step: 1, inputmode: 'numeric', value: v.dogumYili ?? '' })),

@@ -21,3 +21,11 @@ test('taksitNo: ödendi işaretli ayda o güne kadar ödenen sayısı', async ()
   assert.equal(no('2026-02-05'), null);
   assert.equal(no('2026-03-05'), 2);
 });
+
+test('aySayisi: başlangıçtan bitişe taksit sayısı', async () => {
+  const { aySayisi } = await import('../js/ortak/tarih.js');
+  assert.equal(aySayisi('2026-12-05', '2029-11-05'), 36);
+  assert.equal(aySayisi('2026-12-05', '2029-11-04'), 35);
+  assert.equal(aySayisi('2026-12-05', '2026-12-05'), 1);
+  assert.equal(aySayisi('2026-12-05', '2026-11-05'), 0);
+});
