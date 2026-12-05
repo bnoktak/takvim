@@ -231,6 +231,9 @@ main.gun-dar { --sag: 46px; }
 .ozet-dagilimlar { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .6rem; margin-top: .6rem; }
 .ozet-dagilim { padding: .7rem .85rem; border-radius: 14px; background: var(--cam); border: 1px solid var(--cizgi); }
 .ozet-dagilim h5 { margin: 0 0 .4rem; font-size: .85rem; }
+.dagilim-grup { display: flex; justify-content: space-between; margin: .7rem 0 .2rem; padding-bottom: .15rem; border-bottom: 1px solid var(--cizgi); font-size: .72rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--soluk); }
+.dagilim-grup:first-of-type { margin-top: .2rem; }
+.kisa-kat { opacity: .6; font-weight: 400; }
 .dagilim-ad { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ozet-ara { margin: .9rem 0 .4rem; font-size: .8rem; font-weight: 500; color: var(--soluk); }
 /* Kilo grafiği (kiloGrafik.js) */

@@ -56,22 +56,41 @@ export function paraKutulari(p, alt = {}) {
     ] : null);
 }
 
-// Her not ayrı satır (ör. iki kredi ayrı ayrı), yanında kategorisi. Girilmiş tutarlar büyükten küçüğe;
-// yalnız tahmini olanlar en altta, soluk. Kısmen girilmişte tahmin ayrıca "+~" ile yazılır.
+// Kalemler kategori gruplarına ayrılır (Gider: Krediler, Kredi kartları, Yatırım, Diğer; Gelir: her kategori ayrı),
+// grup başlığında toplamı. Grup içinde her not ayrı satır; girilmiş tutarlar büyükten küçüğe, yalnız tahmini olanlar
+// en altta soluk. Birden çok kategorili grupta (Krediler) satırda kategori silik yazılır. Kısmen girilmişte tahmin "+~".
+const GRUPLAR = { gider: [['Krediler', ['kredi', 'araba', 'genelKredi']], ['Kredi kartları', ['kart']], ['Yatırım', ['yatirim']]] };
+function grupla(tur, kalemler) {
+  const kat = TURLER[tur].kategoriler;
+  const gruplar = (GRUPLAR[tur] ?? Object.keys(kat).filter(k => k !== 'diger').map(k => [kat[k], [k]])).concat([[kat.diger, ['diger']]]);
+  const sira = (x, y) => (!x.tutar - !y.tutar) || (y.tutar || y.tahmin || 0) - (x.tutar || x.tahmin || 0);
+  const bilinen = new Set(gruplar.flatMap(([, k]) => k));
+  return gruplar.map(([ad, katlar]) => {
+    const l = kalemler.filter(x => katlar.includes(x.kategori) || (katlar.includes('diger') && !bilinen.has(x.kategori))).sort(sira);
+    return { ad, coklu: katlar.length > 1, l, toplam: l.reduce((t, x) => t + (x.tutar || 0), 0) };
+  }).filter(g => g.l.length).sort((x, y) => (x.ad === kat.diger) - (y.ad === kat.diger) || y.toplam - x.toplam);
+}
+
+function satir(tur, coklu, enBuyuk, { baslik, kategori: k, tutar: m, tahmin }) {
+  const katAd = TURLER[tur].kategoriler[k] || k;
+  return el('div', { class: `dagilim-satir${m ? '' : ' dagilim-tahmin'}` },
+    el('span', { class: 'dagilim-ad', title: baslik },
+      coklu && sadelestir(baslik) !== sadelestir(katAd) ? el('span', { class: 'soluk' }, `${katAd} · `) : null, baslik),
+    el('span', { class: 'dagilim-cubuk' }, el('span', { style: `width:${Math.round(((m || tahmin || 0) / enBuyuk) * 100)}%` })),
+    el('span', { class: 'dagilim-tutar', title: tahmin != null ? 'Tutarı girilmemiş günler: bu yılın ortalaması' : null },
+      m ? PARA.format(m) : tahmin != null ? `~${PARA.format(tahmin)}` : 'girilmedi',
+      m && tahmin != null ? el('span', { class: 'soluk' }, ` +~${PARA.format(tahmin)}`) : null));
+}
+
 function dagilim(p, tur) {
-  const kalemler = Object.values(p.notlar[tur]).sort((x, y) => (!x.tutar - !y.tutar) || (y.tutar || y.tahmin || 0) - (x.tutar || x.tahmin || 0));
+  const kalemler = Object.values(p.notlar[tur]);
   if (!kalemler.length) return null;
-  const enBuyuk = Math.max(p[tur], ...kalemler.map(x => x.tahmin || 0), 1);
+  const enBuyuk = Math.max(...kalemler.map(x => x.tutar || x.tahmin || 0), 1);
   return el('div', { class: `ozet-dagilim tur-${tur}` },
     el('h5', {}, TURLER[tur].ad),
-    kalemler.map(({ baslik, kategori: k, tutar: m, tahmin }) => el('div', { class: `dagilim-satir${m ? '' : ' dagilim-tahmin'}` },
-      el('span', { class: 'dagilim-ad', title: baslik }, baslik,
-        sadelestir(baslik) === sadelestir(TURLER[tur].kategoriler[k] || k) ? null
-          : el('span', { class: 'soluk' }, ` · ${TURLER[tur].kategoriler[k] || k}`)),
-      el('span', { class: 'dagilim-cubuk' }, el('span', { style: `width:${Math.round(((m || tahmin || 0) / enBuyuk) * 100)}%` })),
-      el('span', { class: 'dagilim-tutar', title: tahmin != null ? 'Tutarı girilmemiş günler: bu yılın ortalaması' : null },
-        m ? PARA.format(m) : tahmin != null ? `~${PARA.format(tahmin)}` : 'girilmedi',
-        m && tahmin != null ? el('span', { class: 'soluk' }, ` +~${PARA.format(tahmin)}`) : null))));
+    grupla(tur, kalemler).map(g => [
+      el('div', { class: 'dagilim-grup' }, el('span', {}, g.ad), g.toplam ? el('span', {}, PARA.format(g.toplam)) : null),
+      g.l.map(x => satir(tur, g.coklu, enBuyuk, x))]));
 }
 
 export const paraDagilimlari = p => el('div', { class: 'ozet-dagilimlar' }, dagilim(p, 'gelir'), dagilim(p, 'gider'));

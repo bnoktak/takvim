@@ -166,6 +166,12 @@ function ciftTik(t, kaynak) {
   return true;
 }
 
+// Gelir/Gider etiketinin başında silik kategori (Diğer ve başlıkla aynıysa yazılmaz): "Kredi TEB"
+function katOnek(e) {
+  const k = e.kategori && e.kategori !== 'diger' ? TURLER[e.tur].kategoriler?.[e.kategori] : null;
+  return k && k.toLocaleLowerCase('tr') !== e.baslik.toLocaleLowerCase('tr') ? el('span', { class: 'kisa-kat' }, `${k} `) : null;
+}
+
 function ayIzgara(y, a, secili) {
   const ilk = yap(y, a, 1);
   const bas = gunEkle(ilk, -(haftaGunu(ilk) - 1));
@@ -195,7 +201,7 @@ function ayIzgara(y, a, secili) {
       el('span', { class: 'basliklar' },
         liste.slice(0, 3).map(e => el('span', {
           class: `kisa tur-${e.tur} ${e.renk || ''}${e.yapildi ? ' yapildi' : ''}${e.onemli ? ' onemli' : ''}`, title: e.baslik, ...suruklenir(e),
-        }, e.hazir ? null : el('span', { class: 'kisa-simge', 'aria-hidden': 'true' }, TURLER[e.tur].simge), e.yas != null ? `${e.baslik} (${e.yas})` : e.gym?.programAd ? `${e.baslik} · ${e.gym.programAd}` : e.baslik)),
+        }, e.hazir ? null : el('span', { class: 'kisa-simge', 'aria-hidden': 'true' }, TURLER[e.tur].simge), katOnek(e), e.yas != null ? `${e.baslik} (${e.yas})` : e.gym?.programAd ? `${e.baslik} · ${e.gym.programAd}` : e.baslik)),
         liste.length > 3 ? el('span', { class: 'fazla' }, `+${liste.length - 3}`) : null),
       el('span', { class: 'noktalar' }, liste.slice(0, 4).map(e => el('span', { class: `nokta tur-${e.tur} ${e.renk || ''}` }))),
     ));
