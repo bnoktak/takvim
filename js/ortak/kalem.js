@@ -64,7 +64,7 @@ function ayrinti(e) {
   const out = [];
   if (e.yas != null) out.push(`${e.yas} yaşında`);
   if (t.kategoriler && e.kategori) out.push(`${t.ad}: ${t.kategoriler[e.kategori]}`);
-  if (e.taksit != null) out.push(`${e.taksit} taksit`);
+  if (e.taksit != null) out.push(e.taksitNo ? `${e.taksitNo}/${e.taksit} taksit` : `${e.taksit} taksit`);
   if (e.faiz != null) out.push(`%${SAYI.format(e.faiz)} faiz`);
   if (e.son) out.push(`${kisaOkunur(e.tarihBas ?? e.tarih)} – ${kisaOkunur(e.son)}`);
   if (e.gym?.programAd) out.push(e.gym.programAd);
