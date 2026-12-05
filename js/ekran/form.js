@@ -43,6 +43,8 @@ function goster(mod, not, tarih, gezinme = null, { kaynak = null, yon = 0 } = {}
   const tekrar = mod === 'yalniz' ? { tip: 'yok' } : { gunler: [], bitis: '', ...v.tekrar };
   const gosterTarih = mod === 'tum' ? v.tarih : tarih;
   const secGunler = tekrar.gunler?.length ? tekrar.gunler : [haftaGunu(gosterTarih)];
+  // Gider: açılan günün "ödendi" işareti (yapilan; tekrarlıda her gün ayrı)
+  const odendi = !!v.yapilan?.includes(mod === 'tek' ? v.tarih : tarih);
 
   const form = el('form', { class: 'not-form' },
     el('div', { class: 'form-ust' },
@@ -52,7 +54,7 @@ function goster(mod, not, tarih, gezinme = null, { kaynak = null, yon = 0 } = {}
     el('fieldset', { class: 'secim tur-secim' }, el('legend', {}, 'Tür'),
       FORM_TURLERI.map(t => el('label', {}, el('input', { type: 'radio', name: 'tur', value: t.deger, checked: formTur(v.tur) === t.deger }),
         el('span', { class: 'tur-simge', 'aria-hidden': 'true' }, t.simge), t.ad))),
-    ayrintiAlani(v),
+    ayrintiAlani(v, odendi),
     // Tek satır: tarih + tekrar + bitiş (tatilde tatilin bitişi, tekrarlıda tekrarın bitişi; boşsa sürekli)
     el('div', { class: 'satir' },
       el('label', {}, el('span', { class: 'tarih-ad' }, mod === 'tum' ? 'Başlangıç' : 'Tarih'),
@@ -105,6 +107,7 @@ function goster(mod, not, tarih, gezinme = null, { kaynak = null, yon = 0 } = {}
     ac('.degisken-alan', (maas || kart) && tekrarli);
     const degisken = (maas || kart) && tekrarli && alan('degisken').checked;
     ac('.miktar-alan', ft === 'para' && kat && !degisken);
+    ac('.odendi-alan', ft === 'para' && yon === 'gider');
     form.querySelectorAll('input[name=yon]').forEach(i => { i.required = ft === 'para'; });
     alan('miktar').required = ft === 'para' && kat && !degisken;
     ac('.sure-alan', !!TURLER[ft]?.sureli);
@@ -226,10 +229,14 @@ function kaydet(mod, not, tarih, fd, form) {
       bitis: t.yillik || tur === 'halisaha' ? null : fd.get('bitis') || null,
     },
   };
-  if (mod === 'yeni') return depo.notEkle(deger);
-  if (mod === 'tum') return depo.notGuncelle(not.id, deger);
+  const odendi = tur === 'gider' ? fd.get('odendi') === 'on' : null; // gider: formdaki "Ödendi"
+  if (mod === 'yeni') return depo.notEkle(odendi ? { ...deger, yapilan: [deger.tarih] } : deger);
+  if (mod === 'tum') {
+    const yapilan = odendi == null ? not.yapilan : [...not.yapilan.filter(x => x !== tarih), ...(odendi ? [tarih] : [])];
+    return depo.notGuncelle(not.id, { ...deger, yapilan });
+  }
   // Tarih değişirse "yapıldı" işareti yeni tarihe taşınır
-  const yapildi = not.yapilan.includes(mod === 'tek' ? not.tarih : tarih);
+  const yapildi = odendi ?? not.yapilan.includes(mod === 'tek' ? not.tarih : tarih);
   if (mod === 'tek') return depo.notGuncelle(not.id, { ...deger, yapilan: yapildi ? [deger.tarih] : [], atlanan: [] });
   // yalniz: o gün atlanır, yerine ayrı tek not
   depo.gunuAtla(not.id, tarih);
@@ -245,7 +252,7 @@ function kopya(v) {
 const formTur = tur => (PARA_TUR.includes(tur) ? 'para' : tur);
 
 // Türün hemen altında, yalnız o türde görünen alanlar
-function ayrintiAlani(v) {
+function ayrintiAlani(v, odendi) {
   const sayiAlan = (ad, etiket, adim, deger, { placeholder, ...ek } = {}) => el('label', ek, etiket,
     el('input', { type: 'number', name: ad, min: 0, step: String(adim), inputmode: 'decimal', placeholder, value: deger ?? '' }));
   return el('div', { class: 'ayrinti' },
@@ -259,7 +266,8 @@ function ayrintiAlani(v) {
       el('label', { class: 'onemli-sec degisken-alan' }, el('input', { type: 'checkbox', name: 'degisken', checked: !!v.degisken }),
         'Tutar her ay değişir'),
       el('label', { class: 'miktar-alan' }, 'Miktar (₺)',
-        el('input', paraKutusu('miktar', v.miktar)))),
+        el('input', paraKutusu('miktar', v.miktar))),
+      el('label', { class: 'onemli-sec odendi-alan' }, el('input', { type: 'checkbox', name: 'odendi', checked: odendi }), 'Ödendi')),
     el('label', { class: 'dogum-alan' }, 'Doğum yılı',
       el('input', { type: 'number', name: 'dogumYili', min: 1900, max: new Date().getFullYear(), step: 1, inputmode: 'numeric', value: v.dogumYili ?? '' })),
     gymAlani(v.gym),

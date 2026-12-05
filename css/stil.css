@@ -713,3 +713,8 @@ input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer
 .sira-ok button { padding: 0 .45rem; line-height: 1.2; font-size: .7rem; }
 .sira-ok button:disabled { opacity: .25; }
 @media (hover: hover) and (pointer: fine) { .sira-ok { display: none; } }
+
+/* Ödenen gider: kırmızı yerine gri-mavi, üstü çizilmez (yapildi = o günün "Ödendi" işareti) */
+:root { --odendi: #6b7a99; }
+.tur-gider.yapildi { color: var(--odendi); --renk: var(--odendi); text-decoration: none; opacity: 1; }
+.kalem.tur-gider.yapildi .kalem-baslik { text-decoration: none; color: inherit; }
