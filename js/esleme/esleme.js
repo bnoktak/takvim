@@ -13,7 +13,11 @@ const BEKLE_MS = 5000, YOKLA_MS = 60000, DENEME = 3;
 
 let depolama = null, getir, basladi = false;
 
-function kanalOlustur({ anahtar, depoAdi, yol, ortak }) {
+// varsayilanDepo: kişiselde cihaz başka depo seçebilir (ör. annenin/babanın takvim-aile deposu); o zaman kanal
+// Gelir/Gider dahil tüm notları taşır (aile birbirinin her notunu görür).
+function kanalOlustur({ anahtar, depoAdi: varsayilanDepo, yol, ortak }) {
+  let depoAdi = varsayilanDepo;
+  const tumu = () => !ortak && depoAdi !== varsayilanDepo;
   let dosya = null;
   let durum = { acik: false, calisiyor: false, son: null, hata: null, internetYok: false };
   const dinleyiciler = new Set();
@@ -24,12 +28,13 @@ function kanalOlustur({ anahtar, depoAdi, yol, ortak }) {
   const sakla = k => depolama.setItem(anahtar, JSON.stringify(k));
 
   const k = {
-    depoAdi, ortak,
+    get depoAdi() { return depoAdi; }, varsayilanDepo, ortak,
     durumAl: () => durum,
     durumDinle(f) { dinleyiciler.add(f); return () => dinleyiciler.delete(f); },
 
     yukle() {
       const x = kayitli();
+      depoAdi = x?.depo || varsayilanDepo;
       if (x?.token) { dosya = githubDosya(x.token, getir, depoAdi, yol); guncelle({ acik: true, son: x.son ?? null }); }
       else { dosya = null; guncelle({ acik: false, son: null }); }
     },
@@ -47,7 +52,7 @@ function kanalOlustur({ anahtar, depoAdi, yol, ortak }) {
             const { veri: ham, sha } = await dosya.oku();
             const uzak = ham == null ? null : donustur(ham); // bozuk ya da daha yeni sürümse burada durur
             const yerel = depo.tumVeri(); // okumadan hemen sonra, araya bir şey girmeden
-            const b = kanalBirlestir(yerel, uzak, ortak);
+            const b = kanalBirlestir(yerel, uzak, ortak, tumu());
             if (kanonik(b.yerel) !== kanonik(yerel)) {
               uyguluyor = true;
               try { depo.eslemeden(b.yerel); } finally { uyguluyor = false; }
@@ -69,10 +74,11 @@ function kanalOlustur({ anahtar, depoAdi, yol, ortak }) {
       return calisan;
     },
 
-    // Anahtarı dener; yetki/depo sorunu varsa kaydetmez.
-    async baglan(token) {
+    // Anahtarı dener; yetki/depo sorunu varsa kaydetmez. depo: 'sahip/ad' (yalnız kişiselde; boşsa varsayılan)
+    async baglan(token, depo) {
+      depoAdi = (!ortak && depo) || varsayilanDepo;
       dosya = githubDosya(token, getir, depoAdi, yol);
-      sakla({ token });
+      sakla(depoAdi === varsayilanDepo ? { token } : { token, depo: depoAdi });
       guncelle({ acik: true, son: null, hata: null });
       await k.esle();
       if (durum.hata && durum.yetki) k.kaldir(durum.hata);
@@ -82,7 +88,7 @@ function kanalOlustur({ anahtar, depoAdi, yol, ortak }) {
     // Yalnız bu cihazdaki anahtarı siler; notlar burada ve GitHub'da kalır.
     kaldir(hata = null) {
       depolama.removeItem(anahtar);
-      dosya = null; clearTimeout(zaman);
+      depoAdi = varsayilanDepo; dosya = null; clearTimeout(zaman);
       guncelle({ acik: false, son: null, hata, internetYok: false });
     },
   };

@@ -13,7 +13,7 @@
 - yedek.js → Yedek al: /api/yedek ile yedek/ klasörüne yazar; yedekten yükle → depo, surum
 
 ## Eşleme (js/esleme) — telefon/bilgisayar, özel GitHub deposu (ESLEME.md)
-- esleme.js → iki kanal: kisisel (takvim-veri, localStorage `takvim-esleme`) ve ortak (takvim-ortak/gelir-gider.json, `takvim-esleme-ortak`); ne zaman eşleneceği, oku → kanal payını birleştir → uygula/yaz (çakışınca yeniden) → depo (eslemeden), github.js, kanal.js
+- esleme.js → iki kanal: kisisel (takvim-veri ya da cihazın seçtiği depo, ör. takvim-aile → tüm notlar; localStorage `takvim-esleme`) ve ortak (takvim-ortak/gelir-gider.json, `takvim-esleme-ortak`); ne zaman eşleneceği, oku → kanal payını birleştir → uygula/yaz (çakışınca yeniden) → depo (eslemeden), github.js, kanal.js
 - kanal.js → notları kanala ayırır (Gelir/Gider ortak, gerisi + ayarlar kişisel), tür değişen notun eski kanaldan çıkışı → birlestir.js
 - birlestir.js → not bazında yeni olan kazanır, silme yeniyse silinir; kanonik (karşılaştırma)
 - github.js → bnoktak/takvim-veri/takvim.json okuma/yazma (sha), hata türleri

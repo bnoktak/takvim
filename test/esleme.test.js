@@ -167,3 +167,30 @@ test('eşleme turu: iki depo ayrı anahtarla; gelir/gider ortak dosyaya gider', 
   assert.equal(m.get('takvim-esleme'), undefined);
   esleme.ortak.kaldir();
 });
+
+test('kanallar: aile deposu (tumu) Gelir/Gider dahil her şeyi taşır', () => {
+  const baba = v([not('babanin', 5), para('maas', 5)]);
+  const dosya = kanalBirlestir(baba, null, false, true).uzak;
+  assert.deepEqual(Object.keys(dosya.notlar).sort(), ['babanin', 'maas']);
+  const anne = kanalBirlestir(v([not('annenin', 5)]), dosya, false, true);
+  assert.deepEqual(Object.keys(anne.yerel.notlar).sort(), ['annenin', 'babanin', 'maas']);
+  const sil = kanalBirlestir(baba, v([], { maas: 9 }), false, true); // annede silinen gelir babada da silinir
+  assert.equal(sil.yerel.notlar.maas, undefined);
+});
+
+test('eşleme turu: kişiselde başka depo seçilince oraya ve tüm notlarla eşler', async () => {
+  const aile = sahteGithub();
+  let adres = '';
+  await depo.baslat({ oku: () => v([not('babanin', 5), para('maas', 5)]), yaz() {} });
+  const m = new Map();
+  const yer = { getItem: k => m.get(k) ?? null, setItem: (k, d) => m.set(k, d), removeItem: k => m.delete(k) };
+  await esleme.baslat({ yer, fetch: (a, o) => { adres = a; return aile.fetch(a, o); } });
+  await esleme.kisisel.baglan('aile-anahtar', 'bnoktak/takvim-aile');
+  assert.match(adres, /takvim-aile/);
+  assert.deepEqual(Object.keys(JSON.parse(aile.metin).notlar).sort(), ['babanin', 'maas']);
+  assert.equal(JSON.parse(m.get('takvim-esleme')).depo, 'bnoktak/takvim-aile');
+  await esleme.baslat({ yer, fetch: aile.fetch }); // yeniden açılışta depo hatırlanır
+  assert.equal(esleme.kisisel.depoAdi, 'bnoktak/takvim-aile');
+  esleme.kisisel.kaldir();
+  assert.equal(esleme.kisisel.depoAdi, 'bnoktak/takvim-veri');
+});

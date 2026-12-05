@@ -33,3 +33,4 @@
 - Babanın telefonunda kişisel eşleme yok: kendi notları yalnız telefonunda (ara sıra Yedek al).
 - Tür değişip ortaktan çıkan not ortak dosyada silindi işaretlenir; kişiselden çıkan işaretsiz çıkarılır (eski sürümlü cihaz silmesin).
 - Bildirim için baba kendi Google hesabıyla Aktar yapar (Google Cloud'da test kullanıcısı eklemek gerekebilir).
+- Anne de kullanır (2026-12-05): anne ve baba ortak kişisel depo `takvim-aile` (Eşleme › Kişisel › Depo adı; localStorage'da `depo`). Varsayılandan farklı depoda kişisel kanal Gelir/Gider dahil her şeyi taşır. Baba: takvim-ortak + takvim-aile; anne: yalnız takvim-aile.

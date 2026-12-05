@@ -46,7 +46,8 @@ function acikGorunum(k, d) {
   const b = bilgi(k);
   return el('div', { class: 'esleme' },
     el('p', { class: 'sor-baslik' }, `${b.baslik}: eşleme açık`),
-    el('p', { class: 'soluk' }, `${b.aciklama} Depo: ${k.depoAdi}.`),
+    el('p', { class: 'soluk' }, k.ortak || k.depoAdi === k.varsayilanDepo ? `${b.aciklama} Depo: ${k.depoAdi}.`
+      : `Aile deposu ${k.depoAdi}: Gelir/Gider dahil tüm notlar bu depoyu kullanan herkesle paylaşılır.`),
     el('p', { class: d.hata && !d.internetYok ? 'esleme-hata' : '' }, durumMetni(d)),
     el('div', { class: 'dugmeler yan' },
       el('button', { type: 'button', class: 'tehlike', onclick: () => k.kaldir() }, 'Bağlantıyı kaldır'),
@@ -57,6 +58,8 @@ function acikGorunum(k, d) {
 function kurulum(k, hata) {
   const b = bilgi(k);
   const giris = el('input', { type: 'password', autocomplete: 'off', spellcheck: 'false' });
+  // Kişiselde depo seçilebilir: kendi cihazlarında takvim-veri; annenin/babanın telefonunda takvim-aile
+  const depo = k.ortak ? null : el('input', { type: 'text', value: k.depoAdi.split('/')[1], autocomplete: 'off', spellcheck: 'false', autocapitalize: 'off' });
   const dugme = el('button', { type: 'submit', class: 'ana' }, 'Bağlan');
   const form = el('form', { class: 'not-form esleme' },
     el('p', { class: 'sor-baslik' }, `${b.baslik}: eşleme kapalı`),
@@ -68,6 +71,8 @@ function kurulum(k, hata) {
         el('li', {}, el('a', { href: 'https://github.com/settings/personal-access-tokens/new', target: '_blank', rel: 'noopener' }, 'Yeni anahtar (fine-grained token)'),
           `: Repository access → Only select → ${b.ad}; Permissions → Contents → Read and write.`),
         el('li', {}, 'Anahtarı aşağıya yapıştır.'))),
+    depo ? el('label', {}, 'Depo adı', depo) : null,
+    depo ? el('p', { class: 'soluk' }, 'Kendi cihazlarında takvim-veri. Başka bir depo yazılırsa (ör. takvim-aile) Gelir/Gider dahil tüm notlar o depoyla eşlenir.') : null,
     el('label', {}, 'Anahtar', giris),
     el('p', { class: 'esleme-hata' }, hata),
     el('div', { class: 'dugmeler yan' }, el('span', { class: 'bosluk' }), dugme));
@@ -76,7 +81,8 @@ function kurulum(k, hata) {
     const token = giris.value.trim();
     if (!token) return giris.focus();
     dugme.disabled = true; dugme.textContent = 'Bağlanıyor…';
-    await k.baglan(token); // bölüm duruma göre yeniden çizilir; anahtar yanlışsa hata kurulumda görünür
+    const ad = depo?.value.trim();
+    await k.baglan(token, ad ? (ad.includes('/') ? ad : `${k.varsayilanDepo.split('/')[0]}/${ad}`) : null); // bölüm duruma göre yeniden çizilir; anahtar yanlışsa hata kurulumda görünür
   });
   return form;
 }
