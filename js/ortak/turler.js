@@ -5,7 +5,7 @@ export const TURLER = {
   is: { ad: 'İş', simge: '🏢' }, // sürüm 5'e kadar 'yapilacak' (Yapılacak)
   dogum: { ad: 'Doğum günü', simge: '🎂', yillik: true },
   gelir: { ad: 'Gelir', simge: '💵', miktarli: true, isaret: '+', kategoriler: { maas: 'Maaş', kira: 'Kira', emekli: 'Emekli maaşı', oyak: 'OYAK', diger: 'Diğer' } },
-  gider: { ad: 'Gider', simge: '💸', miktarli: true, isaret: '−', kategoriler: { kredi: 'Ev kredisi', araba: 'Araba kredisi', kart: 'Kredi kartı', yatirim: 'Yatırım', diger: 'Diğer' } }, // 'kredi' anahtarı eski notlar için korunur
+  gider: { ad: 'Gider', simge: '💸', miktarli: true, isaret: '−', kategoriler: { kredi: 'Ev kredisi', araba: 'Araba kredisi', kart: 'Kredi kartı', genelKredi: 'Kredi', yatirim: 'Yatırım', diger: 'Diğer' } }, // 'kredi' anahtarı eski notlar için korunur
   spor: { ad: 'Gym', simge: '🏋️', sureli: true }, // anahtar 'spor' kalır (eski notlar)
   takip: { ad: 'Takip', simge: '📏' }, // ölçümler (OLCUMLER)
   halisaha: { ad: 'Halısaha', simge: '⚽', sabitSure: 1 }, // her maç 1 saat
