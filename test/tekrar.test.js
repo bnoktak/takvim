@@ -88,4 +88,8 @@ test('hepsiAyni: işaretli tekrarlı not ve doğum günü; tekrarsız not hayır
   assert.equal(hepsiAyni(n({})), false);
   assert.equal(hepsiAyni(n({ tur: 'dogum', tekrar: { tip: 'yil' } })), true);
   assert.equal(hepsiAyni(n({ sabit: true, tekrar: { tip: 'yok' } })), false);
+  // Maaş / Kart: tutar her ay değişmiyorsa hepsi aynı, değişiyorsa sorulur
+  assert.equal(hepsiAyni(n({ tur: 'gelir', kategori: 'maas' })), true);
+  assert.equal(hepsiAyni(n({ tur: 'gider', kategori: 'kart', degisken: true })), false);
+  assert.equal(hepsiAyni(n({ tur: 'gider', kategori: 'kredi' })), false);
 });

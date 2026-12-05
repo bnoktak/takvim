@@ -10,10 +10,11 @@ export function tekrarliMi(not) {
   return !!not.tekrar && !!not.tekrar.tip && not.tekrar.tip !== 'yok';
 }
 
-// Tüm tekrarları aynı not: "Tüm tekrarlar aynı" işaretli ya da doğum günü.
-// Açarken / taşırken "yalnız bu gün mü?" sorulmaz, değişiklik hepsine uygulanır.
+// Tüm tekrarları aynı not: doğum günü, "tutar her ay değişir" seçili olmayan Gelir → Maaş / Gider → Kart,
+// ya da eski "Tüm tekrarlar aynı" işaretli not. Açarken / taşırken "yalnız bu gün mü?" sorulmaz, değişiklik hepsine uygulanır.
 export function hepsiAyni(not) {
-  return tekrarliMi(not) && (not.sabit === true || !!TURLER[not.tur]?.yillik);
+  const maasKart = (not.tur === 'gelir' && not.kategori === 'maas') || (not.tur === 'gider' && not.kategori === 'kart');
+  return tekrarliMi(not) && (not.sabit === true || !!TURLER[not.tur]?.yillik || (maasKart && !not.degisken));
 }
 
 // Notun [bas, son] aralığındaki günleri (sıralı, atlananlar hariç) döndürür.

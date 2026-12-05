@@ -65,8 +65,6 @@ function goster(mod, not, tarih, gezinme = null, { kaynak = null, yon = 0 } = {}
     mod === 'yalniz' ? null : [
       el('fieldset', { class: 'secim hafta-alan' }, el('legend', {}, 'Günler'),
         GUNLER_KISA.map((ad, i) => el('label', {}, el('input', { type: 'checkbox', name: 'gun', value: i + 1, checked: secGunler.includes(i + 1) }), ad))),
-      el('label', { class: 'onemli-sec sabit-alan' }, el('input', { type: 'checkbox', name: 'sabit', checked: !!v.sabit }),
-        'Tüm tekrarlar aynı'),
       el('label', { class: 'onemli-sec isgunu-alan' }, el('input', { type: 'checkbox', name: 'isGunu', checked: !!tekrar.isGunu }),
         'Tatilse önceki iş günü'),
     ],
@@ -130,9 +128,6 @@ function goster(mod, not, tarih, gezinme = null, { kaynak = null, yon = 0 } = {}
     if (isGunu) isGunu.hidden = !(maas && tip === 'ay');
     const bitis = form.querySelector('.bitis-alan');
     if (bitis) bitis.hidden = tip === 'yok' || yillik || ft === 'halisaha'; // halısaha: tek tarih
-    // Doğum günü zaten hep aynı; tutarı her ay değişen not "tümü aynı" olamaz
-    const sabit = form.querySelector('.sabit-alan');
-    if (sabit) sabit.hidden = tip === 'yok' || yillik || degisken;
   };
   form.addEventListener('input', guncelle);
   form.addEventListener('submit', e => {
@@ -209,7 +204,8 @@ function kaydet(mod, not, tarih, fd, form) {
     baslik: tur === 'spor' ? TURLER.spor.ad : fd.get('baslik').trim(),
     tur,
     onemli: !!not?.onemli, // işaret formdan kalktı; eski notlarda korunur
-    sabit: mod === 'yalniz' ? false : tip !== 'yok' && !t.aralik && fd.get('sabit') === 'on' && fd.get('degisken') !== 'on',
+    // "Tüm tekrarlar aynı" seçeneği kalktı (Maaş/Kart'ta "tutar her ay değişir" seçili değilse zaten hepsi aynı); eski işaret korunur
+    sabit: mod === 'yalniz' ? false : tip !== 'yok' && !t.aralik && !!not?.sabit && fd.get('degisken') !== 'on',
     degisken: (maas || kart) && tip !== 'yok' && fd.get('degisken') === 'on',
     miktar: t.miktarli ? paraOku(fd.get('miktar')) : null,
     kategori: t.kategoriler ? fd.get(`kat-${tur}`) || 'diger' : null,
