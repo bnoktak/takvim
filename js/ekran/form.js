@@ -70,7 +70,9 @@ function goster(mod, not, tarih, gezinme = null, { kaynak = null, yon = 0 } = {}
       el('label', { class: 'kredi-alan' }, 'Vade (ay)', el('input', { type: 'number', name: 'taksit', min: 0, step: 1, inputmode: 'numeric', value: v.taksit ?? '' })),
       el('label', { class: 'kredi-alan' }, 'Faiz oranı (%)', el('input', { type: 'number', name: 'faiz', min: 0, step: 'any', inputmode: 'decimal', value: v.faiz ?? '' })),
       // Ödendi işaretlenen ay sayısı / toplam vade (ve tutarları); guncelle doldurur
-      el('p', { class: 'kredi-alan vade-ozet soluk' })),
+      // Ödenen (bu güne kadar "Ödendi" işaretli aylar; elle değiştirilemez) ve toplam vade; guncelle doldurur
+      el('label', { class: 'kredi-alan vade-kutu' }, 'Ödenen', el('input', { class: 'vade-odenen', readonly: true, tabindex: -1 })),
+      el('label', { class: 'kredi-alan vade-kutu' }, 'Toplam', el('input', { class: 'vade-toplam', readonly: true, tabindex: -1 }))),
     mod === 'yalniz' ? null : [
       el('fieldset', { class: 'secim hafta-alan' }, el('legend', {}, 'Günler'),
         GUNLER_KISA.map((ad, i) => el('label', {}, el('input', { type: 'checkbox', name: 'gun', value: i + 1, checked: secGunler.includes(i + 1) }), ad))),
@@ -121,10 +123,12 @@ function goster(mod, not, tarih, gezinme = null, { kaynak = null, yon = 0 } = {}
     // Tutar her ay değişirse miktar kutusu taralı ve kapalı (yeri boş kalmasın)
     alan('miktar').disabled = degisken;
     form.querySelector('.miktar-alan').classList.toggle('kapali', degisken);
-    const vade = Number(alan('taksit').value), odenen = (v.yapilan ?? []).filter(x => x !== (mod === 'tek' ? v.tarih : tarih)).length + (alan('odendi').checked ? 1 : 0), tutar = paraOku(alan('miktar').value);
+    const vade = Number(alan('taksit').value), gun = mod === 'tek' ? v.tarih : tarih,
+      odenen = (v.yapilan ?? []).filter(x => x !== gun && x < gun).length + (alan('odendi').checked ? 1 : 0), tutar = paraOku(alan('miktar').value);
     const tl = x => PARA_BICIM.format(x);
-    form.querySelector('.vade-ozet').textContent = vade > 0
-      ? `Ödenen: ${odenen} / ${vade} ay${tutar ? ` · ${tl(odenen * tutar)} / ${tl(vade * tutar)}` : ''}` : '';
+    const yaz = (n, s) => (vade > 0 ? `${s} ay${tutar ? ` · ${tl(s * tutar)}` : ''}` : '');
+    form.querySelector('.vade-odenen').value = yaz(vade, odenen);
+    form.querySelector('.vade-toplam').value = yaz(vade, vade);
     ac('.odendi-alan', ft === 'para' && yon === 'gider');
     ac('.kredi-alan', ft === 'para' && yon === 'gider' && KREDILER.includes(form.querySelector('input[name=kat-gider]:checked')?.value));
     ac('.miktar-satir', ft === 'para' && (yon === 'gider' || kat));
