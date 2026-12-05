@@ -27,6 +27,13 @@ function metin(m) {
 export function gunEkle(t, n) { return metin(ms(t) + n * GUN_MS); }
 
 // b - a (gün)
+// n ay sonrası; ayda o gün yoksa ayın son günü (31 Ocak + 1 ay = 28/29 Şubat)
+export function ayEkle(t, n) {
+  const { y, a, g } = parcala(t);
+  const d = new Date(Date.UTC(y, a - 1 + n, 1));
+  return yap(d.getUTCFullYear(), d.getUTCMonth() + 1, Math.min(g, aydakiGun(d.getUTCFullYear(), d.getUTCMonth() + 1)));
+}
+
 export function gunFarki(a, b) { return Math.round((ms(b) - ms(a)) / GUN_MS); }
 
 // 1 = Pazartesi ... 7 = Pazar

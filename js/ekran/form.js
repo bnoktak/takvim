@@ -3,7 +3,7 @@
 import { el } from '../ortak/dom.js';
 import { sor } from '../ortak/sor.js';
 import { TURLER, FORM_TURLERI, OLCUMLER } from '../ortak/turler.js';
-import { GUNLER_KISA, haftaGunu, okunur } from '../ortak/tarih.js';
+import { GUNLER_KISA, haftaGunu, okunur, ayEkle } from '../ortak/tarih.js';
 import { tekrarliMi, hepsiAyni } from '../tekrar/tekrar.js';
 import * as depo from '../kayit/depo.js';
 import { paraKutusu, paraOku } from '../ortak/para.js';
@@ -64,17 +64,16 @@ function goster(mod, not, tarih, gezinme = null, { kaynak = null, yon = 0 } = {}
         el('select', { name: 'tip' }, TEKRARLAR.map(([k, ad]) => el('option', { value: k, selected: tekrar.tip === k }, ad)))),
       el('label', { class: 'son-alan' }, 'Bitiş', el('input', { type: 'date', name: 'son', value: v.son || '' })),
       mod === 'yalniz' ? null
-        : el('label', { class: 'bitis-alan', title: 'Boş bırakılırsa sürekli' }, 'Bitiş', el('input', { type: 'date', name: 'bitis', value: tekrar.bitis || '' }))),
+        : el('label', { class: 'bitis-alan', title: 'Boş bırakılırsa sürekli' }, 'Bitiş', el('input', { type: 'date', name: 'bitis', value: tekrar.bitis || '' })),
+      // Kredi giderlerinde (ev/araba/kredi) taksit sayısı ve faiz oranı. Bilgisayarda alt satırda; telefonda Tekrar'ın yanında (stil.css)
+      el('label', { class: 'kredi-alan' }, 'Taksit', el('input', { type: 'number', name: 'taksit', min: 0, step: 1, inputmode: 'numeric', value: v.taksit ?? '' })),
+      el('label', { class: 'kredi-alan' }, 'Faiz oranı (%)', el('input', { type: 'number', name: 'faiz', min: 0, step: 'any', inputmode: 'decimal', value: v.faiz ?? '' }))),
     mod === 'yalniz' ? null : [
       el('fieldset', { class: 'secim hafta-alan' }, el('legend', {}, 'Günler'),
         GUNLER_KISA.map((ad, i) => el('label', {}, el('input', { type: 'checkbox', name: 'gun', value: i + 1, checked: secGunler.includes(i + 1) }), ad))),
       el('label', { class: 'onemli-sec isgunu-alan' }, el('input', { type: 'checkbox', name: 'isGunu', checked: !!tekrar.isGunu }),
         'Tatilse önceki iş günü'),
     ],
-    // Kredi giderlerinde (ev/araba/kredi) açıklamanın üstünde taksit sayısı ve faiz oranı
-    el('div', { class: 'kredi-alan' },
-      el('label', {}, 'Taksit', el('input', { type: 'number', name: 'taksit', min: 0, step: 1, inputmode: 'numeric', value: v.taksit ?? '' })),
-      el('label', {}, 'Faiz oranı (%)', el('input', { type: 'number', name: 'faiz', min: 0, step: 'any', inputmode: 'decimal', value: v.faiz ?? '' }))),
     // en altta açıklama
     el('label', {}, 'Açıklama', el('textarea', { name: 'aciklama', rows: 2, maxlength: 500 }, v.aciklama || '')),
     el('div', { class: 'dugmeler' },
@@ -88,7 +87,7 @@ function goster(mod, not, tarih, gezinme = null, { kaynak = null, yon = 0 } = {}
 
   const alan = ad => form.elements[ad];
   let sonKilit = null; // guncelle: en son kendiliğinden konan tekrar ('yil' | 'ay')
-  const ac = (sec, acik) => { form.querySelector(sec).hidden = !acik; };
+  const ac = (sec, acik) => { form.querySelectorAll(sec).forEach(x => { x.hidden = !acik; }); };
   const guncelle = () => {
     // Türe göre ayrıntılar sırayla açılır: Gelir/Gider → kategori → miktar
     const ft = form.querySelector('input[name=tur]:checked')?.value;
@@ -140,6 +139,13 @@ function goster(mod, not, tarih, gezinme = null, { kaynak = null, yon = 0 } = {}
     if (bitis) bitis.hidden = tip === 'yok' || yillik || ft === 'halisaha'; // halısaha: tek tarih
   };
   form.addEventListener('input', guncelle);
+  // Taksit sayısı yazılınca bitiş = son taksidin tarihi (36 taksit → başlangıçtan 35 ay sonra; takvimde tam 36 taksit)
+  const taksitBitis = () => {
+    const n = Number(alan('taksit').value);
+    if (alan('bitis') && Number.isInteger(n) && n > 0 && alan('tarih').value) alan('bitis').value = ayEkle(alan('tarih').value, n - 1);
+  };
+  alan('taksit').addEventListener('input', taksitBitis);
+  alan('tarih').addEventListener('change', () => { if (alan('taksit').value && !form.querySelector('.kredi-alan').hidden) taksitBitis(); });
   form.addEventListener('submit', e => {
     e.preventDefault();
     kaydet(mod, not, tarih, new FormData(form), form);
