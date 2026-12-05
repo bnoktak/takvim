@@ -256,7 +256,9 @@ main.gun-dar { --sag: 46px; }
 .tur-gelir .dagilim-cubuk > span { background: var(--gelir); }
 .tur-gider .dagilim-cubuk > span { background: var(--gider); }
 .dagilim-tutar { font-variant-numeric: tabular-nums; }
-.dagilim-tahmin { color: var(--soluk); }
+/* Tutarı girilmemiş (beklenen) satır: başlıklarla karışmasın diye ayrı renk + italik */
+.dagilim-tahmin { color: var(--ozel); font-style: italic; }
+.dagilim-tahmin .soluk { color: inherit; opacity: .7; }
 .ozet-tahmin { border-style: dashed; opacity: .8; }
 /* Para kutuları: gerçek toplamlar solda, tahminler sağa dayalı */
 /* Gelir/Gider kutuları: bilgisayarda 3 sütun x 2 satır (üstte girilen, altta tahmini); telefonda 2 sütun x 3 satır (solda girilen, sağda tahmini) */
