@@ -11,6 +11,7 @@ import { gymAlani, gymOku } from '../gym/formAlani.js';
 
 const TEKRARLAR = [['yok', 'Tekrar yok'], ['hafta', 'Haftanın günleri'], ['gun', 'Her gün'], ['ay', 'Her ay'], ['yil', 'Her yıl']];
 const PARA_TUR = ['gelir', 'gider'];
+const PARA_BICIM = new Intl.NumberFormat('tr-TR', { style: 'currency', currency: 'TRY', maximumFractionDigits: 0 });
 const KREDILER = ['kredi', 'araba', 'genelKredi']; // taksit/faiz sorulan gider kategorileri
 const sayiOku = d => (d == null || d === '' || !isFinite(Number(d)) || Number(d) < 0 ? null : Number(d));
 
@@ -66,8 +67,10 @@ function goster(mod, not, tarih, gezinme = null, { kaynak = null, yon = 0 } = {}
       mod === 'yalniz' ? null
         : el('label', { class: 'bitis-alan', title: 'Boş bırakılırsa sürekli' }, 'Bitiş', el('input', { type: 'date', name: 'bitis', value: tekrar.bitis || '' })),
       // Kredi giderlerinde (ev/araba/kredi) taksit sayısı ve faiz oranı. Bilgisayarda alt satırda; telefonda Tekrar'ın yanında (stil.css)
-      el('label', { class: 'kredi-alan' }, 'Taksit', el('input', { type: 'number', name: 'taksit', min: 0, step: 1, inputmode: 'numeric', value: v.taksit ?? '' })),
-      el('label', { class: 'kredi-alan' }, 'Faiz oranı (%)', el('input', { type: 'number', name: 'faiz', min: 0, step: 'any', inputmode: 'decimal', value: v.faiz ?? '' }))),
+      el('label', { class: 'kredi-alan' }, 'Vade (ay)', el('input', { type: 'number', name: 'taksit', min: 0, step: 1, inputmode: 'numeric', value: v.taksit ?? '' })),
+      el('label', { class: 'kredi-alan' }, 'Faiz oranı (%)', el('input', { type: 'number', name: 'faiz', min: 0, step: 'any', inputmode: 'decimal', value: v.faiz ?? '' })),
+      // Ödendi işaretlenen ay sayısı / toplam vade (ve tutarları); guncelle doldurur
+      el('p', { class: 'kredi-alan vade-ozet soluk' })),
     mod === 'yalniz' ? null : [
       el('fieldset', { class: 'secim hafta-alan' }, el('legend', {}, 'Günler'),
         GUNLER_KISA.map((ad, i) => el('label', {}, el('input', { type: 'checkbox', name: 'gun', value: i + 1, checked: secGunler.includes(i + 1) }), ad))),
@@ -115,7 +118,13 @@ function goster(mod, not, tarih, gezinme = null, { kaynak = null, yon = 0 } = {}
     const degisken = (maas || kart) && tekrarli && alan('degisken').checked;
     // Tutar her ay değişirse miktar sorulmaz; kutu yerini korur (satır kaymasın)
     ac('.miktar-alan', ft === 'para' && kat);
-    form.querySelector('.miktar-alan').style.visibility = degisken ? 'hidden' : '';
+    // Tutar her ay değişirse miktar kutusu taralı ve kapalı (yeri boş kalmasın)
+    alan('miktar').disabled = degisken;
+    form.querySelector('.miktar-alan').classList.toggle('kapali', degisken);
+    const vade = Number(alan('taksit').value), odenen = (v.yapilan ?? []).filter(x => x !== (mod === 'tek' ? v.tarih : tarih)).length + (alan('odendi').checked ? 1 : 0), tutar = paraOku(alan('miktar').value);
+    const tl = x => PARA_BICIM.format(x);
+    form.querySelector('.vade-ozet').textContent = vade > 0
+      ? `Ödenen: ${odenen} / ${vade} ay${tutar ? ` · ${tl(odenen * tutar)} / ${tl(vade * tutar)}` : ''}` : '';
     ac('.odendi-alan', ft === 'para' && yon === 'gider');
     ac('.kredi-alan', ft === 'para' && yon === 'gider' && KREDILER.includes(form.querySelector('input[name=kat-gider]:checked')?.value));
     ac('.miktar-satir', ft === 'para' && (yon === 'gider' || kat));
@@ -152,6 +161,7 @@ function goster(mod, not, tarih, gezinme = null, { kaynak = null, yon = 0 } = {}
     if (aylik() && Number.isInteger(n) && n > 0) alan('bitis').value = ayEkle(alan('tarih').value, n - 1);
   };
   alan('taksit').addEventListener('input', taksitBitis);
+  alan('bitis')?.addEventListener('change', guncelle);
   alan('tarih').addEventListener('change', () => { if (alan('taksit').value) taksitBitis(); });
   alan('bitis')?.addEventListener('change', () => {
     if (aylik() && alan('bitis').value) { const n = aySayisi(alan('tarih').value, alan('bitis').value); alan('taksit').value = n || ''; }
