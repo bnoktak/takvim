@@ -719,3 +719,7 @@ input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer
 .tur-gider.yapildi { color: var(--odendi); --renk: var(--odendi); text-decoration: none; opacity: 1; }
 .kalem.tur-gider.yapildi .kalem-baslik { text-decoration: none; color: inherit; }
 .nokta.tur-gider.yapildi { color: #fff; } /* telefonda ödenen giderin noktası beyaz */
+/* Formda Miktar kutusu ve sağında "Ödendi" tek satırda (bilgisayar ve telefon) */
+.miktar-satir { display: flex; align-items: flex-end; gap: .8rem; }
+.miktar-satir .miktar-alan { flex: 1; min-width: 0; }
+.not-form .miktar-satir label.odendi-alan { flex: none; white-space: nowrap; align-self: flex-end; margin-bottom: 3px; }

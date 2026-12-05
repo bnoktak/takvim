@@ -108,6 +108,7 @@ function goster(mod, not, tarih, gezinme = null, { kaynak = null, yon = 0 } = {}
     const degisken = (maas || kart) && tekrarli && alan('degisken').checked;
     ac('.miktar-alan', ft === 'para' && kat && !degisken);
     ac('.odendi-alan', ft === 'para' && yon === 'gider');
+    ac('.miktar-satir', ft === 'para' && (yon === 'gider' || (kat && !degisken)));
     form.querySelectorAll('input[name=yon]').forEach(i => { i.required = ft === 'para'; });
     alan('miktar').required = ft === 'para' && kat && !degisken;
     ac('.sure-alan', !!TURLER[ft]?.sureli);
@@ -269,9 +270,11 @@ function ayrintiAlani(v, odendi) {
           el('input', { type: 'radio', name: `kat-${p}`, value: k, checked: v.tur === p && v.kategori === k }), ad)))),
       el('label', { class: 'onemli-sec degisken-alan' }, el('input', { type: 'checkbox', name: 'degisken', checked: !!v.degisken }),
         'Tutar her ay değişir'),
-      el('label', { class: 'miktar-alan' }, 'Miktar (₺)',
-        el('input', paraKutusu('miktar', v.miktar))),
-      el('label', { class: 'onemli-sec odendi-alan' }, el('input', { type: 'checkbox', name: 'odendi', checked: odendi }), 'Ödendi')),
+      // Miktar ve sağında "Ödendi" aynı satırda
+      el('div', { class: 'miktar-satir' },
+        el('label', { class: 'miktar-alan' }, 'Miktar (₺)',
+          el('input', paraKutusu('miktar', v.miktar))),
+        el('label', { class: 'onemli-sec odendi-alan' }, el('input', { type: 'checkbox', name: 'odendi', checked: odendi }), 'Ödendi'))),
     el('label', { class: 'dogum-alan' }, 'Doğum yılı',
       el('input', { type: 'number', name: 'dogumYili', min: 1900, max: new Date().getFullYear(), step: 1, inputmode: 'numeric', value: v.dogumYili ?? '' })),
     gymAlani(v.gym),
