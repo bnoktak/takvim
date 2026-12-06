@@ -1,0 +1,94 @@
+TAKVİM — BENİ OKU
+=================
+
+Kişisel takvim: notlar, doğum günleri, gelir/gider, spor, tatiller, özet.
+Bilgisayarda bu klasörden, telefonda internet adresinden çalışır.
+
+
+1) ZİPTEN ÇIKARMA
+-----------------
+- Zip dosyasına sağ tıkla > "Tümünü ayıkla" de, istediğin yere çıkar (ör. D:\Uygulamalar).
+- UYARI: Zipin içine çift tıklayıp oradan çalıştırma. Önce mutlaka çıkar;
+  yoksa notlar kaydedilmez.
+
+
+2) İLK KURULUM (yeni bilgisayarda bir kez)
+------------------------------------------
+Uygulamanın çalışması için bilgisayarda "Node.js" programı kurulu olmalı.
+  1. Tarayıcıda nodejs.org adresine git.
+  2. "LTS" yazan yeşil düğmeyle indir (sürüm 20 ya da daha yenisi).
+  3. İndirilen dosyayı aç, hep "Next" diyerek kur.
+  (Kurulu olup olmadığını bilmiyorsan: uygulamayı açmayı dene; kurulu değilse
+   "Node.js kurulu mu?" uyarısı çıkar.)
+
+Masaüstü kısayolu (zipte yoktur, elle yapılır):
+  1. Klasördeki "baslat.vbs" dosyasına sağ tıkla > "Diğer seçenekleri göster" >
+     "Gönder" > "Masaüstü (kısayol oluştur)".
+  2. Masaüstündeki kısayolun adını "Takvim" yap.
+  3. Simge: kısayola sağ tıkla > Özellikler > "Simge Değiştir" > "Gözat" >
+     klasördeki simge\takvim.ico dosyasını seç > Tamam.
+
+
+3) AÇMA / KAPATMA
+-----------------
+- Açmak: masaüstündeki Takvim kısayoluna (ya da baslat.vbs'ye) çift tıkla.
+  Tarayıcıda http://localhost:8080 açılır.
+- Kapatmak: uygulamada Menü > "Uygulamayı kapat".
+- Bir sorun olursa baslat.bat ile aç: siyah pencerede hata yazısı görünür.
+
+
+4) İNTERNET GEREKİR Mİ?
+-----------------------
+Hayır, takvimin kendisi internetsiz çalışır. İnternet yalnız şunlar için gerekir:
+- Eşleme (telefon, bilgisayar ve babanla gelir/gider paylaşımı; GitHub üzerinden).
+- Google Takvim'e aktarma.
+- Telefon sürümünün ilk açılışı.
+
+
+5) VERİLER NEREDE?
+------------------
+- Notların: veri\takvim.json   (bu klasörün içinde; zip ile birlikte taşınır)
+- Yedekler: yedek\ klasörü
+    - Menü > "Yedek al" ile alınan yedekler: yedek\takvim-yedek-TARİH.json
+    - Uygulamanın her gün kendi aldığı yedekler: yedek\otomatik\ (son 30 gün)
+- Geri yüklemek: Menü > "Yedekten yükle" > yedek klasöründen dosyayı seç.
+- Eşleme açıksa notların ayrıca GitHub'daki özel depolarda da durur.
+
+Taşımayan şeyler (tarayıcıda saklanır, yeni bilgisayarda yeniden yapılır):
+- Eşleme anahtarları: Menü > "Eşleme (telefon)" ile yeniden gir.
+- Tür filtresi seçimleri, daraltılan sütunlar, listenin küçük/büyük hali.
+
+
+6) ZİPLEYİP TAŞIMA
+------------------
+- Klasördeki "takvim ziple.bat" dosyasına çift tıkla.
+- Zip, bu klasörün bir üstündeki "ZİP" klasörüne tarihli adla kaydedilir;
+  eski zipler silinmez. Bitince zipin yeri ekranda yazar.
+- Ziplemeden önce uygulamayı kapatman en güvenlisi (Menü > "Uygulamayı kapat").
+
+
+7) KISACA KULLANIM
+------------------
+- Güne tıkla: o günün notları sağda. "+ Not ekle" ile yeni not.
+- Nota tıkla: düzenle / sil. Tekrarlanan notta "yalnız bu gün / tümü" sorulur.
+- Üstte Ay / Yıl / Özet. Özet'te aylık-yıllık spor ve gelir/gider.
+- Üstteki kutucuklarla türleri gizle/göster; arama kutusuyla not ara.
+- Klavye (bilgisayar): N yeni not, sol/sağ ok önceki/sonraki ay, T bugün,
+  A / Y / Ö görünüm.
+- Telefonda takvimi parmakla sağa-sola kaydırarak ay değiştir.
+
+
+8) SIK SORUNLAR
+---------------
+- "Takvim başlatılamadı. Node.js kurulu mu?"
+    > Node.js'i kur (bölüm 2), sonra yeniden aç.
+- Tarayıcı açılıyor ama sayfa gelmiyor:
+    > baslat.bat ile aç ve siyah penceredeki yazıya bak. "8080 kullanımda" gibi bir
+      yazı varsa bilgisayarı yeniden başlatıp tekrar dene.
+- Notlarım görünmüyor:
+    > Uygulamayı zipin içinden değil, çıkarılmış klasörden açtığından emin ol.
+    > veri\takvim.json dosyası klasörde mi bak; yoksa yedek\ klasöründen
+      Menü > "Yedekten yükle" ile geri yükle.
+- Eşleme hata veriyor:
+    > Menü > "Eşleme (telefon)" penceresindeki yazıya bak; anahtarın süresi dolmuş
+      olabilir, yeni anahtar alıp gir.

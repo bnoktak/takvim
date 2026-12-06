@@ -3,6 +3,8 @@ Kişisel takvim: günlere not (iş, doğum günü, gelir/gider, gym, takip (öl�
 Bugün/Yaklaşanlar, saatli uyarı, hazır özel günler, ay/yıl görünümü, aylık spor özeti.
 İleride: hesap/bütçe, en son Firebase + telefon. Uzun vadeli plan: BUYUK-RESIM.md (yeni parça/özellikte oku).
 Harita: MINDMAP.md. Bekleyen işler: TODOLIST.md.
+- `takvim ziple.bat` (+ `ziple.ps1`): klasörün tamamını (veri ve yedek dahil) bir üstteki `ZİP` klasörüne `takvim-YYYY-AA-GG_SS-DD.zip` yazar; .bat/.ps1 içinde Türkçe harf yok.
+- `BENI-OKU.txt`: taşıma, kurulum (Node.js), kısayol, veri yeri, sık sorunlar (kullanıcı için, sade). Kurulum/çalıştırma/veri yeri/menü değişince güncelle.
 
 ## Teknoloji
 Düz HTML/CSS/JS (ES modülleri), derleme yok, bağımlılık yok (kurulum yok, taşınabilir). Node yalnız test ve yerel sunucu için.

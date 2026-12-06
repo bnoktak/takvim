@@ -78,3 +78,6 @@
 - sw.js → telefonda dosyaları saklar (önce internet, yoksa saklanan); manifest.webmanifest → ana ekrana ekleme
 - test/ → etkinlikler (yaş, eksik tutar), kayit (dönüştürücü, yedek), dosya (dosyaya kayıt, aktarma), tekrar, ozet (tatil günleri, özet hesabı, tahmin, kilo serisi), arama, esleme (birleştirme, GitHub, kanallar, eşleme turu), pwa (sw.js listesi), gym (program verisi), google (olay listesi)
 - BUYUK-RESIM.md → uzun vadeli plan (yeni parça/özellikte oku); TODOLIST.md → bekleyen işler
+
+- takvim ziple.bat → ziple.ps1: uygulamayı ../ZİP/ klasörüne zipler
+- BENI-OKU.txt → kullanıcı için taşıma/kurulum/kullanım notu (zipte gider)
