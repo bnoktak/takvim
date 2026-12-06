@@ -2,7 +2,6 @@
 
 ## Sıradaki iş
 - Ertelendi (kullanıcı: şimdilik kalsın): simgeler telefonda ve bilgisayarda farklı (emoji cihazın çizimi). Çözüm: kendi tek tip SVG simgeleri (bağımlılıksız).
-- Ortak Gelir/Gider (takvim-ortak) ve aile deposu (takvim-aile) kodu hazır; kullanıcı depoları + anahtarları açıp cihazlara girecek (baba: ortak; anne kullanmayacak, aile deposu gerekmez); gerçek anahtarla deneme bekleniyor.
 - EŞLEME bitti (ESLEME.md): eşleme, PWA, site, Google Takvim aktarma çalışıyor. Kullanıcı ilk hatırlatmanın (gelir 09:00 / gider 19:00) iPhone'da gelip gelmediğini söyleyecek. Kod değişince: commit + kullanıcı git push.
 - Kullanıcı deneyecek: klavye kısayolları, Çoğalt, doğum yılı/yaş, "Tutarı girilmedi" listesi.
 - Reddedildi: geri al, spor hedef/seri, PDF/çıktı.
